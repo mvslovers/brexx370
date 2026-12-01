@@ -706,6 +706,32 @@ IF nje38cmd('NJE38 D FILES') = 0 THEN
   DO i=1 TO nje38.0; SAY nje38.i; END
 ```
 
+The operand of the NJE38 command #cmd("D") is one of these:
+
+#deflist(width: 1.2in,
+  [#cmd("NODES")], [The status of the links.],
+  [#cmd("FILES")], [The files queued in the network spool;
+    #cmd("F") is the short form.],
+  [#cmd("ROUTES")], [The routes.],
+  [#cmd("AUTH")], [The authorized users.],
+  [#cmd("A")], [The active address spaces;
+    #cmd("ACTIVE") is the long form.],
+  [#cmd("T")], [The time and date; #cmd("TIME") is the long form.],
+  [#var("nodeid")], [The status of the link or route with that node
+    name.],
+  [#var("fileno")], [The file with that number, one to four digits, as
+    listed in the ID column of #cmd("D FILES").],
+)
+
+NJE38 treats any other operand as a node name. If no link or route has
+that name, it answers with message #cmd("NJE040E"). #cmd("D LINKS") is
+such a case: it is not an NJE38 command. Use #cmd("D NODES") to see the
+links.
+
+```
+NJE040E Node LINKS is not defined
+```
+
 === NJE38DSN <lib-rxlib-nje38dsn>
 
 #idx("NJE38DSN")
