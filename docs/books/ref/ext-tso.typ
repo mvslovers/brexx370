@@ -357,7 +357,9 @@ Returns information about the user and the environment. An unknown
     #cmd("UNKNOWN").],
   [#cmd("SYSCPLVL")], [The release of the host, for example the
     Hercules version line.],
-  [#cmd("SYSNODE")], [The NJE38 node name, or #cmd("-INACTIVE-").],
+  [#cmd("SYSNODE")], [The NJE38 node name, without trailing blanks;
+    #cmd("-INACTIVE-") when the node name cannot be read, or
+    #cmd("not authorized") (see below).],
   [#cmd("RXINSTRC")], [Number of REXX instructions run so far.],
   [#cmd("SYSHEAP")], [Always #cmd("0") since 3.0.],
   [#cmd("SYSSTACK")], [Always #cmd("0") since 3.0.],
@@ -368,6 +370,15 @@ access to the RAKF profile #cmd("SVC244") in class #cmd("FACILITY"),
 else they return #cmd("not authorized"); #cmd("SYSCP") and
 #cmd("SYSCPLVL") also need TSO, else they return
 #cmd("failed, TSO required").
+
+#cmd("SYSNODE") returns #cmd("-INACTIVE-") when the node name cannot be
+read: the NJE38 started task is not running, the NJE38 interface module
+#cmd("NJERLY") cannot be reached, or NJE38 refuses the registration
+that the lookup needs. An exec tells the first two apart with #cmd("MVSVAR('NJE')")
+and #cmd("__NJEINIT"), which ends with error 65 when NJE38 is not
+running and with error 66 when #cmd("NJERLY") is missing. No access
+to #cmd("SVC244") is not #cmd("-INACTIVE-"), it is #cmd("not authorized"),
+so an exec can tell "no access" from "NJE38 not running".
 
 #note[*A defect* (brexx370\#677): *#cmd("-INACTIVE-") does not always mean
 that NJE38 is not running.* After a job ended with a user abend while it was

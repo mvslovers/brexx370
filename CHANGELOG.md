@@ -33,6 +33,9 @@ All notable changes to BREXX/370 are listed here, newest first.
   second line of the reply did not end in a number, for example the replies of
   the NJE38 `D NODES` command and of the JES2 command `$D Q`. They now return
   all lines of the reply, as the call with the `'STEM'` option does.
+- `SYSVAR('SYSNODE')` returns the NJE38 node name without the blanks it was
+  padded with (`MVSA`, no longer `MVSA    `), so it can be compared with a
+  plain node name. `-INACTIVE-` and `not authorized` are unchanged.
 
 ### Documentation
 
@@ -41,6 +44,26 @@ All notable changes to BREXX/370 are listed here, newest first.
   `ZP60038`, which Rob Prins publishes on the web. The manuals and
   `tso/README.md` say where to get it and give the checksum of the download.
   BREXX/370 does not check whether it is installed.
+- The Reference says where the NJE38 interface module `NJERLY` lives (the APF
+  library of NJE38, which is not always in the link list), how a job step
+  reaches it (the library in the link list, or as the only `STEPLIB` of the
+  step), that a `STEPLIB` mixing it with a library that is not APF-authorized
+  was observed to end in abend S306, and that `SYSVAR('SYSNODE')` returns
+  `-INACTIVE-` while `MVSVAR('NJE')` is `1` when `NJERLY` is not reached
+  (#683).
+
+### Fixed
+
+- `__NJEREGISTER` attaches the NJE38 subtask and registers the user with
+  NJE38 at once, not at the first `__NJERECEIVE`. A message sent between the
+  two was lost, because NJE38 drops a message for a user it does not know
+  (#679).
+- `__NJERECEIVE` sets `_DATA` to an empty string when it returns
+  `#TIMEOUT`, `#STOP` or `#ERROR`; the text of the message before stayed in
+  it (#679).
+- `__NJERECEIVE` no longer returns `#MSG` with 120 blanks as the first
+  message of a TSO session: NJE38 hands out a blank entry there, which is not
+  a message (#680).
 
 ## 3.1.0 (2026-11-06)
 

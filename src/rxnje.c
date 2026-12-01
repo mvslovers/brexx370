@@ -29,6 +29,8 @@ HashMap *subtasks;
 char tempUserId[8+1];
 
 int subtask(void *);
+static int  attachSubtask(P_SUBTASK_INFO info);
+static void recvLeave(P_SUBTASK_INFO info);
 
 // the subtask's own SUBTASK_INFO, for njeSubtaskFailed(); one NJE subtask
 // per exec (tempUserId)
@@ -176,8 +178,8 @@ void R_njereg  (__unused int func) {
         Lerror(ERR_NJE_NOT_INIT, 0);
     }
 
-    // the subtask of the first __NJERECEIVE needs the authorization for
-    // every call of NJERLY: better to know now than at the first receive
+    // the subtask needs the authorization for every call of NJERLY: better
+    // to know now than at the first receive
     if (!authAvailable()) {
         notAuthMessage();
         Licpy(ARGR, NJE_NOT_AUTH);
@@ -208,6 +210,16 @@ void R_njereg  (__unused int func) {
         // TEMP
         memset(tempUserId, 0, 9);
         strcpy(tempUserId, userId);
+
+        // The subtask registers the user with NJE38 now, within this call:
+        // NJE38 drops a message for a user it does not know, and one sent
+        // after this call and before the first __NJERECEIVE would be lost
+        // (#679). It holds the authorization only while this call waits for
+        // it, as in a receive, and is parked when the call returns. If it
+        // cannot be attached, __NJERECEIVE tries again.
+        pSubtaskInfo->receiving = TRUE;
+        attachSubtask(pSubtaskInfo);
+        recvLeave(pSubtaskInfo);
 
         // userId not yes registered
         Licpy(ARGR, 0);
@@ -252,6 +264,28 @@ static void recvLeave(P_SUBTASK_INFO info) {
     authDrop(&info->authHeld);
 }
 
+// Starts the subtask if there is none and waits until it is ready for
+// messages; its calls of NJERLY need the main task to be in a receive.
+// Returns 1 if it could not be attached.
+static int attachSubtask(P_SUBTASK_INFO info) {
+    int wakeUpCounter = 0;
+
+    if (info->nje_thread_id == 0) {
+        info->nje_thread_id = subtaskStart(&subtask, (void *) info);
+        if (info->nje_thread_id == 0) {
+            info->receiving = FALSE;
+            return 1;
+        }
+    }
+
+    while (!info->isRunning && !info->errorRunning && wakeUpCounter < 100) {
+        sleepMs(10);
+        wakeUpCounter++;
+        watchSubtask(info);
+    }
+    return 0;
+}
+
 // Waits for the end of the subtask, if there is one, and returns its return
 // code, NJE_SUBTASK_ABEND for one that ended by an abend. The handle is
 // gone afterwards.
@@ -276,7 +310,7 @@ void R_njerecv (__unused int func) {
 
     P_SUBTASK_INFO   pSubtaskInfo;
 
-    int             wakeUpCounter = 0;
+    int             wakeUpCounter;
     int             timeOut     = 5000;
 
     int             ii;
@@ -313,6 +347,9 @@ void R_njerecv (__unused int func) {
         Lerror(ERR_NJE_USER_NOT_REGISTERED, 0, &lsUser);
     }
 
+    // only #MSG has text; the one of an earlier call must not stay (#679)
+    setVariable("_DATA", "");
+
     // subtask ended by operator or user
     if (pSubtaskInfo->stopRunning) {
         setIntegerVariable("_RC", pSubtaskInfo->lastRC);
@@ -331,23 +368,12 @@ void R_njerecv (__unused int func) {
     // job step authorized; it never does so outside of this call
     pSubtaskInfo->receiving = TRUE;
 
-    if (pSubtaskInfo->nje_thread_id == 0) {
-        pSubtaskInfo->nje_thread_id = subtaskStart(&subtask, (void *) pSubtaskInfo);
-        if (pSubtaskInfo->nje_thread_id == 0) {
-            // no subtask, so nothing will ever be queued; not sticky, the
-            // next call tries to attach again
-            pSubtaskInfo->receiving = FALSE;
-            setIntegerVariable("_RC", NJE_SUBTASK_FAILED);
-            Licpy(ARGR, NJE_ERROR_EVENT);
-            return;
-        }
-    }
-
-    while (!pSubtaskInfo->isRunning && !pSubtaskInfo->errorRunning &&
-           wakeUpCounter < 100) {
-        sleepMs(10);
-        wakeUpCounter++;
-        watchSubtask(pSubtaskInfo);
+    if (attachSubtask(pSubtaskInfo) != 0) {
+        // no subtask, so nothing will ever be queued; not sticky, the
+        // next call tries to attach again
+        setIntegerVariable("_RC", NJE_SUBTASK_FAILED);
+        Licpy(ARGR, NJE_ERROR_EVENT);
+        return;
     }
 
     if (pSubtaskInfo->queue->items == 0) {
@@ -526,6 +552,19 @@ void RxNjeReset(void) {
     }
 }
 
+// The node name as NJE38 keeps it: 8 bytes padded with blanks. dst holds
+// at least 9 bytes and gets the name without the padding.
+static void nodeName(char *dst, const char *src)
+{
+    int len = 8;
+
+    while (len > 0 && src[len - 1] == ' ') {
+        len--;
+    }
+    memcpy(dst, src, len);
+    dst[len] = '\0';
+}
+
 void RxNjeGetNetId(char **netId)
 {
     int rc;
@@ -563,7 +602,7 @@ void RxNjeGetNetId(char **netId)
         P_SUBTASK_INFO info = hashMapGet(subtasks, tempUserId);
 
         if (info != NULL && info->netId[0]) {
-            memcpy(*netId, info->netId, 8);
+            nodeName(*netId, info->netId);
             return;
         }
     }
@@ -581,7 +620,7 @@ void RxNjeGetNetId(char **netId)
         return;
     }
 
-    memcpy(*netId, (void *)(nje_token + 32), 8);
+    nodeName(*netId, (const char *)(nje_token + 32));
 
     njerly(&nje_token, NJE_DEREGISTER, userId);
 }
@@ -687,20 +726,30 @@ static int leave(P_SUBTASK_INFO info, int rc) {
     return rc;
 }
 
-/* msg must be NUL-terminated within its 121-byte buffer */
-static void queueMsg(P_SUBTASK_INFO pSubtaskInfo, const char *msg) {
-    char   *tmp = MALLOC(121,"QUEUED MSG");
+/* msg must be NUL-terminated within its 121-byte buffer. NJE38 can hand out
+ * an entry that is all blanks (a TSO user's first GETMSG, #680): no message,
+ * so it is not queued. Returns 1 if the message was queued. */
+static int queueMsg(P_SUBTASK_INFO pSubtaskInfo, const char *msg) {
+    char   *tmp;
     size_t  len = strlen(msg);
+    size_t  ii;
 
-    if (tmp == NULL) {
-        return;
-    }
     if (len > 120) {
         len = 120;
+    }
+    for (ii = 0; ii < len && msg[ii] == ' '; ii++) {
+    }
+    if (ii == len) {
+        return 0;
+    }
+    tmp = MALLOC(121,"QUEUED MSG");
+    if (tmp == NULL) {
+        return 0;
     }
     memcpy(tmp, msg, len);
     tmp[len] = '\0';
     DQQUEUE(pSubtaskInfo->queue, tmp);
+    return 1;
 }
 
 // Fetches the messages NJE38 has for the user, with the authorization held;
@@ -714,8 +763,7 @@ static int drainMessages(P_SUBTASK_INFO info, char *msg) {
             break;
         }
         msg[120] = '\0';
-        queueMsg(info, msg);
-        count++;
+        count += queueMsg(info, msg);
     }
     return count;
 }
