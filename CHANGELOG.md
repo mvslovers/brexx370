@@ -24,6 +24,15 @@ All notable changes to BREXX/370 are listed here, newest first.
 
 ### Fixed
 
+- `RXCONSOL` and `NJE38CMD`, which uses it, failed with error 40 when the exec
+  ran under `IKJEFT01` in a batch job: they looked for the job's own command
+  in the master trace table under a `TSU` number because `SYSVAR('SYSTSO')` is
+  1 there, but the job is a `JOB`. The prefix now comes from
+  `MVSVAR('JOBNUMBER')`.
+- `RXCONSOL` and `NJE38CMD` returned only the first line of a reply when the
+  second line of the reply did not end in a number, for example the replies of
+  the NJE38 `D NODES` command and of the JES2 command `$D Q`. They now return
+  all lines of the reply, as the call with the `'STEM'` option does.
 - `SYSVAR('SYSNODE')` returns the NJE38 node name without the blanks it was
   padded with (`MVSA`, no longer `MVSA    `), so it can be compared with a
   plain node name. `-INACTIVE-` and `not authorized` are unchanged.

@@ -18,9 +18,7 @@ rxConsol: procedure expose console.
  */
 console_fast:
   jnum=substr(jobnum,4)+0
-  if __sysvar('SYSTSO')=1 then jbn='TSU'
-     else jbn='JOB'
-  jobn=jbn||right(jnum,5)
+  jobn=left(jobnum,3)||right(jnum,5)
   cnum=2
 /* .....  Check Trace Table for result  ..................... */
   mtt_sarray=screate(2000)
@@ -32,9 +30,10 @@ console_fast:
   _line=sget(mtt_sarray,ssi-1)
   console.2=_line
   trnum=lastword(_line)
+  if datatype(trnum)<>'NUM' then trnum=-1
   do k=ssi-2 to 1 by -1
      _line=sget(mtt_sarray,k)
-     if word(_line,1)<>trnum then iterate
+     if trnum>0 then if word(_line,1)<>trnum then iterate
      cnum=cnum+1
      console.cnum=_line
   end
