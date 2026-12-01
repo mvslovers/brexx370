@@ -222,11 +222,19 @@ void privDrop(int taken)
 }
 
 /* RXCPCMD ends with MODESET KEY=NZERO, which takes the key 0 of a
- * PRIVILEGE('ON') of the exec away (#544). Call it after systemCP(); it
- * sets key 0 again when privTake() took nothing, and only then: key 0
- * set twice would be saved as the key to go back to (#542). */
+ * PRIVILEGE('ON') of the exec away (#544); NJERLY's NJE_REGISTER returns
+ * in key 8 as well (#690). Call it after such a call; it sets key 0 again
+ * when privTake() took nothing, and only then. The key found is saved only
+ * when it is not 0: NJERLY is not called while NJE38 is down, so key 0 may
+ * still be set, and key 0 saved would be the key to go back to (#542). */
 void privKeyBack(int taken)
 {
-    if (!taken && _authorisedGranted)
-        keyZero(1);
+    unsigned char found = PSWKEY0;
+
+    if (taken || !_authorisedGranted)
+        return;
+    if (__super(PSWKEY0, &found) == 0)
+        __prob(PSWKEYNONE, NULL);
+    if (found != PSWKEY0)
+        savedKey = found;
 }

@@ -27,6 +27,11 @@ All notable changes to BREXX/370 are listed here, newest first.
 - `SYSVAR('SYSNODE')` returns the NJE38 node name without the blanks it was
   padded with (`MVSA`, no longer `MVSA    `), so it can be compared with a
   plain node name. `-INACTIVE-` and `not authorized` are unchanged.
+- After `SYSVAR('SYSNODE')` an exec under `PRIVILEGE('ON')` stays authorized
+  while the NJE38 started task is running. The NJE38 relay returned in the
+  key of the job step, and the next store into protected storage, such as
+  the CVT through `STORAGE()`, ended the exec with a caught S0C4 and RC 8.
+  Without NJE38 started nothing changes.
 
 ### Documentation
 

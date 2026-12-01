@@ -1110,6 +1110,7 @@ static int sysvarHost(const char *name)
 
         (void) privTake(&taken);
         RxNjeGetNetId(&sNetId);
+        privKeyBack(taken);     // NJERLY returns in key 8 (#690)
         privDrop(taken);
         Lscpy(ARGR, sNetId);
     }
