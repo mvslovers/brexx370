@@ -102,15 +102,17 @@ function called before #cmd("__NJEINIT") ends in error 65 or 67.
   )
 ] <ext-nje-errors>
 
-*The subtask.* The first #cmd("__NJERECEIVE") attaches a subtask of the
+*The subtask.* #cmd("__NJEREGISTER") attaches a subtask of the
 address space. It registers the user with #cmd("NJERLY"), waits for
 messages and queues them for #cmd("__NJERECEIVE"). It is ended by
-#cmd("__NJEDEREGISTER"). The subtask waits only while a
-#cmd("__NJERECEIVE") is in progress, and only then is the job step
-authorized by SVC 244: the authorization is the one of the whole job step,
-not of the subtask, so it ends with the call. Between two calls, and after
-#cmd("__NJERECEIVE") has returned, the job step is as unauthorized as it
-was (#cmd("SYSVAR('SYSAUTH')") shows it). An exec that ends without
+#cmd("__NJEDEREGISTER"). The subtask calls #cmd("NJERLY") only while a
+#cmd("__NJEREGISTER") or a #cmd("__NJERECEIVE") is in progress, and only
+then is the job step authorized by SVC 244: the authorization is the one of
+the whole job step, not of the subtask, so it ends with the call. Between
+two calls, and after #cmd("__NJEREGISTER") or #cmd("__NJERECEIVE") has
+returned, the job step is as unauthorized as it was
+(#cmd("SYSVAR('SYSAUTH')") shows it). NJE38 keeps a message for the user
+from the registration on, and the next #cmd("__NJERECEIVE") returns it. An exec that ends without
 #cmd("__NJEDEREGISTER"), by an error or by an abend that BREXX/370 catches,
 ends the subtask and returns the authorization itself. @ext-nje-limits
 lists what the subtask cannot cope with.
@@ -133,7 +135,8 @@ user returns #cmd("24"), and #cmd("__NJERECEIVE") returns the event
     [#cmd("#ERROR")], [4, the event of an error.],
     [#cmd("#COMPLETE")], [5. No function returns it.],
     [#cmd("_DATA")], [The text of a message, set by
-      #cmd("__NJERECEIVE").],
+      #cmd("__NJERECEIVE"); an empty string after every event other than
+      #cmd("#MSG").],
     [#cmd("_RC")], [The return code of #cmd("NJERLY"), set by
       #cmd("__NJERECEIVE") when it returns #cmd("#STOP") or
       #cmd("#ERROR").],
@@ -174,17 +177,22 @@ user ID, an empty one, or a call from an address space without a user,
 ends in error 71 and registers nothing: an exec cannot receive the NJE38
 messages of another user, also under #cmd("PRIVILEGE('ON')"). Returns #cmd("0")
 if the user was registered, #cmd("24") if it already was, and #cmd("-5") if
-the user has no access to SVC 244 (@ext-nje-use). The call does
-not contact NJE38; the registration with #cmd("NJERLY") is made by the
-subtask that the first #cmd("__NJERECEIVE") starts.
+the user has no access to SVC 244 (@ext-nje-use). The call attaches the
+subtask (@ext-nje-use), which registers the user with #cmd("NJERLY"); it
+waits up to a second for that. A message sent from then on is kept by NJE38
+until #cmd("__NJERECEIVE") fetches it. If the registration fails, the call
+still returns #cmd("0") and the first #cmd("__NJERECEIVE") returns
+#cmd("#ERROR").
 
 ```
 IF __njeregister(userid()) = 24 THEN SAY 'already registered'
 ```
 
 #note[*A defect* (brexx370\#677): *A registration of NJE38 is not noticed.*
-The call does not contact NJE38: the #cmd("24") comes from the table of
-registered users that the exec keeps itself. The call returns #cmd("0") also
+The #cmd("24") of the call comes from the table of registered users that
+the exec keeps itself: the subtask that the call attaches does register the
+user with NJE38, but its failure shows only at the first
+#cmd("__NJERECEIVE"). The call returns #cmd("0") also
 when NJE38 has the user registered already, by an earlier job or after a user abend
 (@ext-nje-limits). Measured in a second job of a user whose first job was
 registered and receiving: #cmd("__NJEREGISTER") returned #cmd("0"),
@@ -201,14 +209,14 @@ registered once per system.]
 __NJERECEIVE([timeout])
 ```
 Waits for a message for the registered user, at most #var("timeout")
-milliseconds (default 5000, counted in steps of 100). The first call
-starts the subtask (@ext-nje-use) and waits up to a second for it to
-become ready. It returns the number of the event:
+milliseconds (default 5000, counted in steps of 100). It returns the
+number of the event:
 
 #deflist(width: 1.2in,
   [#cmd("#MSG")], [A message arrived. Its text, of up to 120 characters,
     is in #cmd("_DATA"); @ext-nje-data shows the forms it takes. One call
-    returns one message.],
+    returns one message. An entry of NJE38 that is all blanks is no message
+    and is not returned.],
   [#cmd("#STOP")], [The subtask has stopped: after
     #cmd("__NJEDEREGISTER"), or because #cmd("NJERLY") ended its wait with
     return code 8 or 32. After #cmd("NJERLY") ended its wait, #cmd("_RC")
@@ -221,6 +229,10 @@ become ready. It returns the number of the event:
     otherwise), #cmd("-5") if the user has no access to SVC 244. In that
     case the next call tries to attach it again.],
 )
+
+#cmd("_DATA") is set empty by every call and holds text only after
+#cmd("#MSG"), also when the call returns #cmd("#TIMEOUT"), #cmd("#STOP")
+or #cmd("#ERROR").
 
 After #cmd("#STOP") or #cmd("#ERROR"), every further call returns the
 same event at once. Call #cmd("__NJEDEREGISTER") then.
@@ -302,7 +314,8 @@ measurements.]
 
 Under #cmd("IKJEFT01") a message to oneself, #cmd("__NJESEND") to the node
 of #cmd("SYSVAR('SYSNODE')") and the own user ID, arrives at the
-#cmd("__NJERECEIVE") of the same exec. Without access to SVC 244 it returns
+#cmd("__NJERECEIVE") of the same exec, if it is sent after
+#cmd("__NJEREGISTER"): NJE38 drops a message to a user it does not know. Without access to SVC 244 it returns
 #cmd("-5") and writes the message #cmd("BRX0010E") (once) to
 #cmd("STDERR").
 
@@ -318,9 +331,8 @@ ID is converted to upper case and limited to 8 characters, as with
 
 #deflist(width: 1.2in,
   [#cmd("0")], [The subtask ended normally, or there was nothing to end:
-    #cmd("__NJERECEIVE") was never called for that user, or the user was
-    deregistered before, or the subtask had stopped by itself
-    (#cmd("#STOP")).],
+    the subtask could not be attached, or the user was deregistered before,
+    or the subtask had stopped by itself (#cmd("#STOP")).],
   [#cmd("28")], [The user is not registered.],
   [#cmd("-2")], [The subtask had ended in a system abend.],
   [other], [The return code of the subtask: the one that #cmd("NJERLY")
@@ -384,12 +396,25 @@ unchanged.
 
 == Limits <ext-nje-limits>
 
-- *#cmd("PRIVILEGE('ON')") and the first #cmd("__NJERECEIVE").* If
-  #cmd("PRIVILEGE('ON')") is in effect when the first #cmd("__NJERECEIVE")
+- *#cmd("PRIVILEGE('ON')") and #cmd("__NJEREGISTER").* If
+  #cmd("PRIVILEGE('ON')") is in effect when #cmd("__NJEREGISTER")
   attaches the subtask, the job step runs in key 0 and the subtask ends in
   system abend S306. #cmd("__NJERECEIVE") returns #cmd("#ERROR") with
-  #cmd("_RC") #cmd("-2"). Call #cmd("PRIVILEGE('OFF')") before the first
-  #cmd("__NJERECEIVE").
+  #cmd("_RC") #cmd("-2"). Call #cmd("PRIVILEGE('OFF')") before
+  #cmd("__NJEREGISTER").
+- *A message sent before #cmd("__NJEREGISTER").* NJE38 drops it under
+  #cmd("IKJEFT01") (measured with NJE38 2.5.0). It is not queued for a user
+  who is not registered yet.
+- *The order of messages.* Messages that wait together come newest first:
+  four sent in a row under #cmd("IKJEFT01") were returned by four calls
+  as the fourth, third, second, first (measured with NJE38 2.5.0).
+- *Entries NJE38 returns twice, in a TSO session.* At a terminal (TSO line
+  mode), NJE38 2.5.0 returned the message fetched last once more in front
+  of the next one, and a blank entry in front of the first message. The
+  blank entry is not returned (#cmd("#MSG")). A repeat is not dropped: only
+  the text tells it from a second message with the same text, so an exec
+  that must not act twice puts a number into the text. Under
+  #cmd("IKJEFT01") each message came once.
 - *A user abend of the job step.* An abend such as #cmd("ABEND 100") is no
   clean end: NJE38 keeps the registration of the user, and the next
   #cmd("__NJERECEIVE") of that user returns #cmd("#ERROR") with #cmd("_RC")

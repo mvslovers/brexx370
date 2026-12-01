@@ -283,3 +283,6 @@ size = "80x24"
 [tso.JESQMENU.fixtures]
 TSOTEST = ["samples/JESQUEUE.rexx"]
 RXLIB   = ["rxlib/FSSAPI.rexx", "rxlib/FMTLIST.rexx", "rxlib/JESQUEUE.rexx"]
+
+[tso.NJERECV.fixtures]
+TSOTEST = ["test/tso/njerecvl.rexx"]
