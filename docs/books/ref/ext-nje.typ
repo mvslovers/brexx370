@@ -19,8 +19,10 @@ instead; it is described in _BREXX/370 Library and Samples_.
 
 + The NJE38 started task is running. #cmd("MVSVAR('NJE')") is #cmd("1")
   when it is (@ext-tso-mvsvar).
-+ The module #cmd("NJERLY") is in the program search order, like the
-  #cmd("BREXX") module.
++ The module #cmd("NJERLY") is in the program search order of the job step,
+  like the #cmd("BREXX") module. It is in a library of NJE38, not in
+  #cmd("BREXX.LINKLIB"); _Reaching NJERLY_ below says how a step gets to
+  it.
 + The user may use SVC 244, which is READ access to the RAKF profile
   #cmd("SVC244") in the class #cmd("FACILITY"). BREXX/370 is not
   APF-authorized. NJE38 needs the job step to be authorized while
@@ -67,6 +69,38 @@ The lines of the member must stay in ascending order, with the line for all
 users first, or RAKF does not initialize the table. RAKF reads the member
 when it starts: after a change, start it again with #cmd("S RAKF").
 
+#idx("NJERLY")#idx("STEPLIB")#idx("S306")
+*Reaching NJERLY.* #cmd("NJERLY") is in the APF-authorized load library of
+NJE38, not in the library of BREXX/370. Installations differ in whether the
+library is in the link list: the stock #cmd("LNKLST00") of TK5 names
+#cmd("NJE38.AUTHLIB") (_Way 1: With the Usermod MS00100_ in the
+_BREXX/370 User's Guide_), and a system that ran NJE38 with BREXX/370 3.1.0
+had the library in the APF list and not in the link list. A job step reaches #cmd("NJERLY") in one of two ways:
+
++ The library of NJE38 is in the link list.
++ The library of NJE38 is the only #cmd("STEPLIB") of the step. The module
+  #cmd("BREXX") then comes from the link list, so BREXX/370 must be in the
+  link list too (_Putting BREXX.LINKLIB into the Link List_ in the
+  _BREXX/370 User's Guide_).
+
+A TSO session needs it too: #cmd("NJERLY") must be in the search order of
+the logon procedure. If it is not, #cmd("__NJEINIT") ends with error 66
+there, as measured in the foreground and under ISPF.
+
+If #cmd("NJERLY") cannot be reached, #cmd("__NJEINIT") ends with error 66
+and #cmd("SYSVAR('SYSNODE')") returns #cmd("-INACTIVE-"), while
+#cmd("MVSVAR('NJE')") is #cmd("1") because the started task is running
+(@ext-tso-sysvar). A step with #cmd("BREXX.LINKLIB") as its only
+#cmd("STEPLIB") showed this on a system where the link list had no
+#cmd("NJERLY").
+
+A #cmd("STEPLIB") that holds the library of NJE38 together with a library
+that is not APF-authorized, #cmd("BREXX.LINKLIB") for one, ends the step
+with the abend S306 and the message #cmd("IEA703I 306-0C"), naming
+#cmd("NJERLY"). It did so in either order of the two libraries. This is
+what was observed; the cause is not established here. Give the step the
+library of NJE38 alone, or put it into the link list.
+
 *Order of the calls.* Call #cmd("__NJEINIT") once. Call
 #cmd("__NJEREGISTER") with the user ID of the logged-on user, then
 #cmd("__NJERECEIVE") in a loop, and #cmd("__NJESEND") whenever the exec
@@ -87,7 +121,7 @@ function called before #cmd("__NJEINIT") ends in error 65 or 67.
       [all five: #cmd("__NJEINIT") finds NJE38 not running, or another
        function was called before it],
     [66], [_NJE38 interface modul NJERLY not found_],
-      [#cmd("__NJEINIT")],
+      [#cmd("__NJEINIT"); see _Reaching NJERLY_ above],
     [67], [_NJE38 subsystem not initialized_],
       [all but #cmd("__NJEINIT"), when called before it and NJE38 is
        running],
@@ -157,7 +191,8 @@ Checks that the NJE38 started task is running and that the module
 #cmd("NJERLY") can be loaded, and sets the event constants
 (@ext-nje-vars). It must be called before any other NJE38 function. If
 NJE38 is not running it ends in error 65, if #cmd("NJERLY") is not found
-in error 66. It returns no value; call it with #cmd("CALL").
+in error 66 (see _Reaching NJERLY_ in @ext-nje-use). It returns no value;
+call it with #cmd("CALL").
 
 ```
 CALL __njeinit
