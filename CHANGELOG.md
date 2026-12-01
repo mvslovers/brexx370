@@ -22,6 +22,12 @@ All notable changes to BREXX/370 are listed here, newest first.
   job is told from a REXX sample by its name. The library now has 120 members
   (119 before).
 
+### Fixed
+
+- `SYSVAR('SYSNODE')` returns the NJE38 node name without the blanks it was
+  padded with (`MVSA`, no longer `MVSA    `), so it can be compared with a
+  plain node name. `-INACTIVE-` and `not authorized` are unchanged.
+
 ### Documentation
 
 - ISPF dialog variables from an exec (`VPUT`, `VGET`, a `DISPLAY` of a panel
