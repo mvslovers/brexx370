@@ -182,6 +182,18 @@ subtask that the first #cmd("__NJERECEIVE") starts.
 IF __njeregister(userid()) = 24 THEN SAY 'already registered'
 ```
 
+#note[*A defect* (brexx370\#677): *A registration of NJE38 is not noticed.*
+The call does not contact NJE38: the #cmd("24") comes from the table of
+registered users that the exec keeps itself. The call returns #cmd("0") also
+when NJE38 has the user registered already, by an earlier job or after a user abend
+(@ext-nje-limits). Measured in a second job of a user whose first job was
+registered and receiving: #cmd("__NJEREGISTER") returned #cmd("0"),
+#cmd("SYSVAR('SYSNODE')") returned #cmd("-INACTIVE-"), the first
+#cmd("__NJERECEIVE") returned #cmd("#ERROR") with #cmd("_RC") #cmd("24"),
+and #cmd("__NJEDEREGISTER") returned #cmd("24"). #cmd("__NJESEND") of that
+job worked: its messages arrived in the first job. A user can be
+registered once per system.]
+
 === \_\_NJERECEIVE <ext-nje-njereceive>
 
 #idx("__NJERECEIVE")
@@ -195,7 +207,8 @@ become ready. It returns the number of the event:
 
 #deflist(width: 1.2in,
   [#cmd("#MSG")], [A message arrived. Its text, of up to 120 characters,
-    is in #cmd("_DATA"). One call returns one message.],
+    is in #cmd("_DATA"); @ext-nje-data shows the forms it takes. One call
+    returns one message.],
   [#cmd("#STOP")], [The subtask has stopped: after
     #cmd("__NJEDEREGISTER"), or because #cmd("NJERLY") ended its wait with
     return code 8 or 32. After #cmd("NJERLY") ended its wait, #cmd("_RC")
@@ -245,6 +258,48 @@ rc = __njesend('MVSA', 'HERC01', 'HELLO')
 IF rc <> 0 THEN SAY 'message not sent, rc' rc
 ```
 
+*What the return code says.* The return code is the one of the command
+#cmd("NJE38 MSG"). #cmd("0") means that NJE38 accepted the command. It does
+not mean that the message was delivered. In these cases
+#cmd("__NJESEND") returned #cmd("0") and the exec got no notice at all:
+
+- a node that NJE38 does not know, when no link works (with a link up, see
+  below)\;
+- a user on the own node who is not logged on, with no exec receiving\;
+- a node that is defined to NJE38 and whose link is not active.
+
+Nothing arrived anywhere, no message appeared on #cmd("STDERR") or in the
+system log, and #cmd("F NJE38,D FILES") answered _No files queued_.
+
+For a node behind a working link the other node answers in its own way: it
+sends a reply message to the sender, which arrives later in the
+#cmd("__NJERECEIVE") of the exec (@ext-nje-data). A user who is not logged
+on and a node that is not defined there were answered that way, the first at
+once, the second after more than 300 ms, in both cases after
+#cmd("__NJESEND") had returned #cmd("0"). That reply is the only notice an
+exec can get. It comes asynchronously, so a receive window of one case can
+catch the reply of an earlier one, and it comes only when the link works:
+messages sent over a default route while the TCP connection to the other
+node was down disappeared without any reply, although
+#cmd("F NJE38,D NODES") showed the other node as #cmd("Active"). The display
+is no evidence of a working link.
+
+#note[*A defect* (brexx370\#674): *A long text is cut, and #cmd("__NJESEND")
+does not say so.* The check of 265 characters above is the only check. A
+text that passes it can still arrive cut, with return code #cmd("0"), no
+message on #cmd("STDERR") and no duplicate. Measured with messages to a user
+of the own node: on one system the text arrived whole up to 104 characters
+and cut to 104 from 105 on (texts of 105, 119, 120, 121, 130 and 200
+characters)\; on another system, with an 8-character node name and a
+7-character user ID, it was cut to 99 characters. The command line
+#cmd("NJE38 MSG") #var("node") #var("userid") #var("text") was 126 characters
+long in both cases, so the room left for the text is about 126 minus the
+length of #cmd("NJE38 MSG ") #var("node") #cmd(" ") #var("userid")
+#cmd(" ") and depends on the names. A node name taken unstripped from
+#cmd("SYSVAR('SYSNODE')") counts with its blanks. What happens to a text of
+that length that goes to another node was not part of these
+measurements.]
+
 Under #cmd("IKJEFT01") a message to oneself, #cmd("__NJESEND") to the node
 of #cmd("SYSVAR('SYSNODE')") and the own user ID, arrives at the
 #cmd("__NJERECEIVE") of the same exec. Without access to SVC 244 it returns
@@ -277,6 +332,56 @@ ID is converted to upper case and limited to 8 characters, as with
 rc = __njederegister(userid())
 ```
 
+== The Text of a Message <ext-nje-data>
+
+#idx("_DATA")#idx("NJE38", "forms of a message")
+After #cmd("__NJERECEIVE") returned #cmd("#MSG"), #cmd("_DATA") holds the
+text. It is 120 characters long, padded with blanks, and the part that names
+the sender counts into the 120. It has one of four forms, and an exec that
+reads the sender or the text out of #cmd("_DATA") has to tell them apart:
+
+#tab(caption: [The four forms of #cmd("_DATA")])[
+  #table(columns: (1.5in, 1.6in, 1fr),
+    [Origin], [Begins with], [Example],
+    [A user on the own node], [#cmd("From ") #var("user") #cmd(": ")],
+      [#cmd("From HERC01: hello world")],
+    [A user on another node], [#cmd("From ") #var("node") #cmd("(")
+      #var("user") #cmd("): ")], [#cmd("From NODEB(USERB): hello")],
+    [The system of another node, an error reply], [#cmd("From ")
+      #var("node") #cmd(": ")], [#cmd("From NODEB: USERB not logged on"),
+      #cmd("From NODEB: Location NOSUCHND is not defined")],
+    [The arrival of a file for the user], [no #cmd("From"), a message of NJE38
+      with the number #cmd("NJE145I")], [#cmd("NJE145I Received file(0002)
+      from NODEB MAINT for NODEA USERA")],
+  )
+]
+
+The parentheses around the user ID appear only for a user on another node.
+A reply of the other node's system has the node name and no parentheses. A
+line without #cmd("From") announces a file.
+
+*Replies.* The other node answered a message that it could not deliver with
+a reply to the sender (@ext-nje-njesend). The replies seen were
+#cmd("not logged on") for a user and #cmd("Location ... is not defined")
+for a node. They arrive after #cmd("__NJESEND") has returned #cmd("0").
+
+*Files.* When a file arrives for the user, the exec receives the message
+#cmd("NJE145I"). The message of the example names the number of the file, the
+sending node and user, and the receiving node and user.
+#cmd("__NJERECEIVE") does not fetch the file.
+
+*Code page.* All 17 special characters tested (X'4A', X'4F', X'5A', X'5F',
+X'6A', X'A1', X'B0', X'BA', X'BB', X'AD', X'BD', X'C0', X'D0', X'E0',
+X'7B', X'7C' and X'7D' in the sender's code page 037) arrived at another
+node, with lower case kept, and each one showed on the other node as the
+character that its byte has in that node's own code page (IBM-1047):
+X'BA' and X'BB', the square brackets of code page 037, showed as
+#cmd("Ý") and #cmd("¨"). It is inferred from that display that NJE38 does
+not translate the text in transit. That was not confirmed with the bytes on
+the other node, and the direction from another node to this one was not
+measured. Sent to the own user on the own node, the characters arrived
+unchanged.
+
 == Limits <ext-nje-limits>
 
 - *#cmd("PRIVILEGE('ON')") and the first #cmd("__NJERECEIVE").* If
@@ -290,7 +395,19 @@ rc = __njederegister(userid())
   #cmd("__NJERECEIVE") of that user returns #cmd("#ERROR") with #cmd("_RC")
   #cmd("24"), the return code of NJE38 for a user that is registered
   already. It stays so until the operator restarts NJE38 (#cmd("P NJE38"),
-  #cmd("S NJE38")).
+  #cmd("S NJE38")). Measured afterwards, from a new job of another user and
+  from a new TSO session of the same user: #cmd("__NJEREGISTER") returns
+  #cmd("0"), not #cmd("24")\; #cmd("__NJEDEREGISTER") returns #cmd("24")\;
+  and #cmd("SYSVAR('SYSNODE')") returns #cmd("-INACTIVE-") for every user,
+  although #cmd("MVSVAR('NJE')") is still #cmd("1")
+  (brexx370\#677). Do not read #cmd("-INACTIVE-") as "NJE38 is not running"
+  (@ext-tso-sysvar).
+- *A second job of the same user.* NJE38 knows a user once. While one job of
+  the user is registered and receiving, a second job of that user gets
+  #cmd("0") from #cmd("__NJEREGISTER"), #cmd("-INACTIVE-") from
+  #cmd("SYSVAR('SYSNODE')"), #cmd("#ERROR") with #cmd("_RC") #cmd("24") from
+  #cmd("__NJERECEIVE") and #cmd("24") from #cmd("__NJEDEREGISTER"). Its
+  #cmd("__NJESEND") works (brexx370\#677).
 - *#cmd("__NJESEND") only under TSO.* It runs the command #cmd("NJE38") and
   returns #cmd("-3") in a step without the terminal monitor program
   (@ext-nje-njesend).

@@ -943,7 +943,8 @@ Reference_ ("TCPSF"). The sample #cmd("$TCPSERV") uses it.
 #idx("NJE38DIR", "RXLIB member")
 The NJE38 spool browser, an application on FMTLIST. It is started with
 the TSO command #cmd("NJE38DIR") and described there
-(@lib-tsocmd-nje38dir).
+(@lib-tsocmd-nje38dir). It is not usable in release 3.x: the module
+#cmd("IRXNJE38") that it needs is not part of it (brexx370\#681).
 
 == Members Described Elsewhere <lib-rxlib-others>
 

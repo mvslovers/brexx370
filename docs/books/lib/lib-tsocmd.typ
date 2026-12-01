@@ -103,6 +103,23 @@ LA
 === NJE38DIR <lib-tsocmd-nje38dir>
 
 #idx("NJE38DIR command")#idx("NJE38", "spool browser")
+#note[*A defect* (brexx370\#681): *#cmd("NJE38DIR") is not usable in
+release 3.x.* The member calls the TSO command #cmd("IRXNJE38") to list the
+spool (function #cmd("DIR")), to show the details of a file (#cmd("INF"))
+and to purge a file (#cmd("CAN")), and release 3.x has no module
+#cmd("IRXNJE38"): it was not carried over from V2R5M3
+(_BREXX/370 User's Guide_, "Migrating from V2R5M3"). Measured in release
+3.1.0 in the TSO foreground: without the privileged mode the member ends
+with return code 8 and the message that it must run in privileged mode\; with
+#cmd("PRIVILEGE('ON')") it ends with return code 8 and the message
+_NJE38 Application error in RXNJE38_, and #cmd("IRXNJE38") is reported as
+not found (return code #cmd("-3")). The module is in none of the libraries
+searched: #cmd("BREXX.LINKLIB"), #cmd("BREXX.RXLIB"),
+#cmd("SYS1.LINKLIB"), #cmd("SYS2.LINKLIB"), #cmd("SYS1.CMDLIB"),
+#cmd("SYS2.CMDLIB") and the APF library of NJE38. Neither the list nor
+the purge works. The rest of this section describes what the member is
+written to do.]
+
 ```
 REXX -              +
        CALL NJE38DIR
