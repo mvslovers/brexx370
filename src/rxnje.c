@@ -526,6 +526,19 @@ void RxNjeReset(void) {
     }
 }
 
+// The node name as NJE38 keeps it: 8 bytes padded with blanks. dst holds
+// at least 9 bytes and gets the name without the padding.
+static void nodeName(char *dst, const char *src)
+{
+    int len = 8;
+
+    while (len > 0 && src[len - 1] == ' ') {
+        len--;
+    }
+    memcpy(dst, src, len);
+    dst[len] = '\0';
+}
+
 void RxNjeGetNetId(char **netId)
 {
     int rc;
@@ -563,7 +576,7 @@ void RxNjeGetNetId(char **netId)
         P_SUBTASK_INFO info = hashMapGet(subtasks, tempUserId);
 
         if (info != NULL && info->netId[0]) {
-            memcpy(*netId, info->netId, 8);
+            nodeName(*netId, info->netId);
             return;
         }
     }
@@ -581,7 +594,7 @@ void RxNjeGetNetId(char **netId)
         return;
     }
 
-    memcpy(*netId, (void *)(nje_token + 32), 8);
+    nodeName(*netId, (const char *)(nje_token + 32));
 
     njerly(&nje_token, NJE_DEREGISTER, userId);
 }
