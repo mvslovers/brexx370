@@ -35,6 +35,13 @@ All notable changes to BREXX/370 are listed here, newest first.
   `ZP60038`, which Rob Prins publishes on the web. The manuals and
   `tso/README.md` say where to get it and give the checksum of the download.
   BREXX/370 does not check whether it is installed.
+- The Reference says where the NJE38 interface module `NJERLY` lives (the APF
+  library of NJE38, which is not always in the link list), how a job step
+  reaches it (the library in the link list, or as the only `STEPLIB` of the
+  step), that a `STEPLIB` mixing it with a library that is not APF-authorized
+  was observed to end in abend S306, and that `SYSVAR('SYSNODE')` returns
+  `-INACTIVE-` while `MVSVAR('NJE')` is `1` when `NJERLY` is not reached
+  (#683).
 
 ### Fixed
 
