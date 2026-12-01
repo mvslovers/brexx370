@@ -30,6 +30,19 @@ All notable changes to BREXX/370 are listed here, newest first.
   `tso/README.md` say where to get it and give the checksum of the download.
   BREXX/370 does not check whether it is installed.
 
+### Fixed
+
+- `__NJEREGISTER` attaches the NJE38 subtask and registers the user with
+  NJE38 at once, not at the first `__NJERECEIVE`. A message sent between the
+  two was lost, because NJE38 drops a message for a user it does not know
+  (#679).
+- `__NJERECEIVE` sets `_DATA` to an empty string when it returns
+  `#TIMEOUT`, `#STOP` or `#ERROR`; the text of the message before stayed in
+  it (#679).
+- `__NJERECEIVE` no longer returns `#MSG` with 120 blanks as the first
+  message of a TSO session: NJE38 hands out a blank entry there, which is not
+  a message (#680).
+
 ## 3.1.0 (2026-11-06)
 
 Release 3.1.0 follows release 3.0.0 directly. A release 3.0.1 was planned and
