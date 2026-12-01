@@ -369,6 +369,16 @@ else they return #cmd("not authorized"); #cmd("SYSCP") and
 #cmd("SYSCPLVL") also need TSO, else they return
 #cmd("failed, TSO required").
 
+#note[*A defect* (brexx370\#677): *#cmd("-INACTIVE-") does not always mean
+that NJE38 is not running.* After a job ended with a user abend while it was
+registered with NJE38, #cmd("SYSNODE") returned #cmd("-INACTIVE-") for every
+user, from new jobs and from new TSO sessions, until the operator restarted
+NJE38 (#cmd("P NJE38"), #cmd("S NJE38")), although #cmd("MVSVAR('NJE')") was
+#cmd("1"). It also returned #cmd("-INACTIVE-") in a second job of a user
+whose first job was registered and receiving. #cmd("MVSVAR('NJE')")
+(@ext-tso-mvsvar) tells whether the started task is running; see
+@ext-nje-limits.]
+
 The names partly differ from those of TSO/E REXX, which has no
 #cmd("SYSAUTH"), #cmd("SYSRAKF"), #cmd("SYSCP"), #cmd("SYSNODE") or
 #cmd("RXINSTRC").
