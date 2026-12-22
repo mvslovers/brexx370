@@ -6,13 +6,13 @@
   short-title: "BREXX/370 Reference",
   product: "BREXX/370",
   number: "ML03-0002-3",
-  date: "November 2026",
+  date: "December 2026",
   authors: ("Peter Jacob", "Mike Großmann"),
   edition: [
-    #text(font: head-font, weight: "bold", size: 11pt)[Third Edition (November 2026)]
+    #text(font: head-font, weight: "bold", size: 11pt)[Third Edition (December 2026)]
 
     This edition applies to Version 3 Release 1 of BREXX/370
-    (BREXX/370 3.1.0), as built with CC/370 1.6 and LIBC/370 2.28, and to
+    (BREXX/370 3.1.1), as built with CC/370 1.6 and LIBC/370 2.28, and to
     all subsequent releases and modifications until otherwise indicated in
     new editions.
 

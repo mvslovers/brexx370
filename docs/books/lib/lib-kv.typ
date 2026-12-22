@@ -89,8 +89,13 @@ steps:
 + IDCAMS does the same for #cmd("BREXX.KEYREFS").
 
 Before you submit the job, check the job card, and replace the two
-#cmd("VOLUMES(......)") operands by a volume of your system. The job card
-carries #cmd("REGION=8192K"). On MVS 3.8j the region of the job card
+#cmd("VOLUMES(......)") operands by a volume of your system. The volume
+must belong to the catalog that the alias #cmd("BREXX") points to. With a
+volume of another catalog the #cmd("DEFINE") ends with
+#cmd("IDC3024I VOLUME OWNED BY ANOTHER CATALOG") and condition code 12, after
+the #cmd("DELETE") has run. On TK5 the alias points to the user catalog:
+name a volume of that catalog, #cmd("TK5001") for example, and not
+#cmd("WORK01"). The job card carries #cmd("REGION=8192K"). On MVS 3.8j the region of the job card
 replaces the regions of the steps, and on TK5 a larger value ends the job
 with abend S822 (8600K does, 8192K runs): leave the region at 8192K or lower
 it, do not raise it. If #cmd("BREXX.LINKLIB") is not in the link
