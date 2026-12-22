@@ -1,16 +1,19 @@
-# TODO — BREXX/370: 3.0.0 released, 3.1.0 being released
+# TODO — BREXX/370: 3.1.0 released, 3.1.1 being released
 
 **BREXX/370 3.0.0 is released** (tag `v3.0.0`, merge commit e29b733 on
 `master`, 2026-11-02; the milestone V3R0 and the release issue #446 are
 closed). It is the release for TK5 Update 6: fixes, packaging (SMP),
 documentation, **no new language functions** — new REXX function belongs in
 REKX/370 (rekx370). The move to mbt 3 / cc370 + libc370 is done (§0).
-**3.1.0 is content complete** (board, 2026-11-05): `feature/irxexcom` carries
-`version = "3.1.0"` and the SMP function `TBRX310`, which deletes `TBRX301`
-and `TBRX300`; what is left is the merge to `master`, the tag and the
-release page. V3R0M1 was skipped.
+**3.1.0 is released** (tag `v3.1.0`, 2026-11-06; the SMP function `TBRX310`
+deletes `TBRX301` and `TBRX300`). V3R0M1 was skipped.
+**3.1.1 is a patch release of 3.1.0** (board, 2026-12-22; milestone V3R1M1,
+release issue #716): the fixes that are on `master` since `v3.1.0`, no new
+feature. It is the SMP function `TBRX311`, which deletes `TBRX310`, both
+explicit in `mbt.toml`; the next minor (3.2.0) must name `TBRX311` in
+`delete` explicitly.
 
-## Milestones (GitHub is the source; state 2026-11-05)
+## Milestones (GitHub is the source; state 2026-12-22)
 
 **V3R0** (version 3.0.0) — released, milestone closed. The release page is
 `internals/release-page-3.0.0.md`; it also carries the documented limits of
@@ -34,6 +37,15 @@ the NJE38 functions (#505). What it delivered:
 **V3R0M1** (version 3.0.1) — not released, skipped by board decision
 (2026-11-05). Its fixes are done and listed in `CHANGELOG.md` under 3.1.0;
 the Guide describes the way 3.0.0 to 3.1.0 only.
+
+**V3R1M1** (version 3.1.1) — patch release of 3.1.0, `TBRX311` deleting
+`TBRX310` (#716). It carries the job `$$CREKEY` in `BREXX.SAMPLIB` (#662,
+#669; 120 members, 119 before), the `RXCONSOL`/`NJE38CMD` fixes (#676),
+`SYSVAR('SYSNODE')` without blanks and without losing the authorization
+(#682, #690), `__NJEREGISTER`/`__NJERECEIVE` (#679, #680), the first-line
+comment of the SAMPLIB execs (#712) and the `$DATE` sample (#711), and the
+documentation of the reworked ZP60038 (#655) and of `NJERLY` (#683). The
+books are #717.
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150

@@ -24,6 +24,10 @@ The GitHub milestones are the plan:
   BRXVTOC, the toolchain pin.
 - **3.1.0**: cleanup (#134, #133, #316), and what 3.0.0 defers
   (#264, #284, #447, #150).
+- **3.1.1** (V3R1M1): patch release of 3.1.0, the fixes on `master` since
+  `v3.1.0`, no new feature; FMID `TBRX311`, which deletes `TBRX310`, both
+  explicit in `mbt.toml` (#716). The next minor must name `TBRX311` in
+  `delete` explicitly.
 
 The decisions for 3.0.0 are in TODO.md ("Decisions (maintainer)") and in the
 issues they name (#273, #264, #448). SMP FMID prefix is `TBRX` (TODO.md §5).
