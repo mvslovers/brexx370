@@ -2,7 +2,11 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
-## Unreleased
+## 3.1.1 (2026-12-23)
+
+Release 3.1.1 is a patch release of 3.1.0: it has no new language function.
+It is the SMP function `TBRX311`, which replaces `TBRX310` of release 3.1.0
+in one step.
 
 ### Added
 
@@ -17,7 +21,7 @@ All notable changes to BREXX/370 are listed here, newest first.
   `STEPLIB` line. It starts with a `DELETE` of both clusters, so running it
   again on a database in use destroys the data; the job says so at the top and
   at each `DELETE`. The clusters start at 10 and 5 cylinders and extend
-  themselves.
+  themselves (#662, #669).
 - Jobs in `BREXX.SAMPLIB` are named `$$` and six more characters, so that a
   job is told from a REXX sample by its name. The library now has 120 members
   (119 before).
@@ -35,37 +39,19 @@ All notable changes to BREXX/370 are listed here, newest first.
   ran under `IKJEFT01` in a batch job: they looked for the job's own command
   in the master trace table under a `TSU` number because `SYSVAR('SYSTSO')` is
   1 there, but the job is a `JOB`. The prefix now comes from
-  `MVSVAR('JOBNUMBER')`.
+  `MVSVAR('JOBNUMBER')` (#676).
 - `RXCONSOL` and `NJE38CMD` returned only the first line of a reply when the
   second line of the reply did not end in a number, for example the replies of
   the NJE38 `D NODES` command and of the JES2 command `$D Q`. They now return
-  all lines of the reply, as the call with the `'STEM'` option does.
+  all lines of the reply, as the call with the `'STEM'` option does (#676).
 - `SYSVAR('SYSNODE')` returns the NJE38 node name without the blanks it was
   padded with (`MVSA`, no longer `MVSA    `), so it can be compared with a
-  plain node name. `-INACTIVE-` and `not authorized` are unchanged.
+  plain node name. `-INACTIVE-` and `not authorized` are unchanged (#682).
 - After `SYSVAR('SYSNODE')` an exec under `PRIVILEGE('ON')` stays authorized
   while the NJE38 started task is running. The NJE38 relay returned in the
   key of the job step, and the next store into protected storage, such as
   the CVT through `STORAGE()`, ended the exec with a caught S0C4 and RC 8.
-  Without NJE38 started nothing changes.
-
-### Documentation
-
-- ISPF dialog variables from an exec (`VPUT`, `VGET`, a `DISPLAY` of a panel
-  that shows or fills variables) need the current version of the PTF
-  `ZP60038`, which Rob Prins publishes on the web. The manuals and
-  `tso/README.md` say where to get it and give the checksum of the download.
-  BREXX/370 does not check whether it is installed.
-- The Reference says where the NJE38 interface module `NJERLY` lives (the APF
-  library of NJE38, which is not always in the link list), how a job step
-  reaches it (the library in the link list, or as the only `STEPLIB` of the
-  step), that a `STEPLIB` mixing it with a library that is not APF-authorized
-  was observed to end in abend S306, and that `SYSVAR('SYSNODE')` returns
-  `-INACTIVE-` while `MVSVAR('NJE')` is `1` when `NJERLY` is not reached
-  (#683).
-
-### Fixed
-
+  Without NJE38 started nothing changes (#690).
 - `__NJEREGISTER` attaches the NJE38 subtask and registers the user with
   NJE38 at once, not at the first `__NJERECEIVE`. A message sent between the
   two was lost, because NJE38 drops a message for a user it does not know
@@ -76,6 +62,34 @@ All notable changes to BREXX/370 are listed here, newest first.
 - `__NJERECEIVE` no longer returns `#MSG` with 120 blanks as the first
   message of a TSO session: NJE38 hands out a blank entry there, which is not
   a message (#680).
+
+### Documentation
+
+- ISPF dialog variables from an exec (`VPUT`, `VGET`, a `DISPLAY` of a panel
+  that shows or fills variables) need the current version of the PTF
+  `ZP60038`, which Rob Prins publishes on the web. The manuals and
+  `tso/README.md` say where to get it and give the checksum of the download.
+  BREXX/370 does not check whether it is installed (#655, #660).
+- The manuals describe the job `$$CREKEY` (the Library Reference, the
+  Installation chapter), and how to run an exec in a batch job with
+  `PGM=BREXX,PARM='RXRUN'` or with `IKJEFT01` and `SYSTSIN`, without the
+  procedures `RXTSO` and `RXBATCH` (#662, #669). They also state that
+  `BREXX.JCL`, `BREXX.PROCLIB` and `BREXX.CMDLIB` are not installed from
+  release 3.2.0 on; nothing is removed in this release (#665).
+- The NJE38 sections of the Reference and the Library Reference give what was
+  measured with two nodes: the forms of `_DATA` after `__NJERECEIVE`, what
+  return code 0 of `__NJESEND` does and does not mean, the silent cut of a
+  long text, a registration that `__NJEREGISTER` does not notice, and that
+  `NJE38DIR` is not usable in release 3.x because the module `IRXNJE38` is
+  not part of it (#674, #675, #677, #681, #685). `NJE38CMD` lists the
+  operands of `D` that NJE38 accepts (#676).
+- The Reference says where the NJE38 interface module `NJERLY` lives (the APF
+  library of NJE38, which is not always in the link list), how a job step
+  reaches it (the library in the link list, or as the only `STEPLIB` of the
+  step), that a `STEPLIB` mixing it with a library that is not APF-authorized
+  was observed to end in abend S306, and that `SYSVAR('SYSNODE')` returns
+  `-INACTIVE-` while `MVSVAR('NJE')` is `1` when `NJERLY` is not reached
+  (#683).
 
 ## 3.1.0 (2026-11-06)
 
