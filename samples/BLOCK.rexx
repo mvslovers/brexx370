@@ -1,3 +1,4 @@
+/* REXX */
 
                 /* This program is block structured ! */
         /* Author unknown - ported to REXX from ND Fortran by */

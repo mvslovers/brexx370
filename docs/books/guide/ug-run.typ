@@ -30,6 +30,10 @@ of a partitioned data set, or a sequential data set that holds the exec.
 With the usermod ZMG0001 installed (@ug-install-zmg), an exec also runs
 when it is called like a TSO command, by its name or with #cmd("%")
 #var("name"), and with the TSO command #cmd("EXEC").
+A member called as #cmd("EXEC 'dsn(member)'"), without the operand
+#cmd("EXEC"), needs the same first line as a member in #cmd("SYSPROC"), a
+comment containing #cmd("REXX") (@ug-calling); without it TSO takes the
+member for a CLIST.
 
 #idx("argument", "of an exec")
 *The argument.* Called as a TSO command, the exec gets the rest of the

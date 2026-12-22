@@ -1,3 +1,4 @@
+/* REXX */
 max=20
 ll1=llcreate()                       /* Create Linked List */
 ll2=llcreate()                       /* Create Linked List */

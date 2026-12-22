@@ -1,3 +1,4 @@
+/* REXX */
 call listvols                        -- which Volumes are contained this MVS
 say 'MVS Volume Statistics'
 say '                  +- TRACKS +   Track  +------ Tracks ------ %'||,

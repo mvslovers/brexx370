@@ -1,3 +1,4 @@
+/* REXX */
         say copies('-',60)
         say "Create an Integer Array"
         say copies('-',60)

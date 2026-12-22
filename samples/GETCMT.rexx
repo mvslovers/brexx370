@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Select Data Sections out of REXX comment"
 say copies('-',60)

@@ -1,3 +1,4 @@
+/* REXX */
 xmax=1000
 do i=1 to xmax
    fred.i=i". record"

@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',50)
 say "Select Lines if ON is contained"
 say copies('-',50)

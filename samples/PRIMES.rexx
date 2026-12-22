@@ -1,3 +1,4 @@
+/* REXX */
 /* ////////////////////////////////////////////////////////// */
 /* // Name: Peter M. Maurer                                   */
 /* // Program: Sieve of Eratosthenes                          */

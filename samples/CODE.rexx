@@ -1,3 +1,4 @@
+/* REXX */
 /* encode and decode a file */
 parse arg seed filei fileo .
 

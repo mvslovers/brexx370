@@ -1,3 +1,4 @@
+/* REXX */
 call import KeyValue
 call dbmsglv 'N'
 call dbopen

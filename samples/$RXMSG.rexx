@@ -1,3 +1,4 @@
+/* REXX */
 say '**** Print all Messages'
 call display
 say '**** Print only Warning Messages and above'

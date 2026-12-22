@@ -1,4 +1,4 @@
-/*
+/* REXX
  * Print all characters supported by BREXX.R(BANNER)
  */
 ADDRESS MVS

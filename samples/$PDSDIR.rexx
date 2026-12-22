@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Display Directory of  SYS2.PROCLIB"
 say copies('-',60)

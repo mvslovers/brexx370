@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',50)
 say "Read External into Sarray"
 say copies('-',50)

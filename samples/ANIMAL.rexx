@@ -1,3 +1,4 @@
+/* REXX */
 /* Written by Stig Hemmer <stig@solan.unit.no> */
 
 node = 'an elephant'

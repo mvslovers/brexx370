@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Base 64 Encoding/Decoding"
 say copies('-',60)

@@ -1,4 +1,4 @@
-/* --------------------------------------------------------------------------
+/* REXX ---------------------------------------------------------------------
  * FMTMON is an FSS application that refreshes itself every xxx milliseconds
  *    the refresh takes place in the call-back procedure MonTimeOut it must
  *    provide a new buffer or just return

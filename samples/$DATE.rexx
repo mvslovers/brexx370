@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Some Date functions"
 say copies('-',60)
@@ -44,9 +45,9 @@ say 'Days/Century 'today('century')
  * Examples of DATE()
  * ---------------------------------------------------------------------
  */
- say 'Christmas 2018           'DATE('LONG',24.12.2018,'GERMAN')
- say 'Weekday  XMAS 2018       'DATE('weekday','12/24/2023','US')
- say 'days/year Xmas 2018      'DATE('days','24/12/2018','European')
+say 'Christmas Eve 2018  ' DATE('LONG','24.12.2018','GERMAN')
+say 'Weekday XMAS Eve    ' DATE('weekday','12/24/2018','US')
+say 'days/year XMAS Eve  ' DATE('Days','24/12/2018','European')
  say 'days since 1.1.1         'DATE('base','24/12/2018','European')
  say 'days since 24. Nov -4714 'DATE('JDN','21/02/2023','European')
  say 'days since 1. Jan 1970   'DATE('Unix','21.02.2023','European')
