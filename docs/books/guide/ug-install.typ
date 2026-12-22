@@ -92,15 +92,17 @@ profiles of step 7, in any release; the #cmd("VOLUME") lines of step 3 on TK5
 accepted and the staging libraries are deleted by hand (step 10).
 
 *Release 3.1.1.* The package of release 3.1.1 (#cmd("TBRX311")) was
-installed over an accepted release 3.1.0 in a TK5 system, with the
+installed in a TK5 system into which release 3.1.0 had been installed, from
+its release page, with the steps of this chapter. It was run in two states
+of release 3.1.0, *accepted* and *applied and not accepted*, each with the
 installation job and the accept job and without the allocation job
 (_Upgrading from Release 3.1.0_ below). The lists of members (step 4), the
 #cmd("LIST") output of both zones and the version line (step 9) were read
 back. The runs named above were made with the package of release 3.1.0, whose
 function is #cmd("TBRX310") where this chapter writes #cmd("TBRX311"): the
 messages and condition codes that this chapter quotes from them name that
-function. *Not run with release 3.1.1:* a clean system, MVS/CE, and an
-upgrade over a release 3.1.0 that is applied and not accepted.
+function. *Not run with release 3.1.1:* a system that has no release 3.1.0,
+MVS/CE, #cmd("RESTORE") of the function, and every step not named above.
 Check the list of members (step 4) after you have installed.]
 
 TK5 Update 6 comes with BREXX/370 3.1.0 installed: #cmd("BREXX.LINKLIB") is
@@ -202,7 +204,8 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   only if the step before it ended with condition code 0, and on a system
   that does not have release 3.1.0 the whole job ends with condition
   code 0. Over an accepted release 3.1.0 it ends with
-  condition code 4, as described under _Upgrading from Release 3.1.0_. The job does not accept the function and does
+  condition code 4, and over one that is applied and not accepted with
+  condition code 0, as described under _Upgrading from Release 3.1.0_. The job does not accept the function and does
   not delete the staging libraries: the accept is the last step of this
   chapter (step 10), and you take it after you have tried the installation.
   #cmd("DELOLD") deletes #cmd("BREXX.CMDLIB"), #cmd("BREXX.JCL") and
@@ -268,9 +271,11 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   The version line (#cmd("PARSE VERSION")) has the form
   #cmd("BREXX/370 V3R1M1 (Mmm dd yyyy)"): the product, the version of release
   3.1.1 and the date of the build, with a blank in front of a one-digit
-  day. #cmd("version()") returns #cmd("V3R1M1"). In the runs of release 3.1.0
-  the line was #cmd("BREXX/370 V3R1M0 (Nov  5 2026)") and the program
-  #cmd("RX") returned the same.
+  day. #cmd("version()") returns #cmd("V3R1M1"). In the runs of release 3.1.1
+  the line was #cmd("BREXX/370 V3R1M1 (Dec 22 2026)"), the date of the test
+  build, and the programs #cmd("BREXX"), #cmd("REXX") and #cmd("RX") returned
+  the same. In the runs of release 3.1.0 it was
+  #cmd("BREXX/370 V3R1M0 (Nov  5 2026)").
 + *Accept the function, only when you are satisfied.* Submit the accept job
   of the package. Its first step, #cmd("GUARD"), looks for #cmd("TBRX311") in
   the target zone. If it is not applied, the step ends with condition code 4
@@ -341,22 +346,34 @@ with its aliases #cmd("REXX") and #cmd("RX"), #cmd("BRXVTOC"),
 #cmd("BRXVSMIO") and #cmd("BRXVSMTR")). It is the way from a release that
 SMP has recorded: #cmd("LIST CDS SYSMOD(TBRX310)") shows the function. It is
 the way of a TK5 Update 6 system, which comes with release 3.1.0. The upgrade
-was run on TK5 over an accepted release 3.1.0.
+was run on TK5 in two states of release 3.1.0:
+
+- release 3.1.0 accepted;
+- release 3.1.0 applied and not accepted.
 
 The upgrade differs from the installation above in three places:
 
 + *Do not run the allocation job.* The libraries exist.
-+ *The installation job ends with condition code 4*, and that is the normal
-  end. #cmd("RECV") and #cmd("APPLYCHK") end with condition code 0.
-  #cmd("APPLY") ends with condition code 4 with one message only, after the
-  message that the apply of #cmd("TBRX311") succeeded (#cmd("HMA2270")):
++ *The installation job ends with condition code 4 or 0*, depending on the
+  state of release 3.1.0, and both are the normal end. #cmd("RECV") and
+  #cmd("APPLYCHK") end with condition code 0 in both states.
+
+  *Release 3.1.0 accepted:* #cmd("APPLY") ends with condition code 4 with
+  one message only, after the message that the apply of #cmd("TBRX311")
+  succeeded (#cmd("HMA2270")):
   ```
   HMA2461 SYSMOD TBRX310 NOT FOUND ON SMPSCDS LIBRARY
   ```
   SMP names the function it deletes and does not find it on its backup data
-  set. Another message at condition code 4, or a code of 8 or higher, is
-  not the normal end: do not accept.
-+ *The accept ends with condition code 0.* It accepts #cmd("TBRX311") and
+  set.
+
+  *Release 3.1.0 applied and not accepted:* the job ends with condition
+  code 0, and the listing has no #cmd("HMA2461"). A condition code above 0
+  is not the normal end here: do not accept.
+
+  Another message at condition code 4, or a code of 8 or higher, is not the
+  normal end: do not accept.
++ *The accept ends with condition code 0* in both states. It accepts #cmd("TBRX311") and
   deletes the staging libraries, as step 10 describes.
 
 The steps, in order:
@@ -365,7 +382,8 @@ The steps, in order:
   and 3 above). The job deletes and receives #cmd("BREXX.CMDLIB"),
   #cmd("BREXX.JCL") and #cmd("BREXX.PROCLIB") again: copy what you changed in
   them first.
-+ Submit the installation job. It ends with condition code 4 as described.
++ Submit the installation job. It ends with condition code 4 or 0 as
+  described.
 + *Check the result by listing the libraries*, not by the condition codes.
   The members of the libraries are those of the clean installation:
   #tab(caption: [Members of the libraries of release 3.1.1])[
@@ -381,7 +399,10 @@ The steps, in order:
   ]
   Release 3.1.0 had 119 members in #cmd("BREXX.SAMPLIB"). Release 3.1.1
   adds the job #cmd("$$CREKEY") (_BREXX/370 Library and Samples_, "The
-  Key/Value Database"); the other counts stay.
+  Key/Value Database"); the other counts stay. The distribution libraries
+  hold the accepted copy until the accept: before it,
+  #cmd("BREXX.ARXSAMP") still has the 119 members of release 3.1.0, and it
+  has 120 after the accept.
   #cmd("LIST CDS SYSMOD(TBRX311)") shows #cmd("REC APP"), and
   #cmd("LIST CDS MOD(BREXX,BRXVTOC,BRXVSMIO,BRXVSMTR)") shows the four
   modules with #cmd("TBRX311") as #cmd("FMID") and #cmd("RMID").
@@ -389,7 +410,7 @@ The steps, in order:
   of step 6 and the TSO setup stay as they are: the library has the name
   and the volume it had. #cmd("PARSE VERSION") begins with
   #cmd("BREXX/370 V3R1M1").
-+ Submit the accept job. It ends with condition code 0.
++ Submit the accept job. It ends with condition code 0 in both states.
 + Check again, in both zones. #cmd("LIST CDS SYSMOD(TBRX311)") and
   #cmd("LIST ACDS SYSMOD(TBRX311)") show #cmd("REC APP ACC") (in the ACDS
   also #cmd("RGN")). The deleted predecessor stays as an entry:
@@ -1278,8 +1299,7 @@ SAY v
 The version shown must be the release you installed, in the form
 #cmd("BREXX/370 V3R1M1 (Mmm dd yyyy)"), where the date is the build date of
 your package, written with the month abbreviation and the day padded with a
-blank, as in #cmd("Nov  5 2026"). The form is that of the program; it was not
-captured from a run.
+blank (#cmd("Nov  5 2026") in a run of release 3.1.0).
 
 #idx("line numbers", "in an exec")
 *Keep execs free of line numbers.* BREXX/370 reads columns 73 to 80 as part
