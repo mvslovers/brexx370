@@ -2,7 +2,7 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
-## 3.1.1 (2026-12-23)
+## 3.1.1 (2026-12-22)
 
 Release 3.1.1 is a patch release of 3.1.0: it has no new language function.
 It is the SMP function `TBRX311`, which replaces `TBRX310` of release 3.1.0
