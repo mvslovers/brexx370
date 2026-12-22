@@ -1,3 +1,4 @@
+/* REXX */
 /* Extract Data from a certain line of a SARRAY */
 say copies('-',60)
 say "Extract Data from a SARRAY"

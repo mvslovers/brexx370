@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',32)
 say "Read External in Sarray Sort Song List "
 say copies('-',32)

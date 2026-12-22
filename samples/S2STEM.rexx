@@ -1,3 +1,4 @@
+/* REXX */
 smax=1000
 s1=screate(smax)
 do i=1 to smax

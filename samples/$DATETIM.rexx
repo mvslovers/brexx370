@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Date Time Functions"
 say copies('-',60)

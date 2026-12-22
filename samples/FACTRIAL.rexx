@@ -1,3 +1,4 @@
+/* REXX */
 /* recursion test of factorial */
 /* note: this implementation of rexx uses two kinds of
          of numbers integers (C long (4-bytes) numbers from -2E9 upto 2E9),

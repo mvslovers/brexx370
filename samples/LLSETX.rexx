@@ -1,3 +1,4 @@
+/* REXX */
 dsnin=mvsvar("REXXDSN")
 ll1=llread("'"dsnin"(lldata)'")      /* Create Linked List */
 say copies('-',32)

@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------------
+/* REXX ----------------------------------------------------------------
  * LISTALCS find allocated ddnames and datasets (file LISTALC)
  * numfiles=LISTALCX(<PRINT/NOPRINT>)
  *   numfiles    files found

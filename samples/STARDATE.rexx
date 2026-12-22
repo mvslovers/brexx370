@@ -1,3 +1,4 @@
+/* REXX */
         say STDATE()
         say STDATE('XE', 89898.41 ,'SDW')
         say STDATE('SDW','12/31/2322','XU')

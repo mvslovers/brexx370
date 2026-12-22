@@ -1,3 +1,4 @@
+/* REXX */
         /* -------------------------------------------------------------
          * How to start a STARGATE Server
          *    rc=stargate('RECEIVE','xxx.xxx.xx',3205)

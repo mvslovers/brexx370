@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------------
+/* REXX ----------------------------------------------------------------
  * TCP Server Example
  *     Server handling is done in TCPSF (generic)
  *     Only Events are defined here as call-back routines

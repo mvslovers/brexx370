@@ -1,3 +1,4 @@
+/* REXX */
 /*MONDAY GAME A4 optimized via ROPT by MIKEL@UWF on 22 Feb 1987 at 16:47:13*/;
 BEGIN:;
 call CP "SET MSG OFF";

@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------------
+/* REXX ----------------------------------------------------------------
  * Generate an Input Screen for 9 input fields distributed to 4 columns
  *   by calling FMTCOLUMN the passed text/fields are
  *   separated as follows:

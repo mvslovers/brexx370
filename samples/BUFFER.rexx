@@ -1,3 +1,4 @@
+/* REXX */
 say "Stack demo program"
 say "The numbers lines in each line shows the TOTAL number of items QUEUED()"
 say "in all buffers, the number of items in the topmost buffer QUEUED('T')"

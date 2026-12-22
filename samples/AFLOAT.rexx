@@ -1,3 +1,4 @@
+/* REXX */
         say copies('-',60)
         say "Create a Float Array"
         say copies('-',60)

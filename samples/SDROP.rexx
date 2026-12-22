@@ -1,3 +1,4 @@
+/* REXX */
 /*  copies('-',50)
 say "Read External into Sarray, select Subset"
 say copies('-',50) */

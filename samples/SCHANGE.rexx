@@ -1,3 +1,4 @@
+/* REXX */
         SAY COPIES('-',50)
         SAY "READ EXTERNAL INTO SARRAY, SELECT SUBSET"
         SAY COPIES('-',50)

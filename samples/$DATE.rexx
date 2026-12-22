@@ -1,3 +1,4 @@
+/* REXX */
 say copies('-',60)
 say "Some Date functions"
 say copies('-',60)

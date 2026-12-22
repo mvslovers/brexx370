@@ -1,3 +1,4 @@
+/* REXX */
         /* Read from the keyboard and interpret REXX instructions.            */
 
         PARSE ARG yourMotherShouldKnow /* any instruction on the command? */

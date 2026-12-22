@@ -1,3 +1,4 @@
+/* REXX */
 parse arg msg
 if msg = '' then do
    say "syntax: [rx.exe] banner.r <message>"
