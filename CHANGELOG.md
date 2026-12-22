@@ -32,7 +32,7 @@ in one step.
   first line, so `EXEC 'BREXX.SAMPLIB(member)'` without the `EXEC` keyword runs
   it instead of failing as a CLIST (#712). The data members that other samples
   read (`CITIES`, `COUNTRY`, `LLDATA`, `LLTEMP`, `HOUSING`, `HOUSING2`,
-  `#VSAMDAT`) are unchanged.
+  `#VSAMDAT`, `SGTCPLST`) are unchanged.
 - The `DATE()` examples in the sample `$DATE` mixed the years 2018 and 2023;
   the weekday example now shows Monday for 24 December 2018 (#711).
 - `RXCONSOL` and `NJE38CMD`, which uses it, failed with error 40 when the exec
