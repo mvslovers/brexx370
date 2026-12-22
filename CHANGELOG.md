@@ -24,6 +24,13 @@ All notable changes to BREXX/370 are listed here, newest first.
 
 ### Fixed
 
+- Every exec in `BREXX.SAMPLIB` now has a comment containing `REXX` on its
+  first line, so `EXEC 'BREXX.SAMPLIB(member)'` without the `EXEC` keyword runs
+  it instead of failing as a CLIST (#712). The data members that other samples
+  read (`CITIES`, `COUNTRY`, `LLDATA`, `LLTEMP`, `HOUSING`, `HOUSING2`,
+  `#VSAMDAT`) are unchanged.
+- The `DATE()` examples in the sample `$DATE` mixed the years 2018 and 2023;
+  the weekday example now shows Monday for 24 December 2018 (#711).
 - `RXCONSOL` and `NJE38CMD`, which uses it, failed with error 40 when the exec
   ran under `IKJEFT01` in a batch job: they looked for the job's own command
   in the master trace table under a `TSU` number because `SYSVAR('SYSTSO')` is
