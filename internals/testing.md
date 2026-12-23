@@ -6,8 +6,9 @@ history, the `mvstest.py` directives and the measured facts about the stands.
 
 ## CI: `mvs-test.yml` history
 
-- `mvs-test.yml` is green since #140: the expected state is "191/191 passed"
-  (183 steps on 2026-10-11, master after #421, the first run on mbt 3, run
+- `mvs-test.yml` is green since #140: the expected state is "230/230 passed"
+  (229 on master on 2026-12-22, run 51170703630; `mult64`, #724, made it 230.
+  Older counts: 183 steps on 2026-10-11, master after #421, the first run on mbt 3, run
   38139090496; `hfpovfl` and `version` made it 185; #444 added five more:
   `vsamio` with the two IDCAMS steps around it, `vtoc` and `vtocbat`;
   #459 added `matovfl`).
