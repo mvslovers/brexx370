@@ -200,8 +200,16 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   the job. Its steps delete the
   data sets the six files are unpacked into (#cmd("DELOLD")), unpack the six
   files, receive the function (#cmd("RECV")), check the apply
-  (#cmd("APPLYCHK")) and apply it. Each of the steps after the unpacking runs
-  only if the step before it ended with condition code 0, and on a system
+  (#cmd("APPLYCHK")) and apply it. #cmd("RECV") runs only if the last
+  unpacking step, #cmd("RECV6"), ended with condition code 0.
+  #cmd("APPLYCHK") and #cmd("APPLY") name #cmd("RECV6") as well as the SMP
+  steps before them, because JCL makes no #cmd("COND") test against a step
+  that was bypassed: a step that named only #cmd("RECV") would run behind a
+  #cmd("RECV") that #cmd("RECV6") had bypassed. The steps #cmd("RECV1") to
+  #cmd("RECV5") have no test, and no later step names them. The excerpt
+  below shows the three cards of release 3.1.2. In the job of release 3.1.1,
+  #cmd("APPLYCHK") and #cmd("APPLY") do not name #cmd("RECV6"), so they run
+  behind a failed #cmd("RECV6"). On a system
   that does not have release 3.1.0 the whole job ends with condition
   code 0. Over an accepted release 3.1.0 it ends with
   condition code 4, and over one that is applied and not accepted with
@@ -211,6 +219,15 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   #cmd("DELOLD") deletes #cmd("BREXX.CMDLIB"), #cmd("BREXX.JCL") and
   #cmd("BREXX.PROCLIB") of an earlier installation, so that the unpacking can
   run again: copy what you changed in them before you submit the job.
+
+  ```
+  //RECV    EXEC SMPREC,COND=(0,NE,RECV6)
+  ...
+  //APPLYCHK EXEC SMPAPP,COND=((0,NE,RECV6),(0,NE,RECV.HMASMP))
+  ...
+  //APPLY   EXEC SMPAPP,COND=((0,NE,RECV6),(0,NE,RECV.HMASMP),
+  //             (0,NE,APPLYCHK.HMASMP))
+  ```
 
   *The job cannot simply be submitted a second time.* The function is then
   received already: the #cmd("RECEIVE") ends with condition code 8 and
