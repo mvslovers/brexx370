@@ -6,14 +6,20 @@ version = "3.1.1"
 kind = "application"
 
 [toolchain]
-# mbt 3.0 or later in the 3.0 series. The package needs from mbt 3.0.0:
+# mbt 3.2 or later in the 3.2 series. The package needs from mbt 3.0.0:
 # ++MAC/++SRC elements over TXLIB (mvslovers/mbt#310), DD overrides in SMPAPP
 # order (mvslovers/mbt#316), a DD name of its own for each SMP library
 # (target_dd, distlib_dd, lklib_dd; mvslovers/mbt#322), and an installation job
 # that ends after the APPLY with an accept job of its own, whose ACCEPT carries
 # BYPASS(REQ) when [smp] prereq is set (mvslovers/mbt#328). An installed mbt
 # switches to the pinned series (MIGRATION.md, section 1).
-mbt = "3.0"
+# 3.2.0: the steps of the installation job name the steps that bypass the
+# RECV (mvslovers/mbt#380). With 3.0.x, APPLYCHK and APPLY tested only
+# RECV.HMASMP; JCL does not evaluate a COND test on a bypassed step, so a
+# failed unpack step (RECV6) flushed RECV and APPLYCHK still ran (#722).
+# From 3.2.0 on, APPLYCHK and APPLY also name RECV6, and all three SMP steps
+# end NOT EXECUTED behind a failed unpack.
+mbt = "3.2"
 # The libc370 the MVS test run (mvs-test.yml) and a release build against.
 # build.yml follows libc370 main, so a cc370/libc370 regression shows up in
 # a PR build. Why each level was needed:
