@@ -49,7 +49,7 @@ first.
 - The Installation chapter of the Guide shows the three cards of the
   installation job that decide whether the SMP steps run (`RECV`, `APPLYCHK`,
   `APPLY`) and says which steps they test, and it describes the installation
-  of `TBRX312` and the upgrade from release 3.1.1 (#722). The three manuals
+  of `TBRX312` and the upgrade from release 3.1.1 (#728). The three manuals
   are in their Fourth Edition (ML03-0001-4, ML03-0002-4, ML03-0003-4) for
   release 3.1.2 (#728). Release 3.1.2 itself was not installed on a system
   for the manuals; the Guide says so.
