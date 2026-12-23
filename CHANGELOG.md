@@ -52,8 +52,10 @@ first.
   `APPLY`) and says which steps they test, and it describes the installation
   of `TBRX312` and the upgrade from release 3.1.0 or 3.1.1 (#728, #731). The
   three manuals are in their Fourth Edition (ML03-0001-4, ML03-0002-4,
-  ML03-0003-4) for release 3.1.2 (#728). Release 3.1.2 itself was not installed on a system
-  for the manuals; the Guide says so.
+  ML03-0003-4) for release 3.1.2 (#728). The Guide quotes the condition codes
+  and messages of runs of the package on TK5 systems: the upgrade over release
+  3.1.1 and over release 3.1.0, each in both states (accepted, and applied and
+  not accepted), and a clean installation (#728).
 
 ## 3.1.1 (2026-12-22)
 
