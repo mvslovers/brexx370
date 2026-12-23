@@ -2,7 +2,7 @@ schema = 3
 
 [project]
 name = "brexx370"
-version = "3.1.1"
+version = "3.1.2"
 kind = "application"
 
 [toolchain]
@@ -139,17 +139,19 @@ sources = ["asm/rxvsmio2.asm"]
 readme = "README.md"
 
 [smp]
-# TBRX311, the id of 3.1.1: a patch release has an explicit fmid and delete
+# TBRX312, the id of 3.1.2: a patch release has an explicit fmid and delete
 # (.workspace/context/smp.md), because mbt derives only minor ids. It deletes
-# TBRX310, the id of 3.1.0, which deletes TBRX301 and TBRX300 itself (3.0.1
-# was never published, but a package built from its sources may have been
-# installed). The next minor (3.2.0) would derive TBRX320 deleting TBRX310,
-# which no longer owns the modules: SMP would install nothing at RC 0 (the
-# ownership wall). So 3.2.0 must set delete = ["TBRX311"] explicitly.
+# TBRX311, the id of 3.1.1, and nothing else: a system that has release 3.1.0
+# (TK5 Update 6) installs 3.1.1 first. TBRX311 deletes TBRX310, which deletes
+# TBRX301 and TBRX300 itself (3.0.1 was never published, but a package built
+# from its sources may have been installed). The next minor (3.2.0) would
+# derive TBRX320 deleting TBRX310, which no longer owns the modules: SMP would
+# install nothing at RC 0 (the ownership wall). So 3.2.0 must set
+# delete = ["TBRX312"] explicitly.
 # No version component may exceed 9.
 prefix = "TBRX"
-fmid = "TBRX311"
-delete = ["TBRX310"]
+fmid = "TBRX312"
+delete = ["TBRX311"]
 # No requisite: MS00100 patches IEAVNP03 so that LNKLST00 accepts
 # BREXX.LINKLIB(volser) (#554), but only the IPL form needs it, and an
 # applied-only requisite cannot be accepted against (#586). The installation
