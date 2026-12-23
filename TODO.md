@@ -14,9 +14,10 @@ both explicit in `mbt.toml`.
 **3.1.2 is a patch release of 3.1.1** (board, 2026-12-23; milestone V3R1M2,
 release issue #728): a rebuild of 3.1.1 with cc370 1.6.5 (integer products
 below -2^31, #724) and the install job of mbt 3.2 (#722), no new feature.
-It is the SMP function `TBRX312`, which deletes `TBRX311` only, both explicit
-in `mbt.toml`; the next minor (3.2.0) must name `TBRX312` in `delete`
-explicitly.
+It is the SMP function `TBRX312`, which deletes `TBRX311` and `TBRX310`
+(board, 2026-12-23, #731: TK5 Update 6 comes with 3.1.0 and goes to 3.1.2 in
+one step), both explicit in `mbt.toml`; the next minor (3.2.0) must name
+`TBRX312` in `delete` explicitly.
 
 ## Milestones (GitHub is the source; state 2026-12-23)
 
@@ -53,10 +54,10 @@ documentation of the reworked ZP60038 (#655) and of `NJERLY` (#683). The
 books are #717.
 
 **V3R1M2** (version 3.1.2) — patch release of 3.1.1, `TBRX312` deleting
-`TBRX311` (#728). The BREXX sources are those of 3.1.1. It is built with
-cc370 1.6.5, which stores integer products below -2^31 correctly (#724,
-cc370#1031; the test `test/mult64.rexx`), and its install job comes from mbt
-3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV6` (#722,
+`TBRX311` and `TBRX310` (#728, #731). The BREXX sources are those of 3.1.1. It
+is built with cc370 1.6.5, which stores integer products below -2^31
+correctly (#724, cc370#1031; the test `test/mult64.rexx`), and its install job
+comes from mbt 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV6` (#722,
 #726). The books are #729.
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134

@@ -29,9 +29,9 @@ The GitHub milestones are the plan:
   explicit in `mbt.toml` (#716).
 - **3.1.2** (V3R1M2): patch release of 3.1.1, a rebuild with cc370 1.6.5
   (integer products below -2^31, #724) and the install job of mbt 3.2 (#722),
-  no new feature; FMID `TBRX312`, which deletes `TBRX311` only, both explicit
-  in `mbt.toml` (#728). The next minor must name `TBRX312` in `delete`
-  explicitly.
+  no new feature; FMID `TBRX312`, which deletes `TBRX311` and `TBRX310`, both
+  explicit in `mbt.toml` (#728, #731). The next minor must name `TBRX312` in
+  `delete` explicitly.
 
 The decisions for 3.0.0 are in TODO.md ("Decisions (maintainer)") and in the
 issues they name (#273, #264, #448). SMP FMID prefix is `TBRX` (TODO.md §5).

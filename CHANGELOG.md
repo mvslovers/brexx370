@@ -7,8 +7,9 @@ All notable changes to BREXX/370 are listed here, newest first.
 Release 3.1.2 is a patch release of 3.1.1: it has no new language function
 and the BREXX sources are those of 3.1.1. It is a rebuild with a corrected
 compiler, plus a corrected installation job. It is the SMP function
-`TBRX312`, which replaces `TBRX311` of release 3.1.1 in one step. It deletes
-nothing else: a system that still has release 3.1.0 installs release 3.1.1
+`TBRX312`, which replaces both `TBRX311` of release 3.1.1 and `TBRX310` of
+release 3.1.0 in one step, so a system with TK5 Update 6 (release 3.1.0) goes
+to 3.1.2 directly. A system with release 3.0.0 still installs release 3.1.0
 first.
 
 ### Fixed
@@ -49,9 +50,9 @@ first.
 - The Installation chapter of the Guide shows the three cards of the
   installation job that decide whether the SMP steps run (`RECV`, `APPLYCHK`,
   `APPLY`) and says which steps they test, and it describes the installation
-  of `TBRX312` and the upgrade from release 3.1.1 (#728). The three manuals
-  are in their Fourth Edition (ML03-0001-4, ML03-0002-4, ML03-0003-4) for
-  release 3.1.2 (#728). Release 3.1.2 itself was not installed on a system
+  of `TBRX312` and the upgrade from release 3.1.0 or 3.1.1 (#728, #731). The
+  three manuals are in their Fourth Edition (ML03-0001-4, ML03-0002-4,
+  ML03-0003-4) for release 3.1.2 (#728). Release 3.1.2 itself was not installed on a system
   for the manuals; the Guide says so.
 
 ## 3.1.1 (2026-12-22)
