@@ -2,6 +2,59 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
+## 3.1.2 (2026-12-24)
+
+Release 3.1.2 is a patch release of 3.1.1: it has no new language function
+and the BREXX sources are those of 3.1.1. It is a rebuild with a corrected
+compiler, plus a corrected installation job. It is the SMP function
+`TBRX312`, which replaces both `TBRX311` of release 3.1.1 and `TBRX310` of
+release 3.1.0 in one step, so a system with TK5 Update 6 (release 3.1.0) goes
+to 3.1.2 directly. A system with release 3.0.0 still installs release 3.1.0
+first.
+
+### Fixed
+
+- An integer product below -2^31 (-2147483648) was wrong. The result of a
+  multiplication of two integers was stored as the low 32 bits of the true
+  product when it lay below -2^31: `SAY -1073741825 * 2` printed 2147483646
+  instead of -2147483650, and `SAY 100000 * -100000` printed -1410065408
+  instead of -10000000000. The same wrong value went into everything that
+  used the product, such as a sum, `ABS` and `SIGN`. Products above 2^31-1
+  and the two limits themselves were right. The fault was in the compiler
+  (CC/370 1.6.4 and earlier compiled the range check of that product with a
+  sign test where it needed an unsigned comparison, cc370#1031), not in
+  BREXX code. Release 3.1.2 is built with CC/370 1.6.5, which compiles it
+  correctly, and no source of BREXX/370 changed for it. The releases 3.0.0,
+  3.1.0 and 3.1.1 have the fault (#724).
+- The installation job of the SMP package (`brexx370-3.1.2-inst.jcl`) ran its
+  steps `APPLYCHK` and `APPLY` behind an unpack step that had failed. The job
+  unpacks the TSO TRANSMIT files in the steps `RECV1` to `RECV6` and receives
+  the SYSMOD in the step `RECV` only if `RECV6` ended with condition code 0.
+  `APPLYCHK` and `APPLY` tested only `RECV`; JCL makes no `COND` test against
+  a step that was bypassed, so after a failed unpack step, which bypassed
+  `RECV`, both still ran. The job is now built with MBT 3.2, whose `APPLYCHK`
+  and `APPLY` name `RECV6` as well, so all three SMP steps end NOT EXECUTED
+  behind a failed unpack (#722).
+
+### Added
+
+- The test `test/mult64.rexx` checks integer products around -2^31 and 2^31-1:
+  the table of #724, the limits and the products just below and above them,
+  the same through variables, and the results used in a sum, `ABS`, `SIGN`, a
+  division and a remainder. Built with CC/370 1.6.3 it fails 27 of its 45
+  checks; built with CC/370 1.6.5 it passes. The MVS test run now counts 230
+  steps (229 before) (#724).
+
+### Documentation
+
+- The Installation chapter of the Guide shows the three cards of the
+  installation job that decide whether the SMP steps run (`RECV`, `APPLYCHK`,
+  `APPLY`) and says which steps they test, and it describes the installation
+  of `TBRX312` and the upgrade from release 3.1.0 or 3.1.1 (#728, #731). The
+  three manuals are in their Fourth Edition (ML03-0001-4, ML03-0002-4,
+  ML03-0003-4) for release 3.1.2 (#728). Release 3.1.2 itself was not installed on a system
+  for the manuals; the Guide says so.
+
 ## 3.1.1 (2026-12-22)
 
 Release 3.1.1 is a patch release of 3.1.0: it has no new language function.
