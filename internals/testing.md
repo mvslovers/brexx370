@@ -13,7 +13,7 @@ history, the `mvstest.py` directives and the measured facts about the stands.
   `vsamio` with the two IDCAMS steps around it, `vtoc` and `vtocbat`;
   #459 added `matovfl`).
   It builds against the
-  libc370 release `2.28.0` and cc370 `1.6.3` (#441; 2.4.0 or later for `__premain()`, #251; 2.5.0 for `*PUTLINE`, 2.6.0 for `*GETLINE`,
+  libc370 release `2.28.0` and cc370 `1.6.5` (`1.6.3` from #441 to #724; 2.4.0 or later for `__premain()`, #251; 2.5.0 for `*PUTLINE`, 2.6.0 for `*GETLINE`,
   2.6.2 for `fseek()` inside the buffer, libc370#473 / #380; 2.6.3 for `rand()`, libc370#387;
   2.8 takes the IBM macros from maclib370 and needs cc370 1.6.0, #426);
   when it turns red, read the step list. Since mvslovers/mvsmf#374
