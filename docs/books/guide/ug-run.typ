@@ -97,7 +97,7 @@ A step of your own can run several execs and TSO commands from one
 
 #note[From release 3.2.0 the package no longer installs #cmd("BREXX.PROCLIB")
 and with it the procedures #cmd("RXTSO") and #cmd("RXBATCH")
-(brexx370\#665). Release 3.1.1 still does. The steps below need no
+(brexx370\#665). Releases 3.1.1 and 3.1.2 still do. The steps below need no
 procedure, and a site that copied the procedures into its own procedure
 library keeps them.]
 

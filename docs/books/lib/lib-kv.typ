@@ -77,7 +77,8 @@ code such as #cmd("008-00128").
 
 The member #cmd("$$CREKEY") of #cmd("BREXX.SAMPLIB") is a job that creates
 them. It is not an exec: submit it, do not run it with #cmd("RX"). Release
-3.1.1 delivers it; releases 3.0.0 and 3.1.0 do not. The job has these
+3.1.1 delivers it, and so does release 3.1.2; releases 3.0.0 and 3.1.0 do
+not. The job has these
 steps:
 
 + A step of BREXX/370 writes a control record of 255 #cmd("9") characters

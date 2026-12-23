@@ -12,7 +12,7 @@
     #text(font: head-font, weight: "bold", size: 11pt)[Third Edition (December 2026)]
 
     This edition applies to Version 3 Release 1 of BREXX/370
-    (BREXX/370 3.1.1), as built with CC/370 1.6 and LIBC/370 2.28, and to
+    (BREXX/370 3.1.2), as built with CC/370 1.6.5 and LIBC/370 2.28, and to
     all subsequent releases and modifications until otherwise indicated in
     new editions.
 
