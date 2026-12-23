@@ -57,7 +57,7 @@ books are #717.
 cc370 1.6.5, which stores integer products below -2^31 correctly (#724,
 cc370#1031; the test `test/mult64.rexx`), and its install job comes from mbt
 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV6` (#722,
-#726). The books are #728.
+#726). The books are #729.
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150
