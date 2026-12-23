@@ -110,22 +110,26 @@ cards step 3 shows. This chapter describes the installation and the upgrade
 of release 3.1.2 from the runs of release 3.1.1 and release 3.1.0. The
 condition codes and the messages of the upgrade over release 3.1.1
 (_Upgrading from Release 3.1.1_ below) are those of the upgrade of release
-3.1.1 over release 3.1.0, with the function names moved on by one.
-Check the list of members (step 4) after you have installed.]
+3.1.1 over release 3.1.0, with the function names moved on by one. The
+upgrade of release 3.1.2 directly over release 3.1.0 (_Upgrading from
+Release 3.1.0_ below) was not run either: it deletes the same function as
+the run of release 3.1.1 did, and a second one that such a system does not
+have. Check the list of members (step 4) after you have installed.]
 
 TK5 Update 6 comes with BREXX/370 3.1.0 installed: #cmd("BREXX.LINKLIB") is
 in #cmd("LNKLST00") before #cmd("SYS2.LINKLIB"), and the old BREXX modules
 are gone from #cmd("SYS2.LINKLIB"). You install release 3.1.2 yourself over
 it, on another system, or when you go over from V2R5M3 on your own. A
-system with release 3.1.1 installed upgrades with one step (_Upgrading from
-Release 3.1.1_ below); a system with release 3.1.0 installs release 3.1.1
-first (_A System with an Earlier Release_ below).
+system with release 3.1.1 or release 3.1.0 installed upgrades with one step
+(_Upgrading from Release 3.1.1_ and _Upgrading from Release 3.1.0_ below); a
+system with release 3.0.0 installs release 3.1.0 first (_A System with an
+Earlier Release_ below).
 
-Release 3.1.2 is the SMP function #cmd("TBRX312"). It deletes #cmd("TBRX311"),
-the function of release 3.1.1, and names no requisite. It deletes nothing
-else: a system that still has release 3.1.0 or release 3.0.0 installs release
-3.1.1 first, and release 3.1.0 before that on a system with release 3.0.0
-(_A System with an Earlier Release_ below). The SYSMOD carries:
+Release 3.1.2 is the SMP function #cmd("TBRX312"). It deletes #cmd("TBRX311")
+and #cmd("TBRX310"), the functions of release 3.1.1 and release 3.1.0, and
+names no requisite. It deletes nothing else: a system that still has release
+3.0.0 installs release 3.1.0 first (_A System with Release 3.0.0_
+below). The SYSMOD carries:
 
 - the load modules in #cmd("BREXX.LINKLIB"): #cmd("BREXX") with its aliases
   #cmd("REXX") and #cmd("RX"), and #cmd("BRXVTOC"), #cmd("BRXVSMIO") and
@@ -182,8 +186,8 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   step on purpose: after the accept, the distribution libraries hold the
   accepted copy, and scratching them would leave SMP reporting an accepted
   function with empty libraries behind it. *Skip this job when you install
-  over release 3.1.1*; the data sets exist (_Upgrading from
-  Release 3.1.1_ below). If you submit it anyway, its step #cmd("CHECK") lists the
+  over release 3.1.1 or release 3.1.0*; the data sets exist (_Upgrading from
+  Release 3.1.1_ and _Upgrading from Release 3.1.0_ below). If you submit it anyway, its step #cmd("CHECK") lists the
   libraries and ends with condition code 8, and #cmd("ALLOC") does not run.
   The job is an in-stream
   procedure, #cmd("SMPALLOC"), called by the step #cmd("ALLOC"). Its two
@@ -259,10 +263,11 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   four modules with the aliases #cmd("REXX") and #cmd("RX") of #cmd("BREXX").
   The same stanza lists every member of the function library and of the
   samples as a macro element (#cmd("MAC")). #cmd("LIST CDS
-  SYSMOD(TBRX311)") shows the function that #cmd("TBRX312") deletes
-  (#cmd("DELETE VER(001) = TBRX311") in the entry of #cmd("TBRX312")), with
-  #cmd("TYPE = FUNCTION") and, over release 3.1.1, #cmd("DELBY = TBRX312")
-  (_Upgrading from Release 3.1.1_ below).
+  SYSMOD(TBRX311)") and #cmd("LIST CDS SYSMOD(TBRX310)") show the two
+  functions that #cmd("TBRX312") deletes (the entry of #cmd("TBRX312") names
+  both after #cmd("DELETE VER(001)")), each with #cmd("TYPE = FUNCTION") and,
+  over a system that has it, #cmd("DELBY = TBRX312") (_Upgrading from
+  Release 3.1.1_ and _Upgrading from Release 3.1.0_ below).
 + Make the load library known to the system. There are three ways, and
   @ug-install-linklist describes each with what was run: a link list entry
   with the volume serial (with the usermod #cmd("MS00100"), the recommended
@@ -451,20 +456,46 @@ If you hold the library of an earlier release, use the job #cmd("ZMG01CK") of
 the library of release 3.1.2 instead of its own. Only ZMG0002 (the TSO
 integration of REKX/370) excludes ZMG0001. See @ug-install-zmg.]
 
-=== A System with an Earlier Release <ug-install-from300>
+=== Upgrading from Release 3.1.0 <ug-install-from310>
 
-#idx("upgrade", "from 3.1.0")#idx("upgrade", "from 3.0.0")#idx("TBRX310")#idx("TBRX300")
-#cmd("TBRX312") deletes #cmd("TBRX311") and nothing else. A system that has
-release 3.1.0 (#cmd("TBRX310")) installs release 3.1.1 first, with the
-package and the book of that release (_BREXX/370 User's Guide_, Third
-Edition, ML03-0001-3, on the release page of 3.1.1), and then release 3.1.2
-as described above. A system that still has release 3.0.0 (#cmd("TBRX300"))
-installs release 3.1.0 first (_BREXX/370 User's Guide_, Second Edition,
-ML03-0001-2, on the release page of 3.1.0), then release 3.1.1, then release
-3.1.2. What SMP does when #cmd("TBRX312") meets a system without
-#cmd("TBRX311") was not run. Release 3.1.0 renames three load modules
-(@ug-migrate-renamed): a job or a command that runs one of the old names needs
-the new one.
+#idx("upgrade", "from 3.1.0")#idx("TBRX310")
+#cmd("TBRX312") deletes #cmd("TBRX310") as well as #cmd("TBRX311"), so that a
+system with release 3.1.0, the release of TK5 Update 6, goes to release
+3.1.2 in one step and needs release 3.1.1 on no way. The steps are those of
+_Upgrading from Release 3.1.1_ above, with release 3.1.0 where that section
+says release 3.1.1: do not run the allocation job, submit the installation
+job, check the lists of members, try BREXX/370, submit the accept job.
+Release 3.1.1 was upgraded over release 3.1.0 in two states, *accepted* and
+*applied and not accepted*, and the run named #cmd("TBRX310") where
+#cmd("TBRX312") now deletes it (_What has been run_ above). Release 3.1.2
+over release 3.1.0 was *not run*, and neither was a system as TK5 Update 6
+delivers it. Two things follow:
+
+- #cmd("LIST CDS SYSMOD(TBRX310)") must show the function before you start.
+  The upgrade is the way from a release that SMP has recorded.
+- #cmd("TBRX311") is not installed in such a system. What SMP reports for a
+  function it is told to delete and does not have, besides the message for
+  #cmd("TBRX310") that the run of release 3.1.1 showed, was not run, so the
+  condition code and the messages of the apply may differ from those quoted
+  in _Upgrading from Release 3.1.1_. Trust the lists of members (step 4)
+  and the #cmd("LIST") output of both zones, as that section does, and do
+  not accept before they are right.
+
+When it is done, #cmd("LIST CDS SYSMOD(TBRX310)") and
+#cmd("LIST ACDS SYSMOD(TBRX310)") are expected to show the function with
+#cmd("TYPE = FUNCTION") and #cmd("DELBY = TBRX312"), as the run of release
+3.1.1 showed it for its own predecessor.
+
+=== A System with Release 3.0.0 <ug-install-from300>
+
+#idx("upgrade", "from 3.0.0")#idx("TBRX300")
+#cmd("TBRX312") deletes neither #cmd("TBRX300") nor anything older. A system
+that still has release 3.0.0 (#cmd("TBRX300")) installs release 3.1.0 first
+(_BREXX/370 User's Guide_, Second Edition, ML03-0001-2, on the release page
+of 3.1.0): #cmd("TBRX310") deletes #cmd("TBRX300"). It then installs release
+3.1.2 as _Upgrading from Release 3.1.0_ describes. Release 3.1.0 renames three
+load modules (@ug-migrate-renamed): a job or a command that runs one of the
+old names needs the new one.
 
 == Putting BREXX.LINKLIB into the Link List <ug-install-linklist>
 
