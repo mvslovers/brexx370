@@ -91,7 +91,7 @@ profiles of step 7, in any release; the #cmd("VOLUME") lines of step 3 on TK5
 (the job ran without them there); and the path in which the function is never
 accepted and the staging libraries are deleted by hand (step 10).
 
-*Releases 3.1.1 and 3.1.2.* The package of release 3.1.1 (#cmd("TBRX311")) was
+*Release 3.1.1.* The package of release 3.1.1 (#cmd("TBRX311")) was
 installed in a TK5 system into which release 3.1.0 had been installed, from
 its release page, with the steps of this chapter. It was run in two states
 of release 3.1.0, *accepted* and *applied and not accepted*, each with the
@@ -104,17 +104,31 @@ that this chapter quotes from them name those functions. *Not run with
 release 3.1.1:* a system that has no release 3.1.0, MVS/CE, #cmd("RESTORE")
 of the function, and every step not named above.
 
-*Release 3.1.2 was not run.* Its sources are those of release 3.1.1, built
-with CC/370 1.6.5; the installation job is the one of mbt 3.2, whose three
-cards step 3 shows. This chapter describes the installation and the upgrade
-of release 3.1.2 from the runs of release 3.1.1 and release 3.1.0. The
-condition codes and the messages of the upgrade over release 3.1.1
-(_Upgrading from Release 3.1.1_ below) are those of the upgrade of release
-3.1.1 over release 3.1.0, with the function names moved on by one. The
-upgrade of release 3.1.2 directly over release 3.1.0 (_Upgrading from
-Release 3.1.0_ below) was not run either: it deletes the same function as
-the run of release 3.1.1 did, and a second one that such a system does not
-have. Check the list of members (step 4) after you have installed.]
+*Release 3.1.2.* The package of release 3.1.2 (#cmd("TBRX312")) was
+installed with the steps of this chapter in five TK5 systems, each
+with the installation job and the accept job. After each run the lists of
+members (step 4), the #cmd("LIST") output of both zones and the version line
+(step 9) were read back:
+
+- *A clean TK5 system* without BREXX/370 3.x (the allocation job with
+  #cmd("TGTVOL=TK5RES") and #cmd("DLBVOL=TK5DLB")): the allocation job, the
+  installation job and the accept job ended with condition code 0.
+  #cmd("LIST CDS SYSMOD(TBRX311)") and #cmd("LIST CDS SYSMOD(TBRX310)") show
+  both functions with #cmd("DELBY = TBRX312"), although neither was ever
+  installed there.
+- *Release 3.1.1 accepted* and *release 3.1.1 applied and not accepted*, and
+  likewise *release 3.1.0 accepted* (the level of TK5 Update 6) and *release
+  3.1.0 applied and not accepted*, without the allocation job. Over an
+  accepted release the apply ended with condition code 4 and exactly one
+  #cmd("HMA2461"), for the function that the system had accepted. Over a
+  function that was applied and not accepted it ended with condition code 0
+  and no #cmd("HMA2461"). The accept job ended with condition code 0 in all
+  four states.
+
+*Not run with release 3.1.2:* MVS/CE, #cmd("RESTORE") of the function, a
+direct upgrade over release 3.0.0, and a second submission of the installation
+job. The text of this chapter on these is that of the runs of release 3.1.0.
+Check the list of members (step 4) after you have installed.]
 
 TK5 Update 6 comes with BREXX/370 3.1.0 installed: #cmd("BREXX.LINKLIB") is
 in #cmd("LNKLST00") before #cmd("SYS2.LINKLIB"), and the old BREXX modules
@@ -227,9 +241,10 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   #cmd("APPLYCHK") and #cmd("APPLY") do not name #cmd("RECV6"), so they run
   behind a failed #cmd("RECV6"). On a system
   that has no release of version 3 installed the whole job ends with
-  condition code 0. Over an accepted release 3.1.1 it ends with
-  condition code 4, and over one that is applied and not accepted with
-  condition code 0, as described under _Upgrading from Release 3.1.1_. The job does not accept the function and does
+  condition code 0. Over an accepted release 3.1.1 or release 3.1.0 it ends
+  with condition code 4, and over one that is applied and not accepted with
+  condition code 0, as described under _Upgrading from Release 3.1.1_ and
+  _Upgrading from Release 3.1.0_. The job does not accept the function and does
   not delete the staging libraries: the accept is the last step of this
   chapter (step 10), and you take it after you have tried the installation.
   #cmd("DELOLD") deletes #cmd("BREXX.CMDLIB"), #cmd("BREXX.JCL") and
@@ -265,9 +280,9 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   samples as a macro element (#cmd("MAC")). #cmd("LIST CDS
   SYSMOD(TBRX311)") and #cmd("LIST CDS SYSMOD(TBRX310)") show the two
   functions that #cmd("TBRX312") deletes (the entry of #cmd("TBRX312") names
-  both after #cmd("DELETE VER(001)")), each with #cmd("TYPE = FUNCTION") and,
-  over a system that has it, #cmd("DELBY = TBRX312") (_Upgrading from
-  Release 3.1.1_ and _Upgrading from Release 3.1.0_ below).
+  both after #cmd("DELETE VER(001)")), each with #cmd("TYPE = FUNCTION") and
+  #cmd("DELBY = TBRX312"), also in a system that never had the function
+  (_Upgrading from Release 3.1.1_ and _Upgrading from Release 3.1.0_ below).
 + Make the load library known to the system. There are three ways, and
   @ug-install-linklist describes each with what was run: a link list entry
   with the volume serial (with the usermod #cmd("MS00100"), the recommended
@@ -305,8 +320,10 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   The version line (#cmd("PARSE VERSION")) has the form
   #cmd("BREXX/370 V3R1M2 (Mmm dd yyyy)"): the product, the version of release
   3.1.2 and the date of the build, with a blank in front of a one-digit
-  day. #cmd("version()") returns #cmd("V3R1M2"). In the runs of release 3.1.1
-  the line was #cmd("BREXX/370 V3R1M1 (Dec 22 2026)"), the date of the test
+  day. #cmd("version()") returns #cmd("V3R1M2"). In the runs of release 3.1.2
+  the line was #cmd("BREXX/370 V3R1M2 (Dec 23 2026)"), the date of the test
+  build. In the runs of release 3.1.1 the line was
+  #cmd("BREXX/370 V3R1M1 (Dec 22 2026)"), the date of the test
   build, and the programs #cmd("BREXX"), #cmd("REXX") and #cmd("RX") returned
   the same. In the runs of release 3.1.0 it was
   #cmd("BREXX/370 V3R1M0 (Nov  5 2026)").
@@ -319,7 +336,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   staging libraries #cmd("BREXX.BRXLOAD"), #cmd("BREXX.TRXLIB") and
   #cmd("BREXX.TSAMPLIB"). Submit it only after a normal apply (the
   installation job ended with condition code 0, or, over an accepted
-  release 3.1.1, with condition code 4 from #cmd("HMA2461") alone,
+  release 3.1.1 or 3.1.0, with condition code 4 from #cmd("HMA2461") alone,
   @ug-install-upgrade) and after the
   tests above:
   *there is no way back from the accept*. #cmd("RESTORE") works only while
@@ -380,10 +397,9 @@ modules (#cmd("BREXX") with its aliases #cmd("REXX") and #cmd("RX"),
 #cmd("BRXVTOC"), #cmd("BRXVSMIO") and #cmd("BRXVSMTR")); release 3.1.2 is
 built with CC/370 1.6.5 and carries the installation job of mbt 3.2. It is the way from a release that
 SMP has recorded: #cmd("LIST CDS SYSMOD(TBRX311)") shows the function. Release
-3.1.1 was upgraded over release 3.1.0 on TK5 in two states, and the steps
-below are those runs with the function names moved on by one; the upgrade
-to release 3.1.2 was not run itself (_What has been run_ above). The two
-states of release 3.1.1 are:
+3.1.2 was installed over release 3.1.1 on TK5 in two states (_What has been
+run_ above), and the steps below are those runs. The two states of release
+3.1.1 are:
 
 - release 3.1.1 accepted;
 - release 3.1.1 applied and not accepted.
@@ -402,7 +418,8 @@ The upgrade differs from the installation above in three places:
   HMA2461 SYSMOD TBRX311 NOT FOUND ON SMPSCDS LIBRARY
   ```
   SMP names the function it deletes and does not find it on its backup data
-  set.
+  set. The second function that #cmd("TBRX312") deletes, #cmd("TBRX310"), gets
+  no message.
 
   *Release 3.1.1 applied and not accepted:* the job ends with condition
   code 0, and the listing has no #cmd("HMA2461"). A condition code above 0
@@ -434,8 +451,11 @@ The steps, in order:
       [#cmd("BREXX.PROCLIB")], [2],
     )
   ]
-  The counts are those of release 3.1.1: the package of release 3.1.2
-  delivers the same members.
+  These are the counts of the libraries after the installation job. The
+  distribution libraries #cmd("BREXX.ARXLINK"), #cmd("BREXX.ARXLIB") and
+  #cmd("BREXX.ARXSAMP") reach them only with the accept job: over a release
+  3.1.1 that is applied and not accepted they are empty until then, and over
+  an accepted release they still hold the members of that release.
   #cmd("LIST CDS SYSMOD(TBRX312)") shows #cmd("REC APP"), and
   #cmd("LIST CDS MOD(BREXX,BRXVTOC,BRXVSMIO,BRXVSMTR)") shows the four
   modules with #cmd("TBRX312") as #cmd("FMID") and #cmd("RMID").
@@ -448,7 +468,9 @@ The steps, in order:
   #cmd("LIST ACDS SYSMOD(TBRX312)") show #cmd("REC APP ACC") (in the ACDS
   also #cmd("RGN")). The deleted predecessor stays as an entry:
   #cmd("LIST CDS SYSMOD(TBRX311)") and #cmd("LIST ACDS SYSMOD(TBRX311)") show it
-  with #cmd("TYPE = FUNCTION") and #cmd("DELBY = TBRX312").
+  with #cmd("TYPE = FUNCTION") and #cmd("DELBY = TBRX312"). A function that an
+  earlier release had already deleted keeps its entry: #cmd("TBRX310") still
+  shows #cmd("DELBY = TBRX311").
 
 #note[*The check job of the usermod library.* The TSO integration ZMG0001 has
 its own library, #cmd("USERMOD.ZMG0001"), and the upgrade does not change it.
@@ -465,26 +487,32 @@ system with release 3.1.0, the release of TK5 Update 6, goes to release
 _Upgrading from Release 3.1.1_ above, with release 3.1.0 where that section
 says release 3.1.1: do not run the allocation job, submit the installation
 job, check the lists of members, try BREXX/370, submit the accept job.
-Release 3.1.1 was upgraded over release 3.1.0 in two states, *accepted* and
-*applied and not accepted*, and the run named #cmd("TBRX310") where
-#cmd("TBRX312") now deletes it (_What has been run_ above). Release 3.1.2
-over release 3.1.0 was *not run*, and neither was a system as TK5 Update 6
-delivers it. Two things follow:
+Release 3.1.2 was installed over release 3.1.0 on TK5 in two states,
+*accepted* (the release of TK5 Update 6) and *applied and not
+accepted* (_What has been run_ above). What differs from the upgrade over
+release 3.1.1:
 
 - #cmd("LIST CDS SYSMOD(TBRX310)") must show the function before you start.
   The upgrade is the way from a release that SMP has recorded.
-- #cmd("TBRX311") is not installed in such a system. What SMP reports for a
-  function it is told to delete and does not have, besides the message for
-  #cmd("TBRX310") that the run of release 3.1.1 showed, was not run, so the
-  condition code and the messages of the apply may differ from those quoted
-  in _Upgrading from Release 3.1.1_. Trust the lists of members (step 4)
-  and the #cmd("LIST") output of both zones, as that section does, and do
-  not accept before they are right.
+- #cmd("TBRX311") is not installed in such a system, and SMP does not mention
+  it: a function it is told to delete and never had gets no message and does
+  not raise the condition code. *Release 3.1.0 accepted:* #cmd("APPLY") ends
+  with condition code 4 with one message only, after #cmd("HMA2270"):
+  ```
+  HMA2461 SYSMOD TBRX310 NOT FOUND ON SMPSCDS LIBRARY
+  ```
+  *Release 3.1.0 applied and not accepted:* the job ends with condition code
+  0 and no #cmd("HMA2461"). The accept job ends with condition code 0 in
+  both states. Another message at condition code 4, or a code of 8 or higher,
+  is not the normal end: do not accept.
+- #cmd("BREXX.SAMPLIB") of release 3.1.0 has 119 members, release 3.1.2 has
+  120: the member #cmd("$$CREKEY") is new. Over an accepted release 3.1.0,
+  #cmd("BREXX.ARXSAMP") still has 119 members until the accept job has run.
 
 When it is done, #cmd("LIST CDS SYSMOD(TBRX310)") and
-#cmd("LIST ACDS SYSMOD(TBRX310)") are expected to show the function with
-#cmd("TYPE = FUNCTION") and #cmd("DELBY = TBRX312"), as the run of release
-3.1.1 showed it for its own predecessor.
+#cmd("LIST ACDS SYSMOD(TBRX310)") show the function with
+#cmd("TYPE = FUNCTION") and #cmd("DELBY = TBRX312"). #cmd("TBRX311") shows
+#cmd("DELBY = TBRX312") as well, although it was never installed.
 
 === A System with Release 3.0.0 <ug-install-from300>
 
