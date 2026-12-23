@@ -122,8 +122,8 @@ are gone from #cmd("SYS2.LINKLIB"). You install release 3.1.2 yourself over
 it, on another system, or when you go over from V2R5M3 on your own. A
 system with release 3.1.1 or release 3.1.0 installed upgrades with one step
 (_Upgrading from Release 3.1.1_ and _Upgrading from Release 3.1.0_ below); a
-system with release 3.0.0 installs release 3.1.0 first (_A System with an
-Earlier Release_ below).
+system with release 3.0.0 installs release 3.1.0 first (_A System with Release
+3.0.0_ below).
 
 Release 3.1.2 is the SMP function #cmd("TBRX312"). It deletes #cmd("TBRX311")
 and #cmd("TBRX310"), the functions of release 3.1.1 and release 3.1.0, and
@@ -461,7 +461,7 @@ integration of REKX/370) excludes ZMG0001. See @ug-install-zmg.]
 #idx("upgrade", "from 3.1.0")#idx("TBRX310")
 #cmd("TBRX312") deletes #cmd("TBRX310") as well as #cmd("TBRX311"), so that a
 system with release 3.1.0, the release of TK5 Update 6, goes to release
-3.1.2 in one step and needs release 3.1.1 on no way. The steps are those of
+3.1.2 in one step and does not need release 3.1.1 at all. The steps are those of
 _Upgrading from Release 3.1.1_ above, with release 3.1.0 where that section
 says release 3.1.1: do not run the allocation job, submit the installation
 job, check the lists of members, try BREXX/370, submit the accept job.
