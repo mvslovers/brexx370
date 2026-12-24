@@ -119,13 +119,14 @@ DD statement #cmd("RXLIB"):
 /*
 ```
 
-The step ends with condition code 0, and #cmd("SYSTSPRT") holds the command
-and the output of the exec:
+The step ends with condition code 0, and #cmd("SYSTSPRT") holds the command,
+the output of the exec and a last line #cmd("END"):
 
 ```
   RX $VERSION
-V3R1M1
-Version V3R1M1 Build Date 22. Dec 2026
+V3R1M2
+Version V3R1M2 Build Date 24. Dec 2026
+END
 ```
 
 The #cmd("STEPLIB") is needed while #cmd("BREXX.LINKLIB") is not in the link
@@ -198,8 +199,8 @@ statement #cmd("RXRUN"), which here names a member of the sample library:
 The step ends with condition code 0, and #cmd("STDOUT") holds
 
 ```
-V3R1M1
-Version V3R1M1 Build Date 22. Dec 2026
+V3R1M2
+Version V3R1M2 Build Date 24. Dec 2026
 ```
 
 The build date is that of your build. From release 3.2.0 the procedure is
