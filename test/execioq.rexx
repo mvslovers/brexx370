@@ -59,8 +59,12 @@ call check 'DISKW integer',   r.1, '6'
 call check 'DISKW real',      r.2, '0.25'
 call check 'DISKW empty',     length(r.3), 0
 call check 'DISKW X00',       c2x(r.4), c2x(z)
-call check 'DISKW X00 only',  c2x(r.5), '000000'
 call check 'DISKW after',     r.6, 'end'
+/* reading a record as text cuts the X'00' at its end: take the bytes */
+f = open(ds, 'rb')
+d = charin(f, , 200)
+call close f
+call check 'DISKW bytes',     c2x(d), c2x('60.25' || z || '000000'x || 'end')
 call dirty
 queue 5 + 1
 queue 1 / 4
