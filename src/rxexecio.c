@@ -21,12 +21,20 @@ extern Lstr	errmsg;
 
 extern RX_ENVIRONMENT_CTX_PTR environment;
 
-void rxqueue(char *s, int mode);
+void rxqueue(const char *s, size_t len, int mode);
 void remlf(char *s);
 
 #define substr(tostr,fromstr,from,len) \
   { Lsubstr(tostr,fromstr,from,len,' '); \
     LSTR(*tostr)[LLEN(*tostr)]=0x0;  }
+
+/* A record taken from the queue has no X'00' behind it, and a number,
+ * queued or taken from a stem, is still binary (#739): make a string of
+ * it and terminate it, filter() searches it with strstr(). The record is
+ * written and passed on by its length, a X'00' in it is part of it. */
+#define recordString(rec) \
+  { L2STR(rec); \
+    LASCIIZ(*(rec)); }
 
 #define filter(record) \
 {if (filter > 0) { \
@@ -57,11 +65,11 @@ void remlf(char *s);
     strcpy(target, token); }
 
 void
-setStem(char *sName, int stemint, char *sValue) {
+setStem(char *sName, int stemint, char *sValue, int lValue) {
     char vname[EXECIO_MAX_VNAME + EXECIO_STEMIDX + 1];
     memset(vname, 0, sizeof(vname));
     snprintf(vname, sizeof(vname), "%s%d", sName, stemint);  // edited stem name
-    setVariable(vname, sValue);              // set rexx variable
+    setVariable2(vname, sValue, lValue);     // set rexx variable
 }
 void
 setStem0(char *sName, int stemhi) {
@@ -226,14 +234,14 @@ DISKR:
 
         switch (mode) {
             case STEM :
-                setStem(vname1,rrecs+startAT,record) ;
+                setStem(vname1,rrecs+startAT,record,strlen(record)) ;
                 break;
             case LIFO :
-                rxqueue(record, LIFO);
+                rxqueue(record, strlen(record), LIFO);
                 break;
             case FIFO :
             default:
-                rxqueue(record, FIFO);
+                rxqueue(record, strlen(record), FIFO);
                 break;
         }   // end of switch
     }  // end of while
@@ -284,13 +292,15 @@ DISKR:
             LPFREE(plsValue);
             plsValue=PullFromStack();
         }
+        recordString(plsValue);
 
         filter(LSTR(*plsValue));   // Filter via KEEP and DROP parms
         if (subfrom>0)  substr(plsValue,plsValue,subfrom,sublen);
 
         wrecs++;
         /* a failed write ends the action with RC 20 (#178) */
-        if (fputs((char *) LSTR(*plsValue), ftoken) == EOF ||   // any length, no copy
+        if (fwrite(LSTR(*plsValue), 1, LLEN(*plsValue), ftoken)
+                != LLEN(*plsValue) ||                           // any length, no copy
             fputc('\n', ftoken) == EOF) {
             writeFailed = TRUE;
         }
@@ -318,12 +328,13 @@ DISKR:
         if (maxrecs > 0 && wrecs >= maxrecs) break;
         LPFREE(plsValue);
         plsValue=PullFromStack();
+        recordString(plsValue);
 
-        filter(LSTR(*plsValue));   // Filter via KEEP and DROP parms       filter()   // Filter via KEEP and DROP parms
+        filter(LSTR(*plsValue));   // Filter via KEEP and DROP parms
         if (subfrom>0) substr(plsValue,plsValue,subfrom, sublen);
 
         wrecs++;
-        setStem(vname1,wrecs,(char *) LSTR(*plsValue)) ;
+        setStem(vname1,wrecs,(char *) LSTR(*plsValue),LLEN(*plsValue)) ;
     }
     setStem0(vname1, wrecs);
     goto exit0;
@@ -346,12 +357,13 @@ DISKR:
         /* the value goes into plsValue as in DISKW; it was freed first
          * and then written into, SA0A at the next FREEMAIN (#386) */
         getStem(plsValue,vname1,ii);
+        recordString(plsValue);
 
         filter(LSTR(*plsValue));   // Filter via KEEP and DROP parms
         if (subfrom>0) substr(plsValue,plsValue,subfrom, sublen);
 
         wrecs++;
-        rxqueue((char *) LSTR(*plsValue), mode);
+        rxqueue((char *) LSTR(*plsValue), LLEN(*plsValue), mode);
     }
     goto exit0;
 /* --------------------------------------------------------------------------------------------
@@ -361,6 +373,7 @@ DISKR:
   exit0:
     if (ftoken!=NULL) fclose(ftoken);
     LPFREE(plsValue)
+    LPFREE(filename)
     return 0;
 
   invalidact:
@@ -395,17 +408,19 @@ DISKR:
     goto exit8;
 
 exit8:
+    /* DISKW opens the data set before it finds nothing to write (#740) */
+    if (ftoken != NULL) fclose(ftoken);
     LPFREE(plsValue)
     LPFREE(filename)
     return 8;
 }
 
 void
-rxqueue(char *s,int mode) {
+rxqueue(const char *s,size_t len,int mode) {
     PLstr pstr;
     LPMALLOC(pstr)
 
-    Lscpy(pstr, s);
+    Lscpy2(pstr, s, len);
 
     if (mode==FIFO) Queue2Stack(pstr);
     else Push2Stack(pstr);
