@@ -8,23 +8,27 @@ All notable changes to BREXX/370 are listed here, newest first.
 
 - `EXECIO DISKW` and `DISKA` that took their records from the data stack
   could append bytes to a record that the exec had never queued, and still
-  returned 0; `FIFOR` did the same with the lines it put into a stem. Lines
-  of about 100 characters or more were hit most often, shorter lines too.
-  Each record now holds exactly the queued string (#739).
+  returned 0; `FIFOR` did the same with the lines it put into a stem. Each
+  record now holds exactly the queued string. A data set that an earlier
+  release wrote from the stack can hold such records (#739).
 - A number could be lost or garbled in `EXECIO`: the result of a
   calculation that was queued, or assigned to a stem element, was written
   (`DISKW`, `DISKA`) or passed on (`FIFOR`, `FIFOW`, `LIFOW`) in its internal
   binary form. After `line.1 = 5 + 1`, `EXECIO * DISKW` with `STEM line.`
-  wrote an empty record instead of `6` (#739).
+  wrote an empty record instead of `6`. Writing from a stem instead of the
+  stack therefore did not help with numbers (#739).
 - A string that contains `'00'X` was cut off at that byte by `EXECIO DISKW`,
-  `DISKA`, `FIFOR`, `FIFOW` and `LIFOW`. It is now passed on whole. `KEEP`
-  and `DROP` still search only up to the first `'00'X` (#739).
+  `DISKA`, `FIFOR`, `FIFOW` and `LIFOW`, from the stack and from a stem
+  alike. It is now passed on whole. `DISKR` still ends a record at its first
+  `'00'X`, and `KEEP` and `DROP` still search only up to it (#739, #766).
 - `EXECIO DISKW` with an empty data stack returned 8 and left the file open,
   and so did `DISKA`, and `DISKW` with `STEM` without a name. The file is now
   closed at once. The return code and the message are the same, and
   `DISKW` still leaves the data set empty; it used to be emptied only when
   the exec ended, so the exec itself could still read the old records (#740).
-- `EXECIO` no longer keeps a piece of storage for every `DISKR` (#740).
+- Every `EXECIO` that ended with return code 0, `DISKR` among them, kept a
+  small piece of storage allocated, so that a loop used more and more of it.
+  It now frees it (#740).
 
 ## 3.1.2 (2026-12-24)
 
