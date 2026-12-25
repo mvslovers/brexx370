@@ -382,16 +382,34 @@ of each is removed. #cmd("DISKW") from a stem
 writes #var("stem")#cmd("1") to #var("stem")#var("n"), where #var("n")
 is the value of #var("stem")#cmd("0").
 
+#cmd("DISKW"), #cmd("DISKA"), #cmd("FIFOR"), #cmd("FIFOW") and
+#cmd("LIFOW") pass a record on with its whole length: a #cmd("'00'X") in
+it is part of the record.
+
+#note[Releases 3.0.0 to 3.1.2 cut a record at its first #cmd("'00'X") in
+these operations and can turn a number into an empty or unreadable
+record. Records that they take from the data stack can also
+carry bytes that were never queued (brexx370\#739).]
+
+#note[*A defect* (brexx370\#766): *#cmd("DISKR") ends a record at its
+first #cmd("'00'X")*, with return code 0, and #cmd("KEEP") and
+#cmd("DROP") search only up to it. #cmd("LINEIN") reads such a record
+whole; it removes only the #cmd("'00'X") bytes at the end of a record.]
+
 The return code is:
 
 #deflist(width: 1.2in,
   [#cmd("0")], [Done.],
   [#cmd("8")], [The command is not valid, a value is not numeric, the
-    file cannot be opened, or #cmd("DISKW") found the stack empty. A
-    message says which.],
+    file cannot be opened, or #cmd("DISKW") or #cmd("DISKA") found the
+    stack empty. A message says which.],
   [#cmd("20")], [A record could not be written; a message gives the
     number of records written.],
 )
+
+With an empty stack, #cmd("DISKW") writes nothing and leaves the data set
+empty, as it replaces the content. #cmd("DISKA") leaves the data set as it
+was.
 
 Differences from TSO/E: the return codes 1, 2 and 4 of TSO/E do not
 occur. #var("lines") must be #cmd("*") or a number; a negative number
