@@ -60,7 +60,15 @@ call check 'DISKW real',      r.2, '0.25'
 call check 'DISKW empty',     length(r.3), 0
 call check 'DISKW X00',       c2x(r.4), c2x(z)
 call check 'DISKW after',     r.6, 'end'
-/* reading a record as text cuts the X'00' at its end: take the bytes */
+/* reading a record as text cuts the X'00' at its end: take the bytes. */
+/* No empty record here, the binary read gives a byte for one.         */
+call dirty
+queue 5 + 1
+queue 1 / 4
+queue z
+queue copies('00'x, 3)
+queue 'end'
+"EXECIO * DISKW" ds
 f = open(ds, 'rb')
 d = charin(f, , 200)
 call close f
