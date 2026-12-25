@@ -21,7 +21,7 @@ extern Lstr	errmsg;
 
 extern RX_ENVIRONMENT_CTX_PTR environment;
 
-void rxqueue(char *s, size_t len, int mode);
+void rxqueue(const char *s, size_t len, int mode);
 void remlf(char *s);
 
 #define substr(tostr,fromstr,from,len) \
@@ -416,7 +416,7 @@ exit8:
 }
 
 void
-rxqueue(char *s,size_t len,int mode) {
+rxqueue(const char *s,size_t len,int mode) {
     PLstr pstr;
     LPMALLOC(pstr)
 
