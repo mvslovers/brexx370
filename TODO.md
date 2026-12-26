@@ -22,7 +22,7 @@ one step), both explicit in `mbt.toml`.
 the `EXECIO` fixes (#739, #740), no new feature. It is the SMP function
 `TBRX313`, which deletes `TBRX312`, `TBRX311` and `TBRX310`, explicit in
 `mbt.toml`; the next minor (3.2.0) must name `TBRX313` in `delete`
-explicitly.
+explicitly, and every older level it is to replace in one step.
 
 ## Milestones (GitHub is the source; state 2026-12-26)
 

@@ -14,7 +14,7 @@ This is BREXX/370 [3.1.3][2]. TK5 Update 6 ships with release 3.1.0; this
 patch release is installed over it. It is installed with SMP as the function
 `TBRX313`, which replaces the functions `TBRX312` (release 3.1.2), `TBRX311`
 (release 3.1.1) and `TBRX310` (release 3.1.0) in one step; the data sets carry
-no version.
+no version. A system without any release 3.x installs `TBRX313` directly.
 
 ## What is REXX?
 

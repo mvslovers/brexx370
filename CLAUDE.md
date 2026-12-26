@@ -34,7 +34,7 @@ The GitHub milestones are the plan:
 - **3.1.3** (V3R1M3): patch release of 3.1.2, the `EXECIO` fixes (#739, #740),
   no new feature; FMID `TBRX313`, which deletes `TBRX312`, `TBRX311` and
   `TBRX310`, explicit in `mbt.toml` (#770). The next minor must name `TBRX313`
-  in `delete` explicitly.
+  in `delete` explicitly, and every older level it is to replace in one step.
 
 The decisions for 3.0.0 are in TODO.md ("Decisions (maintainer)") and in the
 issues they name (#273, #264, #448). SMP FMID prefix is `TBRX` (TODO.md §5).
