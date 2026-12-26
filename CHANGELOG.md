@@ -2,7 +2,7 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
-## 3.1.3 (2026-12-27)
+## 3.1.3 (2026-12-26)
 
 Release 3.1.3 is a patch release of 3.1.2: it has no new language function.
 It fixes the command `EXECIO`, which could write wrong records into a data set
