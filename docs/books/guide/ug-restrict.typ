@@ -128,7 +128,7 @@ Differences from TSO/E REXX:
   written for the direct codes.
 - #cmd("N") returns the names in the order of the interpreter's variable
   tree, not in the order of their creation. The call after the last
-  variable returns no variable and sets #cmd("SHVLVAR"); the walk then
+  variable returns no variable and sets #cmd("SHVLVAR")\; the walk then
   starts anew. As in TSO/E, a request that is not #cmd("N") also starts
   it anew.
 - #cmd("P") knows only three names, in upper or lower case.

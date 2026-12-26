@@ -53,7 +53,7 @@ socket and every client socket that is still open.
   )
 ] <ext-tcpip-vars>
 
-The event constants are set by #cmd("TCPINIT"); the others by the
+The event constants are set by #cmd("TCPINIT")\; the others by the
 functions that name them below.
 
 == TCP Functions <ext-tcpip-functions>
@@ -103,7 +103,7 @@ socket or on a client socket, with the number of the event:
     socket is in #cmd("_FD"), its address in #cmd("_IP") and
     #cmd("_PORT").],
   [#cmd("#RECEIVE")], [A client has sent data. Its socket is in
-    #cmd("_FD"), the number of bytes in #cmd("_AVAILABLE"); read them
+    #cmd("_FD"), the number of bytes in #cmd("_AVAILABLE")\; read them
     with #cmd("TCPRECEIVE").],
   [#cmd("#CLOSE")], [A client has closed its connection. #cmd("TCPWAIT")
     has already closed the socket, which is in #cmd("_FD").],
@@ -178,7 +178,7 @@ IF tcpopen('192.168.1.10', 8080, 10) = 0 THEN token = _fd
 ```
 TCPSEND(token, data [, timeout])
 ```
-Sends #var("data"), at most 8192 bytes, on the connection #var("token");
+Sends #var("data"), at most 8192 bytes, on the connection #var("token")\;
 longer data end in error 40. #var("timeout") is the number of seconds to
 wait until the connection can take data; the default is 5. The return
 value is:
@@ -216,7 +216,7 @@ is:
   [#cmd("0")], [No data were there.],
   [#cmd("42")], [More than 8192 bytes were waiting: #cmd("_DATA") holds
     the first 8192, call #cmd("TCPRECEIVE") again for the rest.],
-  [#cmd("-1")], [No data came within #var("timeout"); #cmd("_DATA") is
+  [#cmd("-1")], [No data came within #var("timeout")\; #cmd("_DATA") is
     empty.],
   [#cmd("-2")], [Socket error.],
 )
@@ -269,7 +269,7 @@ allocated.
 
 #deflist(width: 1.2in,
   [#var("port")], [The port of the server.],
-  [#var("timeout")], [Seconds for #cmd("TCPWAIT"); default 60.],
+  [#var("timeout")], [Seconds for #cmd("TCPWAIT")\; default 60.],
   [#var("name")], [The name of the server in its messages.],
   [#var("level")], [Which messages are written: #cmd("INFO") (all, the
     default), #cmd("WARN"), #cmd("ERROR") or #cmd("NOMSG").],
@@ -303,7 +303,7 @@ closes that client, and #cmd("/CANCEL") stops the server. The server
 also stops on the operator #cmd("STOP") command. When the server
 stops, #cmd("TCPSF") ends the TCP/IP services with #cmd("TCPTERM").
 The old _User's Guide_ named the labels #cmd("TCPCLOSE") and
-#cmd("TCPSTOP"); #cmd("TCPSF") of 3.0 calls #cmd("TCPCLOSES") and
+#cmd("TCPSTOP")\; #cmd("TCPSF") of 3.0 calls #cmd("TCPCLOSES") and
 #cmd("TCPSHUTDOWN"), because #cmd("TCPCLOSE") is the function above.
 
 The sample #cmd("$TCPSERV") in the samples library is a complete

@@ -95,7 +95,7 @@ open.
 #cmd("UNIQUE") and without #cmd("REUSE"), not with suballocated ones or
 with #cmd("REUSE"). An empty KSDS cannot be
 processed: load one record into it first, for example with IDCAMS
-#cmd("REPRO"); after that, #cmd("VSAMIO") can add records.
+#cmd("REPRO")\; after that, #cmd("VSAMIO") can add records.
 
 *Tracing.* If the DD name on #cmd("OPEN") begins with #cmd("#%"), the
 interface loads the trace module #cmd("BRXVSMTR") instead of
@@ -225,7 +225,7 @@ maximum record size of the cluster (#cmd("008-00108")), and an
 "VSAMIO DELETE ddname (KEY key"
 "VSAMIO DELETE ddname (NEXT"
 ```
-With #cmd("KEY"), deletes the record with key #var("key"); a
+With #cmd("KEY"), deletes the record with key #var("key")\; a
 #cmd("READ ... UPDATE") before it is not needed. If there is no record
 with that key, nothing is deleted and #cmd("RC") is 8 (#cmd("RCX")
 #cmd("004-00004")). With #cmd("NEXT"), deletes the record that the last

@@ -73,7 +73,7 @@ COPIES('ab', 3)        /* 'ababab' */
 The function may be internal (a label of the exec), built in, or external
 (@lang-instr-call). It may take up to 32 arguments; a 33rd ends with error
 40 when the exec is compiled. Any routine can be called as a function or
-with #cmd("CALL"); called with #cmd("CALL"), its result is in the variable
+with #cmd("CALL")\; called with #cmd("CALL"), its result is in the variable
 #cmd("RESULT").
 
 == Expressions <lang-terms-expr>

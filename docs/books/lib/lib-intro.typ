@@ -36,7 +36,7 @@ exec, BREXX/370 looks for it in this order:
 
 + the built-in functions written in C;
 + the functions written in REXX and carried in the load module;
-+ a member #var("name") of the library allocated to #cmd("RXLIB");
++ a member #var("name") of the library allocated to #cmd("RXLIB")\;
 + a member #var("name") of the library from which the main exec was read;
 + a data set #var("name"), when the name has a period or is longer than
   eight characters.

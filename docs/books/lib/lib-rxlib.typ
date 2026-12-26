@@ -35,7 +35,7 @@ RXLIB has no member of that name, and they abend with S0C4 (message
 RXDATE([output-format] [, date [, input-format]])
 ```
 Converts #var("date"), given in #var("input-format"), into
-#var("output-format"). Both formats default to #cmd("EUROPEAN"); without
+#var("output-format"). Both formats default to #cmd("EUROPEAN")\; without
 #var("date"), today's date is converted. The formats are tried in a fixed
 order, and the first one that the given word abbreviates
 wins, so the first letter is enough except where an earlier format takes
@@ -50,26 +50,26 @@ same formats (_BREXX/370 Reference_, "DATE").
     [Format], [Meaning], [Input too?],
     [#cmd("BASE")], [days since 1 January 0001], [yes],
     [#cmd("JDN")], [Julian day number, days since 24 November 4714 BC;
-      #cmd("J") means #cmd("JDN"); as input, at least #cmd("JDN")], [yes],
+      #cmd("J") means #cmd("JDN")\; as input, at least #cmd("JDN")], [yes],
     [#cmd("UNIX")], [days since 1 January 1970; #cmd("U") means
       #cmd("UNIX"), so #cmd("USA") needs #cmd("US")], [yes],
-    [#cmd("JULIAN")], [#cmd("yyyyddd"), for example #cmd("2026281"); at
+    [#cmd("JULIAN")], [#cmd("yyyyddd"), for example #cmd("2026281")\; at
       least #cmd("JU")], [yes],
     [#cmd("DAYS")], [#cmd("ddd"), the day of the year], [no],
     [#cmd("WEEKDAY")], [the day of the week in English, #cmd("Monday")
       ...], [no],
     [#cmd("CENTURY")], [days since the start of the century], [no],
     [#cmd("EUROPEAN")], [#cmd("dd/mm/yyyy")], [yes],
-    [#cmd("SHEUROPE")], [#cmd("dd/mm/yy"); #cmd("S") means
+    [#cmd("SHEUROPE")], [#cmd("dd/mm/yy")\; #cmd("S") means
       #cmd("SHEUROPE")], [no],
     [#cmd("GERMAN")], [#cmd("dd.mm.yyyy")], [yes],
-    [#cmd("SHGERMAN")], [#cmd("dd.mm.yy"); at least #cmd("SHG")], [no],
+    [#cmd("SHGERMAN")], [#cmd("dd.mm.yy")\; at least #cmd("SHG")], [no],
     [#cmd("USA")], [#cmd("mm/dd/yyyy")], [yes],
-    [#cmd("SHUSA")], [#cmd("mm/dd/yy"); at least #cmd("SHU")], [no],
-    [#cmd("STANDARD")], [#cmd("yyyymmdd"); at least #cmd("ST")], [yes],
+    [#cmd("SHUSA")], [#cmd("mm/dd/yy")\; at least #cmd("SHU")], [no],
+    [#cmd("STANDARD")], [#cmd("yyyymmdd")\; at least #cmd("ST")], [yes],
     [#cmd("ORDERED")], [#cmd("yyyy/mm/dd")], [yes],
     [#cmd("SHORT")], [#cmd("dd MON yyyy"), for example
-      #cmd("24 DEC 2026"); at least #cmd("SHO")], [no],
+      #cmd("24 DEC 2026")\; at least #cmd("SHO")], [no],
     [#cmd("LONG")], [#cmd("dd MONTH yyyy"), for example
       #cmd("24 DECEMBER 2026")], [no],
   )
@@ -108,7 +108,7 @@ DAYSBETW([date1] [, [date2] [, [format1] [, format2]]])
 ```
 Returns the number of days from #var("date1") to #var("date2"), negative
 when #var("date2") is the earlier. #var("format1") defaults to
-#cmd("EUROPEAN"), #var("format2") to #var("format1"); a date that is
+#cmd("EUROPEAN"), #var("format2") to #var("format1")\; a date that is
 omitted is today. DAYSBETW converts each date with the built-in function
 #cmd("DATE('JDN',")#var("date")#cmd(",")#var("format")#cmd(")"), so the
 input formats are those of #cmd("DATE") (_BREXX/370 Reference_, "DATE").
@@ -135,7 +135,7 @@ the stardate. #var("target") defaults to #cmd("SDW"), #var("input") to
 A stardate is #cmd("58000") for the start of 2005, plus 1000 a year, plus
 the day of the year in thousandths of a year, rounded to two decimals;
 from 2323 on it counts from 0. With #var("input") #cmd("SDW"), #var("date")
-is a stardate and is converted into #var("target"); #cmd("BASE2") takes
+is a stardate and is converted into #var("target")\; #cmd("BASE2") takes
 it as counted from 2323. #cmd("STDATE('SDNEW')") returns another form,
 #cmd("StarDate/Year: ")#var("dddd")#cmd(".")#var("t")#cmd("/")#var("yyyy"),
 from the last four digits of today's Julian day number, the tenth of the
@@ -204,7 +204,7 @@ name. Unlike READALL, WRITEALL does not look for a period in the name.
 Returns the number of entries of the stem, #var("stem")#cmd(".0") --
 also when only a range was written -- or #cmd("-8") if the file cannot
 be opened, #var("stem")#cmd(".0") is not a number, the range is
-reversed, or #var("from") is beyond #var("stem")#cmd(".0"); the reason
+reversed, or #var("from") is beyond #var("stem")#cmd(".0")\; the reason
 is reported with RXMSG (messages 300 to 322), and a file already opened
 is closed. A #var("to") beyond
 #var("stem")#cmd(".0") is cut back to it.
@@ -302,7 +302,7 @@ SORTCOPY(stem)
 ```
 RXSORT sorts the stem #cmd("SORTIN."). #var("method") is
 #cmd("QUICKSORT") (the default and the fastest), #cmd("SHELLSORT"),
-#cmd("HEAPSORT") or #cmd("BUBBLESORT"); the first letter is enough.
+#cmd("HEAPSORT") or #cmd("BUBBLESORT")\; the first letter is enough.
 #cmd("DESCENDING"), at least #cmd("DES"), reverses the result. The
 entries are compared strictly, character by character, in EBCDIC: lower
 case sorts before upper case, letters before digits, and #cmd("10")
@@ -337,7 +337,7 @@ record = SETRECORD(structure)
 ```
 Describes the fields of a record, so that a record can be split into
 variables and built from them. #cmd("$DEFINE") (or #cmd("$INIT")) starts
-the structure #var("structure"); the fields defined after it belong to
+the structure #var("structure")\; the fields defined after it belong to
 it. #var("prefix") is put in front of every field name. It returns
 #cmd("1").
 
@@ -482,7 +482,7 @@ shows as #var("dsname")#cmd("(")#var("member")#cmd(")"), the terminal as
 later data sets of a concatenation have a blank DD name.
 
 #cmd("PRINT"), the default, writes one line per data set with
-#cmd("SAY"); #cmd("NOPRINT") writes nothing; #cmd("BUFFER") puts the lines
+#cmd("SAY")\; #cmd("NOPRINT") writes nothing; #cmd("BUFFER") puts the lines
 into the stem #cmd("BUFFER."), which FMTLIST displays (the sample
 #cmd("#BROWSE")), and only #cmd("BUFFER") touches that stem. Give the option in upper case. In every case the
 results are in #cmd("LISTALCDDN.")#var("n") and #cmd("LISTALCDSN.")#var("n"),
@@ -636,7 +636,7 @@ TSOUSERS([stem])
 ```
 Puts the user IDs of the TSO users logged on into #var("stem") (default
 #cmd("TSOUSER."), with the period) and their number into entry
-#cmd("0"); it scans the address space vector table. Returns #cmd("0").
+#cmd("0")\; it scans the address space vector table. Returns #cmd("0").
 
 ```
 CALL tsousers
@@ -756,7 +756,7 @@ Watches the master trace table. #cmd("REGISTER") makes MTTSCAN call
 #var("routine") with every new trace-table line that contains
 #var("text"). #cmd("SCAN") then reads the trace table every
 #var("interval") milliseconds (default 5000) until a line contains
-#cmd("TTSCAN STOP"); the sample MTTSTOP writes that line with
+#cmd("TTSCAN STOP")\; the sample MTTSTOP writes that line with
 #cmd("WTO"), from any user. Both write a #cmd("WTO") at start and stop.
 The registrations are kept in the stem #cmd("TTREG."), which the
 caller must not drop.
@@ -831,7 +831,7 @@ FMTBANNR(text [, [width] [, char]])
 Both draw #var("text") in large letters made of #var("char") (default
 #cmd("*")), with the font of the BREXX sample BANNER by Vasilis
 Vlachoudis. PRTBANNR prints the lines with PRINTX, which must have been
-opened with #cmd("$ONTO"); #var("width") is not used. FMTBANNR puts 17
+opened with #cmd("$ONTO")\; #var("width") is not used. FMTBANNR puts 17
 lines into the stem #cmd("BUFFER."), for FMTLIST, centred in
 #var("width") columns (default 80) unless the variable #cmd("FSSSHIFT")
 gives the indentation. Without #var("text"), FMTBANNR writes a usage
@@ -889,16 +889,16 @@ be allocated, the exec ends with return code 8.
 
 MPRINT prints a matrix, all its rows, or for more than 100 rows the
 first 50 and the last 50, and at most 15 columns, headed by
-#var("title"); #var("label") is printed beside each row. With #var("half"), a square matrix prints only its lower
-triangle. In batch the lines are written with #cmd("SAY"); under TSO they
+#var("title")\; #var("label") is printed beside each row. With #var("half"), a square matrix prints only its lower
+triangle. In batch the lines are written with #cmd("SAY")\; under TSO they
 are added to the stem #cmd("BUFFER."), for FMTLIST. Returns #cmd("4") if
 #var("matrix") is not a number.
 
-MCOREL returns the correlation matrix of the columns of #var("matrix");
+MCOREL returns the correlation matrix of the columns of #var("matrix")\;
 #cmd("1") prints the steps. REGRESSN computes a linear regression of
 #var("y"), a one-column matrix, on the columns of #var("x"), and puts the
 factors into #cmd("_REGRESSION.1") (the constant) to
-#cmd("_REGRESSION.")#var("n"); it returns #cmd("0"). The samples CORELT
+#cmd("_REGRESSION.")#var("n")\; it returns #cmd("0"). The samples CORELT
 and REGRESST use them.
 
 ```

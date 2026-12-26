@@ -61,6 +61,19 @@ jobs:
           sudo install -m 755 typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
           typst --version
 
+      # typst takes a `;` right after a code expression (`#cmd("X");`) as the
+      # end of the expression and does not print it; the build stays green.
+      - name: No semicolon swallowed after a code expression
+        run: |
+          hits=$(grep -rnE --include='*.typ' --exclude-dir=bookmaster \
+            '#[A-Za-z_][A-Za-z0-9_.-]*(\(("[^"]*"|[^()"])*\)|\[[^]]*\])*;' \
+            docs/books) || [ $? -eq 1 ]
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            echo '::error::typst does not print these semicolons, write \; instead'
+            exit 1
+          fi
+
       - name: Build the manuals (PDF)
         run: make -C docs/books
 

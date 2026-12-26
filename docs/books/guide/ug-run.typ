@@ -245,7 +245,7 @@ none of its own.
 
 #idx("STDOUT", "required by V2R5M3")
 The build V2R5M3 writes #cmd("SAY") to #cmd("STDOUT") only, also under
-#cmd("IKJEFT01"); without that DD statement the step shows nothing. This
+#cmd("IKJEFT01")\; without that DD statement the step shows nothing. This
 release writes to #cmd("SYSTSPRT") then (see above). Give the step the
 three DD statements of the example below and the same job runs under both.
 

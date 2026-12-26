@@ -21,7 +21,7 @@ Check these points first:
 
 - *A test system.* Install a new release on a copy of your system first. A
   Hercules system is a directory; copying it is enough.
-- *Region size.* BREXX/370 itself asks for #cmd("REGION=8192K"); the SMP
+- *Region size.* BREXX/370 itself asks for #cmd("REGION=8192K")\; the SMP
   installation jobs ask for #cmd("REGION=4096K"). A system that answers
   #cmd("REGION UNAVAILABLE, ERROR CODE=20") accepts 4 or 6 MB: change the
   #cmd("REGION") parameter of the job. TK4-, TK5 and MVS/CE accept 8 MB.
@@ -150,7 +150,7 @@ below). The SYSMOD carries:
 
 - the load modules in #cmd("BREXX.LINKLIB"): #cmd("BREXX") with its aliases
   #cmd("REXX") and #cmd("RX"), and #cmd("BRXVTOC"), #cmd("BRXVSMIO") and
-  #cmd("BRXVSMTR");
+  #cmd("BRXVSMTR")\;
 - the function library as #cmd("BREXX.RXLIB") and the samples as
   #cmd("BREXX.SAMPLIB"), as macro elements, so that all 80 columns of a
   member survive.
@@ -169,7 +169,7 @@ The package is a set of files, all named after the version, for example
 - #cmd("cmdlib.xmit"), #cmd("jcl.xmit") and #cmd("proclib.xmit"), TSO
   TRANSMIT files with the TSO commands, the jobs and the procedures. They
   become the plain data sets #cmd("BREXX.CMDLIB"), #cmd("BREXX.JCL") and
-  #cmd("BREXX.PROCLIB"); they are not under SMP's control.
+  #cmd("BREXX.PROCLIB")\; they are not under SMP's control.
 
 #note[*Planned for release 3.2.0* (brexx370\#665): the package no longer
 installs #cmd("BREXX.PROCLIB"), #cmd("BREXX.CMDLIB") and #cmd("BREXX.JCL"),
@@ -287,7 +287,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   entry of #cmd("TBRX313") names them after #cmd("DELETE VER(001)")). Each
   shows #cmd("TYPE = FUNCTION") and a #cmd("DELBY") line. In a clean system SMP
   creates the entries for functions it never had, as the runs of releases
-  3.1.2 and 3.1.3 showed. With release 3.1.3 they name #cmd("TBRX313"); the
+  3.1.2 and 3.1.3 showed. With release 3.1.3 they name #cmd("TBRX313")\; the
   CDS has them as soon as the apply has ended, the ACDS after the accept. A
   function that an earlier
   upgrade deleted keeps the #cmd("DELBY") it got then
@@ -340,7 +340,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
 + *Accept the function, only when you are satisfied.* Submit the accept job
   of the package. Its first step, #cmd("GUARD"), looks for #cmd("TBRX313") in
   the target zone. If it is not applied, the step ends with condition code 4
-  and the job ends with condition code 8 in the step #cmd("NOTAPPL"); the
+  and the job ends with condition code 8 in the step #cmd("NOTAPPL")\; the
   accept and the cleanup do not run, and nothing is accepted or scratched.
   Otherwise the job accepts #cmd("TBRX313") and, after that, deletes the
   staging libraries #cmd("BREXX.BRXLOAD"), #cmd("BREXX.TRXLIB") and
@@ -372,7 +372,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
 
   and delete the #cmd("CLEANUP") step, which would scratch the staging
   libraries. Keep the job card, the steps #cmd("GUARD") and #cmd("NOTAPPL")
-  and all DD statements of the step #cmd("ACCEPT"); #cmd("GUARD") ends with
+  and all DD statements of the step #cmd("ACCEPT")\; #cmd("GUARD") ends with
   condition code 0 while the function is applied. The
   #cmd("RESTORE") ended with condition code 0, and
   #cmd("LIST CDS SYSMOD(TBRX313)") then ended with condition code 4: the

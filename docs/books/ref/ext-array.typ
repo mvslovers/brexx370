@@ -352,7 +352,7 @@ SAY scount(s1, 'AC', 'IN')   /* e.g. 14 */
 SDROP(array, string [, string]...)
 ```
 Removes, in place, every entry that contains one of the strings. At most 31
-strings may be given. Returns #cmd("0"); #cmd("SARRAY") gives the new count.
+strings may be given. Returns #cmd("0")\; #cmd("SARRAY") gives the new count.
 
 To drop an entry only when string #var("n") starts at a certain column, set
 the variable #cmd("SDROP.AT.")#var("n") to that column.
@@ -1159,11 +1159,11 @@ in #var("rows") × #var("columns") items. At most 128 matrices, float arrays
 included, exist at a time. Except #cmd("MSET") and #cmd("MGET"), the
 functions leave their input unchanged and return the number of a new
 matrix. When the sizes of two matrices do not fit together, a function
-prints a message and returns #cmd("8"); as 8 can also be a matrix number,
+prints a message and returns #cmd("8")\; as 8 can also be a matrix number,
 check the sizes before the call. #cmd("MSCALAR"), #cmd("MMULTIPLY"),
 #cmd("MINVERT"), #cmd("MADD"), #cmd("MSUBTRACT"), #cmd("MPROD"),
 #cmd("MSQR") and #cmd("MNORMALISE") end in error 42, as the operators do,
-when a result or an intermediate result would pass about #cmd("7.2E+75");
+when a result or an intermediate result would pass about #cmd("7.2E+75")\;
 the new matrix is freed again. #cmd("MPROPERTY") does the same when it is
 given an option. The intermediate results of #cmd("MNORMALISE") and
 #cmd("MPROPERTY") are the sum of a column, the deviations of its items from
@@ -1239,7 +1239,7 @@ MMULTIPLY(matrix1, matrix2)
 ```
 Returns the matrix product #var("matrix1") × #var("matrix2"). The number of
 columns of #var("matrix1") must equal the number of rows of
-#var("matrix2"); the product has the rows of #var("matrix1") and the
+#var("matrix2")\; the product has the rows of #var("matrix1") and the
 columns of #var("matrix2").
 
 ```
@@ -1307,7 +1307,7 @@ sum of their squares).
 MINSCOL(matrix, value)
 ```
 Returns a matrix with a new first column whose items are all
-#var("value"); the old columns follow.
+#var("value")\; the old columns follow.
 
 === MDELROW <ext-array-mdelrow>
 
@@ -1652,7 +1652,7 @@ the first letter counts.
   [#cmd("ADDED")], [The number of entries added and inserted.],
   [#cmd("DELETED")], [The number of entries removed.],
   [#cmd("LIST")], [The number of entries, counted by walking the chain.
-    It must equal #cmd("COUNT"); a difference means the list is
+    It must equal #cmd("COUNT")\; a difference means the list is
     damaged.],
   [#cmd("FULL")], [Prints all of these and the current entry. Use it
     with #cmd("CALL").],
@@ -1778,7 +1778,7 @@ SAY fifo('PULL', q)          /* a */
 These functions copy between stems, string arrays, linked lists and the
 numeric arrays. The source does not change, except with
 #cmd("S2HASH"). A stem name is given with its
-period, as in #cmd("'MYSTEM.'"); #var("stem")#cmd("0") holds the number of
+period, as in #cmd("'MYSTEM.'")\; #var("stem")#cmd("0") holds the number of
 entries.
 
 === STEM2S <ext-array-stem2s>

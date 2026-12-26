@@ -247,7 +247,7 @@ ROTATE(string, position [, length])
 Returns the substring of #var("string") that starts at #var("position")
 and continues from the start of #var("string") when it reaches the end,
 as if the string were a ring. #var("length") defaults to the length of
-#var("string"); a longer one goes on round the ring. A #var("position")
+#var("string")\; a longer one goes on round the ring. A #var("position")
 beyond the length is taken modulo the length.
 
 ```
@@ -631,7 +631,7 @@ SAY round(-0.001, 2)       /* 0.00  */
 ```
 INT(number)
 ```
-Returns the integer part of #var("number"); the fraction is cut off, not
+Returns the integer part of #var("number")\; the fraction is cut off, not
 rounded. A string that is not a number ends the program with
 #cmd("Invalid Number").
 
@@ -700,7 +700,7 @@ SAY length(e)              /* 19 */
 DECRYPT(string, password [, rounds])
 ```
 Reverses #cmd("ENCRYPT"). #var("password") and #var("rounds") must be
-those given to #cmd("ENCRYPT"); #var("rounds") defaults to 7 in both.
+those given to #cmd("ENCRYPT")\; #var("rounds") defaults to 7 in both.
 Before BREXX/370 3.0, #cmd("DECRYPT") ran a single round and did not
 give back what #cmd("ENCRYPT") had made.
 
@@ -737,7 +737,7 @@ h = rhash('abc', 10)              /* 0 to 9 */
 The built-in functions #cmd("DATE") and #cmd("TIME") already accept the
 BREXX formats, among them input formats for #cmd("DATE") and the
 #cmd("MS"), #cmd("US"), #cmd("HS"), #cmd("LS") and #cmd("CPU") options of
-#cmd("TIME"); see @lang-builtin-date and @lang-builtin-time.
+#cmd("TIME")\; see @lang-builtin-date and @lang-builtin-time.
 
 === DATETIME <ext-kernel-datetime>
 
@@ -753,10 +753,10 @@ Without #var("timestamp"), the current date and time are used.
   [#cmd("O")], [Ordered: #cmd("2020/12/09-11:41:13") (the default
     #var("format")).],
   [#cmd("E")], [European: #cmd("09/12/2020-11:41:13").],
-  [#cmd("EI")], [European with hyphens: #cmd("09-12-2020-11:41:13");
+  [#cmd("EI")], [European with hyphens: #cmd("09-12-2020-11:41:13")\;
     output only.],
   [#cmd("U")], [USA: #cmd("12/09/2020-11:41:13").],
-  [#cmd("UI")], [USA with hyphens: #cmd("12-09-2020-11:41:13"); output
+  [#cmd("UI")], [USA with hyphens: #cmd("12-09-2020-11:41:13")\; output
     only.],
   [#cmd("B")], [Base: #cmd("Wed Dec  9 11:41:13 2020").],
 )
@@ -905,7 +905,7 @@ elements included.
     (the default).],
   [#cmd("N")], [Names only.],
   [#cmd("A")], [As: list the elements of the stem in #var("pattern")
-    under the stem name #var("stem"); both must end in a period.],
+    under the stem name #var("stem")\; both must end in a period.],
 )
 
 ```
@@ -1222,7 +1222,7 @@ read with #cmd("STORAGE") (@lang-builtin-storage).
 ```
 PEEKS(address, length)
 ```
-Returns #var("length") bytes of storage from #var("address"); the same as
+Returns #var("length") bytes of storage from #var("address")\; the same as
 #cmd("STORAGE(D2X(")#var("address")#cmd("),")#var("length")#cmd(")").
 
 Written in REXX and carried in the load module.
@@ -1756,7 +1756,7 @@ large enough (4000 elements or more). Only the first letter of
 #var("max") limits the number of entries (by default the size of the
 array; 0 ends in error 40); with #var("search"), only entries that contain that string are
 taken. If nothing is new, the array is left alone and the result is
-#cmd("-1"); so it is if the table cannot be read, with the message
+#cmd("-1")\; so it is if the table cannot be read, with the message
 #cmd("BREXX/370 MTT FUNCTION IN ERROR") on the console. With #cmd("M"),
 the array is emptied before that check, so a call that finds nothing new
 leaves it empty. #cmd("MTT") and #cmd("MTTX") remember the newest entry

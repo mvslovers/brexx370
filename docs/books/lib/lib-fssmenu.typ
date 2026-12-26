@@ -604,7 +604,7 @@ its screen from nothing: the menu lines, an input field #cmd("ZCMD") in row
   as arguments. It returns #cmd("0") when it has handled the input (the
   menu is shown again), #cmd("4") when it has not (the input is taken as
   an option), or #cmd("8") to end the menu. A routine that returns no
-  value counts as #cmd("4");
+  value counts as #cmd("4")\;
 + looks the input up among the options and performs the action, or shows
   #cmd("Invalid Option") as a short message: at the right of the title
   line, or, without a title, in a field at the right of row 1.

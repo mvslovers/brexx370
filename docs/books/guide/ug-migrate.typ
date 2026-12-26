@@ -51,7 +51,7 @@ standard output already holds, so the open fails with error 57. The names
 - the assembler routines #cmd("IRXISTAT") and #cmd("MVSDUMP") of the
   V2R5M3 sources, which no exec could call. The V2R5M3 installation of TK5
   and MVS/CE never installed them;
-- #cmd("OPEN(..., 'VIO')");
+- #cmd("OPEN(..., 'VIO')")\;
 - the undocumented CLIST variable pool;
 - the module #cmd("IRXEXCOM"). From release 3.1.0, programs reach a
   variable routine through the environment block that BREXX/370 publishes
@@ -104,7 +104,7 @@ and #cmd("TBRX310"). After the apply and the accept
 #cmd("BREXX.LINKLIB") and #cmd("BREXX.ARXLINK") hold #cmd("BREXX"),
 #cmd("REXX"), #cmd("RX"), #cmd("BRXVTOC"), #cmd("BRXVSMIO") and
 #cmd("BRXVSMTR"), and none of the #cmd("IRX") members (@ug-install-smp). The modules of V2R5M3 keep their names in
-#cmd("BREXX.V2R5M3.LINKLIB") and #cmd("SYS2.LINKLIB"); SMP does not touch
+#cmd("BREXX.V2R5M3.LINKLIB") and #cmd("SYS2.LINKLIB")\; SMP does not touch
 them (@ug-migrate-install).
 
 == Changed Behaviour <ug-migrate-changed>
@@ -117,13 +117,13 @@ them (@ug-migrate-install).
 - Outside a TSO session a password-protected data set is refused; V2R5M3
   asked the operator for the password.
 - #cmd("ADDRESS COMMAND") exists only for a user with READ access to the
-  profile #cmd("DIAG8CMD"); for any other user it is an environment that
+  profile #cmd("DIAG8CMD")\; for any other user it is an environment that
   does not exist, return code -3. A user with #cmd("DIAG8CMD") but without
   #cmd("SVC244") gets return code -5 from #cmd("ADDRESS COMMAND 'CP ...'"),
   where V2R5M3 ended the task with abend S047 (@ug-install-facility).
 - #cmd("PRIVILEGE"), #cmd("CONSOLE"), #cmd("MTT"), #cmd("MTTX") and
   #cmd("ADDRESS CONSOLE") exist only for a user with READ access to
-  #cmd("SVC244"); a call of #cmd("PRIVILEGE") without it is error 43.
+  #cmd("SVC244")\; a call of #cmd("PRIVILEGE") without it is error 43.
 - #cmd("SYSDSN") returns the messages of TSO/E, not only #cmd("OK") and
   #cmd("DATASET NOT FOUND").
 - A comparison that is not strict ignores trailing blanks, as the REXX
@@ -243,7 +243,7 @@ old modules removed. To go over to release 3.0 on your own:
   the old default #cmd("LIB"), a V2R5M3 library. #cmd("RX2ASM") has no
   counterpart in release 3.0 and nothing in it uses the procedure; leave the
   copy in #cmd("SYS2.PROCLIB") or delete it. From release 3.2.0 the package no
-  longer installs #cmd("BREXX.PROCLIB"); a job runs an exec without the
+  longer installs #cmd("BREXX.PROCLIB")\; a job runs an exec without the
   procedures (@ug-run-tsobatch, @ug-run-batch).
 + Change the data set name of the RXLIB allocation in the logon procedure
   (@ug-install-tso names the CLIST that your system runs) and in your own
@@ -274,7 +274,7 @@ by name finds no such module. From release 3.1.0 it can reach the variable
 routine through #cmd("ECTENVBK") and #cmd("IRXEXTE") (@ug-restrict-irxexcom)\;
 release 3.0 has no way to do it.
 #cmd("IRXNJE38") reads the NJE38 spool and hands the result to the RXLIB
-member #cmd("NJE38DIR") through #cmd("IRXEXCOM"); release 3.0 has no way
+member #cmd("NJE38DIR") through #cmd("IRXEXCOM")\; release 3.0 has no way
 to do that, so #cmd("NJE38DIR") is not supported with it. The modules in
 #cmd("SYS2.LINKLIB") do no harm if you leave them. #cmd("IRXISTAT") and
 #cmd("MVSDUMP"), which the V2R5M3 installation of TK5 (before Update 6) and MVS/CE does not

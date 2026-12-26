@@ -71,7 +71,7 @@ under release 3.0.
   #cmd("SPACE"), the #cmd("=") comparison and around numbers.
 - #cmd("WITH") is a keyword of #cmd("PARSE VALUE") only. In #cmd("PARSE VAR"),
   #cmd("PULL") and the other templates it is a variable name now:
-  #cmd("PARSE VAR x with y") no longer skips #cmd("with"); write
+  #cmd("PARSE VAR x with y") no longer skips #cmd("with")\; write
   #cmd("PARSE VAR x y").
 - A #cmd("SELECT") with no true #cmd("WHEN") and no #cmd("OTHERWISE") is
   error 7.3. After a #cmd("CALL") of a routine that returns no value,
@@ -180,7 +180,7 @@ under release 3.0.
   right to it: it ends with return code -5 (@ext-address-command).
 - #cmd("PRIVILEGE"), #cmd("CONSOLE"), #cmd("MTT"), #cmd("MTTX") and
   #cmd("ADDRESS CONSOLE") exist only for a user with READ access to the
-  RAKF profile #cmd("SVC244"); #cmd("ADDRESS COMMAND") only for a user with
+  RAKF profile #cmd("SVC244")\; #cmd("ADDRESS COMMAND") only for a user with
   READ access to #cmd("DIAG8CMD"). A call of a function that does not exist
   is error 43. A #cmd("PRIVILEGE('ON')") of the exec stays in effect after
   #cmd("CONSOLE"), #cmd("ADDRESS CONSOLE") and #cmd("SYSVAR('SYSCP')"), which
@@ -199,7 +199,7 @@ under release 3.0.
 
 #cmd("PUTSMF") and the SMF type 242 records; the undocumented CLIST variable
 pool (#cmd("VALUE(name,,'CLIST')") is error 40, as for any unknown pool);
-#cmd("OPEN(...,'VIO')"); the routines #cmd("IRXISTAT") and #cmd("MVSDUMP");
+#cmd("OPEN(...,'VIO')")\; the routines #cmd("IRXISTAT") and #cmd("MVSDUMP")\;
 and the module #cmd("IRXEXCOM"). A call of #cmd("PUTSMF") is error 51, as for any
 function that does not exist.
 
