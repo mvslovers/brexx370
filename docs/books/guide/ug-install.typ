@@ -92,28 +92,38 @@ profiles of step 7, in any release; the #cmd("VOLUME") lines of step 3 on TK5
 accepted and the staging libraries are deleted by hand (step 10).
 
 *Release 3.1.3.* The package of release 3.1.3 (#cmd("TBRX313")) was built
-from its sources with CC/370 1.6.5 and installed in three ways, each time on a
+from its sources with CC/370 1.6.5 and installed in five ways, each time on a
 system started for the run and discarded after it:
 
 - on TK5 Update 6, over release 3.1.2 *accepted*, which itself had replaced
   the release 3.1.0 of TK5 Update 6;
 - on TK5 Update 6, directly over release 3.1.0 *accepted*, as TK5 Update 6
   comes;
+- on TK5 Update 6, over release 3.1.1 *accepted*, which itself had replaced
+  release 3.1.0;
+- on TK5 Update 6, over release 3.1.2 *applied and not accepted*;
 - on a clean MVS/CE system, without a release of version 3 and without the
   usermod #cmd("MS00100") (allocation job with the default volumes):
   allocation job, installation job and accept job ended with condition code 0.
 
-In all three the installation job and the accept job ran. The condition code of
+In all five the installation job and the accept job ran. The condition code of
 every step and the messages of the apply and the accept were read, the
 #cmd("LIST") output of both zones before and after the accept, the members of
 the libraries after it, and the version line (step 9) in a batch job with a
-#cmd("STEPLIB"). *Not run with release 3.1.3:* a clean installation on TK5,
-and with it the allocation job with the volumes of TK5 (step 1); an upgrade on
-MVS/CE; an upgrade over release 3.1.1 or over a release that is applied and not
-accepted; the link list entries of step 5; #cmd("RX $VERSION") on MVS/CE;
-#cmd("RESTORE") of the function (the text of step 10 is that of the runs of
-release 3.1.0); and a system with release 3.0.0, which installs release 3.1.0
-first.
+#cmd("STEPLIB").
+
+#cmd("RESTORE") of the function (step 10) was run three times. On MVS/CE,
+after the first installation, it ended with condition code 0, and the
+installation job and the accept job ran again afterwards. On TK5 Update 6,
+after the upgrade over release 3.1.0 accepted and after the one over release
+3.1.2 applied and not accepted, SMP refused it with condition code 12.
+
+*Not run with release 3.1.3:* a clean installation on TK5, and with it the
+allocation job with the volumes of TK5 (step 1); an upgrade on MVS/CE; an
+upgrade over a release 3.1.1 or 3.1.0 that is applied and not accepted; the link list
+entries of step 5 with an IPL; #cmd("RX $VERSION") on MVS/CE; putting back a
+copy of a system after an upgrade; and a system with release 3.0.0, which
+installs release 3.1.0 first.
 
 *Release 3.1.2.* The package of release 3.1.2 (#cmd("TBRX312")) was
 installed on TK5 in five states: over release 3.1.1 and over release 3.1.0,
@@ -236,7 +246,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   that has no release of version 3 installed the whole job ends with
   condition code 0. Over an accepted release 3.1.2, 3.1.1 or 3.1.0 it ends
   with condition code 4, and over one that is applied and not accepted the
-  runs of release 3.1.2 ended with condition code 0, as described under _Upgrading from Release 3.1.2 or 3.1.1_ and
+  run over release 3.1.2 ended with condition code 0, as described under _Upgrading from Release 3.1.2 or 3.1.1_ and
   _Upgrading from Release 3.1.0_. The job does not accept the function and does
   not delete the staging libraries: the accept is the last step of this
   chapter (step 10), and you take it after you have tried the installation.
@@ -256,11 +266,12 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   *The job cannot simply be submitted a second time.* The function is then
   received already: the #cmd("RECEIVE") ends with condition code 8 and
   #cmd("HMA3862 ** SYSMOD TBRX313 ALREADY RECEIVED"), the apply check and the
-  apply do not run, and the job ends with condition code 8. To run the job
-  again, take the function out first with #cmd("RESTORE") (see the end of
-  step 10), then submit the installation job. That sequence ended with
-  condition code 0, and the function was accepted afterwards; a
-  #cmd("REJECT") was not needed.
+  apply do not run, and the job ends with condition code 8. After a *first
+  installation* you can run the job again: take the function out with
+  #cmd("RESTORE") (see the end of step 10), then submit the installation job.
+  That sequence ended with condition code 0, and the function was accepted
+  afterwards; a #cmd("REJECT") was not needed. After an upgrade SMP refuses
+  the #cmd("RESTORE") (step 10).
 + *Check the result by listing the target libraries*, not by the condition
   codes. SMP can end every step with condition code 0 and still copy
   nothing, when another function owns a module of the same name. The load
@@ -338,15 +349,17 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   release 3.1.2, 3.1.1 or 3.1.0, with condition code 4 from #cmd("HMA2461")
   alone, @ug-install-upgrade, @ug-install-from310) and after the
   tests above:
-  *there is no way back from the accept*. #cmd("RESTORE") works only while
-  the function is applied and not accepted. The job ends with condition
+  *there is no way back from the accept*. #cmd("RESTORE") works only after a
+  first installation, and there only while the function is applied and not
+  accepted. The job ends with condition
   code 0. The cleanup step runs only if the
   accept ended with condition code 0\; after a failed accept the
   staging libraries stay, and you can submit the job again. Afterwards
   #cmd("LIST CDS SYSMOD(TBRX313)") and #cmd("LIST ACDS SYSMOD(TBRX313)")
   show #cmd("REC APP ACC").
 
-  *Taking the function out before the accept.* #cmd("RESTORE") needs the
+  *Taking the function out before the accept.* This works *only after a first
+  installation*, not after an upgrade (see below). #cmd("RESTORE") needs the
   #cmd("HMASMP.") DD statements of the step #cmd("ACCEPT"). Make a copy of the
   accept job and change two things. In the step #cmd("ACCEPT"), the second
   #cmd("SMPCNTL") of the job and not the one of #cmd("GUARD"), replace the
@@ -371,6 +384,24 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   #cmd("HMA2832 ** RXLIB DDCARD MISSING FOR ELEMENT") with the element name
   and #cmd("IN SYSMOD TBRX313"), and the function kept the status
   #cmd("REC APP RES ERR").
+
+  #note[*A defect* (brexx370\#650): the #cmd("RESTORE") takes the load
+  modules out of #cmd("BREXX.LINKLIB") but leaves the aliases #cmd("REXX") and
+  #cmd("RX") behind. They have no module until the installation job runs
+  again.]
+
+  #idx("HMA2452")#idx("RESTORE", "after an upgrade")
+  *After an upgrade there is no #cmd("RESTORE").* Where the installation job
+  replaced a release 3.1.0 or 3.1.2, SMP refuses the statement, and the step
+  ends with condition code 12:
+  ```
+  HMA2452 ** SYSMOD TBRX313 SELECTED FOR RESTORE DELETES SYSMODS
+  HMA3703 ** RESTORE PROCESSING TERMINATED BECAUSE FUNCTION SYSMOD TBRX313 FAILED
+  ```
+  The refused #cmd("RESTORE") changes nothing: #cmd("TBRX313") stays
+  #cmd("REC APP"), the libraries keep their members, and the accept job,
+  submitted afterwards, ended with condition code 0. This was run over release
+  3.1.0 accepted and over release 3.1.2 applied and not accepted.
 
   *If you never accept*, or if you have restored and do not install again,
   the staging libraries stay. Delete them yourself with IDCAMS, with the
@@ -400,13 +431,20 @@ libraries have the same members. Over release 3.1.2, what changes is
 -2147483648 are right. The upgrade is the way from a release that SMP has
 recorded: #cmd("LIST CDS SYSMOD(TBRX312)"), or
 #cmd("LIST CDS SYSMOD(TBRX311)"), shows the function. The upgrade was run on
-TK5 over an *accepted* release 3.1.2 (_What has been run_ above).
+TK5 over an *accepted* release 3.1.2, over an *accepted* release 3.1.1 and
+over a release 3.1.2 that was *applied and not accepted* (_What has been run_
+above).
 
-*Over release 3.1.1 it was not run with release 3.1.3.* The steps are the
-same, and the function that SMP replaces is #cmd("TBRX311").
+#idx("backup", "before an upgrade")
+#note[*An upgrade has no way back through SMP*, not even before the accept:
+SMP refuses the #cmd("RESTORE") (step 10). *Before you submit the installation
+job*, save the system, or the volumes that hold the #cmd("BREXX.*") libraries
+and the SMP data sets, copied together and at the same state. Putting such a
+copy back has not been run.]
 
-The upgrade differs from the installation above in three places:
+The upgrade differs from the installation above in these places:
 
++ *Save the system first*, as the note above says.
 + *Do not run the allocation job.* The libraries exist.
 + *The installation job ends with condition code 4* over an accepted release.
   #cmd("RECV") and #cmd("APPLYCHK") end with condition code 0, and
@@ -423,9 +461,9 @@ The upgrade differs from the installation above in three places:
   condition code 4, or a code of 8 or higher, is not the normal end: do not
   accept.
 
-  *Over a release that is applied and not accepted* this was not run with
-  release 3.1.3. In the runs of release 3.1.2 the job then ended with
-  condition code 0, and the listing had no #cmd("HMA2461").
+  *Over a release that is applied and not accepted* the job ended with
+  condition code 0, and the listing had no #cmd("HMA2461"). This was run over
+  release 3.1.2.
 + *The accept ends with condition code 0.* It accepts #cmd("TBRX313") and
   deletes the staging libraries, as step 10 describes.
 
@@ -441,24 +479,27 @@ of the new ones. The messages
     [System before the upgrade], [APPLY], [#cmd("HMA2461")],
       [#cmd("HMA2240")], [#cmd("HMA2380")], [#cmd("HMA4090")],
     [release 3.1.2 accepted], [4], [one, for #cmd("TBRX312")], [236], [4], [232],
+    [release 3.1.2 applied, not accepted], [0], [none], [236], [4], [232],
+    [release 3.1.1 accepted], [4], [one, for #cmd("TBRX311")], [236], [4], [232],
     [release 3.1.0 accepted], [4], [one, for #cmd("TBRX310")], [235], [4], [232],
   )
 ]
 
 The #cmd("HMA2240") messages are the 4 load modules and one macro element for
 each member of #cmd("BREXX.RXLIB") and #cmd("BREXX.SAMPLIB") of the old
-release (236 over release 3.1.2, which has 112 and 120 members, and 235 over
-release 3.1.0, whose sample library has 119). The #cmd("HMA4090") messages are
+release (236 over releases 3.1.2 and 3.1.1, which have 112 and 120 members,
+and 235 over release 3.1.0, whose sample library has 119). The #cmd("HMA4090") messages are
 the 112 and 120 members of release 3.1.3.
 
 The steps, in order:
 
++ Make the copy of the system that the note above describes.
 + Upload the six #cmd("xmit") files and adapt the installation job (steps 2
   and 3 above). The job deletes and receives #cmd("BREXX.CMDLIB"),
   #cmd("BREXX.JCL") and #cmd("BREXX.PROCLIB") again: copy what you changed in
   them first.
 + Submit the installation job. It ends with condition code 4 over an accepted
-  release, as described.
+  release and with 0 over one that is applied and not accepted, as described.
 + *Check the result by listing the libraries*, not by the condition codes.
   The members of the libraries are these:
   #tab(caption: [Members of the libraries of release 3.1.3])[
@@ -508,11 +549,16 @@ Update 6, goes to release 3.1.3 in one step and needs neither release 3.1.1
 nor release 3.1.2. TK5 Update 6 comes with release 3.1.0 applied and
 accepted. The steps are those of
 _Upgrading from Release 3.1.2 or 3.1.1_ above, with release 3.1.0 where that
-section says release 3.1.2: do not run the allocation job, submit the
-installation job, check the lists of members, try BREXX/370, submit the accept
+section says release 3.1.2: save the system, do not run the allocation job,
+submit the installation job, check the lists of members, try BREXX/370, submit the accept
 job. The upgrade was run on TK5 over an *accepted* release 3.1.0 (_What has
 been run_ above); over one that is applied and not accepted it was not run with
 release 3.1.3.
+*There is no way back through SMP*, not even before the accept: SMP refuses
+#cmd("RESTORE") with #cmd("HMA2452") and condition code 12 (step 10). Save the
+system, or the volumes with the #cmd("BREXX.*") libraries and the SMP data
+sets, *before* you submit the installation job.
+
 #cmd("LIST CDS SYSMOD(TBRX310)") must show the function before you start:
 the upgrade is the way from a release that SMP has recorded. Three things
 differ from the upgrade over release 3.1.2:
