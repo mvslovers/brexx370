@@ -725,7 +725,7 @@ RHASH(string [, slots])
 ```
 Returns a hash value of #var("string") from 0 to #var("slots") minus 1,
 computed as a polynomial rolling hash. #var("slots") defaults to
-2147483647. Different strings may give the same value.
+2147483647\. Different strings may give the same value.
 
 ```
 SAY rhash('abc') = rhash('abc')   /* 1      */

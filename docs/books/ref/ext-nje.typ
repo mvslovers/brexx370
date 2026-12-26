@@ -167,7 +167,7 @@ user returns #cmd("24"), and #cmd("__NJERECEIVE") returns the event
     [#cmd("#STOP")], [2, the event of a subtask that has stopped.],
     [#cmd("#TIMEOUT")], [3, the event of a timeout.],
     [#cmd("#ERROR")], [4, the event of an error.],
-    [#cmd("#COMPLETE")], [5. No function returns it.],
+    [#cmd("#COMPLETE")], [5\. No function returns it.],
     [#cmd("_DATA")], [The text of a message, set by
       #cmd("__NJERECEIVE"); an empty string after every event other than
       #cmd("#MSG").],
