@@ -2,7 +2,7 @@ schema = 3
 
 [project]
 name = "brexx370"
-version = "3.1.2"
+version = "3.1.3"
 kind = "application"
 
 [toolchain]
@@ -139,20 +139,21 @@ sources = ["asm/rxvsmio2.asm"]
 readme = "README.md"
 
 [smp]
-# TBRX312, the id of 3.1.2: a patch release has an explicit fmid and delete
+# TBRX313, the id of 3.1.3: a patch release has an explicit fmid and delete
 # (.workspace/context/smp.md), because mbt derives only minor ids. It deletes
-# both 3.1.x levels, TBRX311 and TBRX310 (board, 2026-12-23, #731): TK5 Update
-# 6 comes with 3.1.0, and a system that has it installs 3.1.2 in one step,
-# not 3.1.1 first. A system with 3.0.0 still installs 3.1.0 first: TBRX310
-# deletes TBRX301 and TBRX300 (3.0.1 was never published, but a package built
-# from its sources may have been installed). The next minor (3.2.0) would derive
-# TBRX320 deleting TBRX310, which no longer owns the modules: SMP would
-# install nothing at RC 0 (the ownership wall). So 3.2.0 must set
-# delete = ["TBRX312"] explicitly.
+# every 3.1.x level before it, TBRX312, TBRX311 and TBRX310 (#731, #770): TK5
+# Update 6 comes with 3.1.0, and a system that has it installs 3.1.3 in one
+# step. A system with 3.0.0 still installs 3.1.0 first: TBRX310 deletes
+# TBRX301 and TBRX300 (3.0.1 was never published, but a package built from its
+# sources may have been installed). A 3.1.4 needs an fmid and a delete of its
+# own again. The next minor (3.2.0) would derive TBRX320 deleting TBRX310,
+# which no longer owns the modules: SMP would install nothing at RC 0 (the
+# ownership wall). So 3.2.0 must set delete = ["TBRX313"] explicitly, and add
+# each older level it is to replace in one step.
 # No version component may exceed 9.
 prefix = "TBRX"
-fmid = "TBRX312"
-delete = ["TBRX311", "TBRX310"]
+fmid = "TBRX313"
+delete = ["TBRX312", "TBRX311", "TBRX310"]
 # No requisite: MS00100 patches IEAVNP03 so that LNKLST00 accepts
 # BREXX.LINKLIB(volser) (#554), but only the IPL form needs it, and an
 # applied-only requisite cannot be accepted against (#586). The installation

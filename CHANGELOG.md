@@ -2,7 +2,15 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
-## Unreleased
+## 3.1.3 (2026-12-26)
+
+Release 3.1.3 is a patch release of 3.1.2: it has no new language function.
+It fixes the command `EXECIO`, which could write wrong records into a data set
+with return code 0. It is the SMP function `TBRX313`, which replaces
+`TBRX312` of release 3.1.2, `TBRX311` of release 3.1.1 and `TBRX310` of
+release 3.1.0 in one step, so a system with TK5 Update 6 (release 3.1.0) goes
+to 3.1.3 directly. A system with release 3.0.0 still installs release 3.1.0
+first. The toolchain is that of release 3.1.2.
 
 ### Fixed
 
@@ -29,6 +37,26 @@ All notable changes to BREXX/370 are listed here, newest first.
 - Every `EXECIO` that ended with return code 0, `DISKR` among them, kept a
   small piece of storage allocated, so that a loop used more and more of it.
   It now frees it (#740).
+
+### Added
+
+- The test `test/execioq.rexx` writes records of every length from 1 to 200
+  with `DISKW` and `DISKA` from the data stack and passes them through `FIFOR`,
+  and checks numbers and strings with `'00'X` from the stack and from a stem.
+  The test `test/execiolk.rexx` checks that the error paths of `EXECIO` close
+  the file. The MVS test run now counts 232 steps (230 before) (#739, #740).
+
+### Documentation
+
+- The Reference describes what `EXECIO` writes from the data stack and from a
+  stem (#739). The Running chapter of the Guide shows the output of
+  `RX $VERSION` of release 3.1.3 (#736, #770). The Installation chapter of the
+  Guide describes the installation of `TBRX313` and the upgrade from releases
+  3.1.0, 3.1.1 and 3.1.2, and the three manuals are in their Fifth Edition
+  (ML03-0001-5, ML03-0002-5, ML03-0003-5) for release 3.1.3 (#770). The
+  Guide says that `RESTORE` takes the function out only after a first
+  installation: after an upgrade SMP refuses it, and the system has to be
+  saved before the installation job (#774).
 
 ## 3.1.2 (2026-12-24)
 
