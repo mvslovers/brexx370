@@ -92,22 +92,28 @@ profiles of step 7, in any release; the #cmd("VOLUME") lines of step 3 on TK5
 accepted and the staging libraries are deleted by hand (step 10).
 
 *Release 3.1.3.* The package of release 3.1.3 (#cmd("TBRX313")) was built
-from its sources with CC/370 1.6.5 and installed on TK5 Update 6 systems,
-each started for the run and discarded after it, in two ways:
+from its sources with CC/370 1.6.5 and installed in three ways, each time on a
+system started for the run and discarded after it:
 
-- over release 3.1.2 *accepted*, which itself had replaced the release 3.1.0
-  of TK5 Update 6;
-- directly over release 3.1.0 *accepted*, as TK5 Update 6 comes.
+- on TK5 Update 6, over release 3.1.2 *accepted*, which itself had replaced
+  the release 3.1.0 of TK5 Update 6;
+- on TK5 Update 6, directly over release 3.1.0 *accepted*, as TK5 Update 6
+  comes;
+- on a clean MVS/CE system, without a release of version 3 and without the
+  usermod #cmd("MS00100") (allocation job with the default volumes):
+  allocation job, installation job and accept job ended with condition code 0.
 
-In both the installation job and the accept job ran. The condition code of
+In all three the installation job and the accept job ran. The condition code of
 every step and the messages of the apply and the accept were read, the
 #cmd("LIST") output of both zones before and after the accept, the members of
 the libraries after it, and the version line (step 9) in a batch job with a
-#cmd("STEPLIB"). *Not run with release 3.1.3:* a clean installation and with it
-the allocation job, an upgrade over release 3.1.1, an upgrade over a release
-that is applied and not accepted, MVS/CE, #cmd("RESTORE") of the function (the
-text of step 10 is that of the runs of release 3.1.0) and a system with release
-3.0.0, which installs release 3.1.0 first.
+#cmd("STEPLIB"). *Not run with release 3.1.3:* a clean installation on TK5,
+and with it the allocation job with the volumes of TK5 (step 1); an upgrade on
+MVS/CE; an upgrade over release 3.1.1 or over a release that is applied and not
+accepted; the link list entries of step 5; #cmd("RX $VERSION") on MVS/CE;
+#cmd("RESTORE") of the function (the text of step 10 is that of the runs of
+release 3.1.0); and a system with release 3.0.0, which installs release 3.1.0
+first.
 
 *Release 3.1.2.* The package of release 3.1.2 (#cmd("TBRX312")) was
 installed on TK5 in five states: over release 3.1.1 and over release 3.1.0,
@@ -269,8 +275,10 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   SYSMOD(TBRX310)") show the three functions that #cmd("TBRX313") deletes (the
   entry of #cmd("TBRX313") names them after #cmd("DELETE VER(001)")). Each
   shows #cmd("TYPE = FUNCTION") and a #cmd("DELBY") line. In a clean system SMP
-  creates the entries for functions it never had, as the runs of release
-  3.1.2 showed, and they name #cmd("TBRX313"). A function that an earlier
+  creates the entries for functions it never had, as the runs of releases
+  3.1.2 and 3.1.3 showed. With release 3.1.3 they name #cmd("TBRX313"); the
+  CDS has them as soon as the apply has ended, the ACDS after the accept. A
+  function that an earlier
   upgrade deleted keeps the #cmd("DELBY") it got then
   (_Upgrading from Release 3.1.2 or 3.1.1_ below).
 + Make the load library known to the system. There are three ways, and
