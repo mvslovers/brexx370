@@ -114,10 +114,8 @@ installed on TK5 in five states: over release 3.1.1 and over release 3.1.0,
 each accepted and applied but not accepted, and on a clean system (with the
 allocation job, #cmd("TGTVOL=TK5RES") and #cmd("DLBVOL=TK5DLB")). Where this
 chapter names a run of release 3.1.2, it is one of these. *Not run with
-release 3.1.3:* a clean installation, an upgrade over release 3.1.1, MVS/CE,
-#cmd("RESTORE") of the function (the text of step 10 is that of the runs of
-release 3.1.0) and a system with release 3.0.0, which installs release 3.1.0
-first.]
+release 3.1.2:* MVS/CE, #cmd("RESTORE") of the function and a system with
+release 3.0.0.]
 
 TK5 Update 6 comes with BREXX/370 3.1.0 installed: #cmd("BREXX.LINKLIB") is
 in #cmd("LNKLST00") before #cmd("SYS2.LINKLIB"), and the old BREXX modules
@@ -388,8 +386,10 @@ Release 3.1.3 replaces release 3.1.2 or release 3.1.1 in one step:
 #cmd("TBRX313") deletes #cmd("TBRX312") and #cmd("TBRX311"). The load modules
 have the same names (#cmd("BREXX") with its aliases #cmd("REXX") and
 #cmd("RX"), #cmd("BRXVTOC"), #cmd("BRXVSMIO") and #cmd("BRXVSMTR")), and the
-libraries have the same members. What changes is #cmd("EXECIO") (_BREXX/370
-Reference_, "The EXECIO Command"). It is the way from a release that SMP has
+libraries have the same members. Over release 3.1.2, what changes is
+#cmd("EXECIO") (_BREXX/370 Reference_, "The EXECIO Command"). Over release
+3.1.1, the correction of release 3.1.2 comes with it: integer products below
+-2147483648 are right. The upgrade is the way from a release that SMP has
 recorded: #cmd("LIST CDS SYSMOD(TBRX312)"), or
 #cmd("LIST CDS SYSMOD(TBRX311)"), shows the function. The upgrade was run on
 TK5 over an *accepted* release 3.1.2 (_What has been run_ above).
@@ -449,7 +449,8 @@ The steps, in order:
   and 3 above). The job deletes and receives #cmd("BREXX.CMDLIB"),
   #cmd("BREXX.JCL") and #cmd("BREXX.PROCLIB") again: copy what you changed in
   them first.
-+ Submit the installation job. It ends with condition code 4 as described.
++ Submit the installation job. It ends with condition code 4 over an accepted
+  release, as described.
 + *Check the result by listing the libraries*, not by the condition codes.
   The members of the libraries are these:
   #tab(caption: [Members of the libraries of release 3.1.3])[
