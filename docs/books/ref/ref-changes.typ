@@ -20,7 +20,7 @@ The table shows the same lines run under V2R5M3 (TK5, level L02) and
 under release 3.0.
 
 #tab(caption: [The same expression under V2R5M3 and release 3.0])[
-  #table(columns: (2.2in, 1.3in, 1fr),
+  #table(columns: (2.85in, 1.3in, 1fr),
     [Expression], [V2R5M3], [3.0],
     [#cmd("'abc  ' = 'abc'")], [#cmd("0")], [#cmd("1")],
     [#cmd("100.5-50.6 = 49.9")], [#cmd("0")], [#cmd("1")],
