@@ -3,8 +3,8 @@
 
 TYPST ?= typst
 BM    := bookmaster
-# The PDF carries the edition: ml03-0001-4.pdf is the Fourth Edition of ML03-0001.
-BOOKS := ml03-0001-4.pdf ml03-0002-4.pdf ml03-0003-4.pdf
+# The PDF carries the edition: ml03-0001-5.pdf is the Fifth Edition of ML03-0001.
+BOOKS := ml03-0001-5.pdf ml03-0002-5.pdf ml03-0003-5.pdf
 
 .PHONY: all clean site
 

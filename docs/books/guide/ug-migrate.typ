@@ -97,8 +97,10 @@ The functions need no change: they run the new name themselves.
 
 The upgrade through SMP removes the old members. The function #cmd("TBRX310")
 of release 3.1.0 deletes #cmd("TBRX300"), the function #cmd("TBRX311") of
-release 3.1.1 deletes #cmd("TBRX310"), and the function #cmd("TBRX312") of
-release 3.1.2 deletes #cmd("TBRX311") and #cmd("TBRX310"). After the apply and the accept
+release 3.1.1 deletes #cmd("TBRX310"), the function #cmd("TBRX312") of
+release 3.1.2 deletes #cmd("TBRX311") and #cmd("TBRX310"), and the function
+#cmd("TBRX313") of release 3.1.3 deletes #cmd("TBRX312"), #cmd("TBRX311")
+and #cmd("TBRX310"). After the apply and the accept
 #cmd("BREXX.LINKLIB") and #cmd("BREXX.ARXLINK") hold #cmd("BREXX"),
 #cmd("REXX"), #cmd("RX"), #cmd("BRXVTOC"), #cmd("BRXVSMIO") and
 #cmd("BRXVSMTR"), and none of the #cmd("IRX") members (@ug-install-smp). The modules of V2R5M3 keep their names in

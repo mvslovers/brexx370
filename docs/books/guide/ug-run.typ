@@ -97,7 +97,7 @@ A step of your own can run several execs and TSO commands from one
 
 #note[From release 3.2.0 the package no longer installs #cmd("BREXX.PROCLIB")
 and with it the procedures #cmd("RXTSO") and #cmd("RXBATCH")
-(brexx370\#665). Releases 3.1.1 and 3.1.2 still do. The steps below need no
+(brexx370\#665). Releases 3.1.1 to 3.1.3 still do. The steps below need no
 procedure, and a site that copied the procedures into its own procedure
 library keeps them.]
 
@@ -124,8 +124,8 @@ the output of the exec and a last line #cmd("END"):
 
 ```
   RX $VERSION
-V3R1M2
-Version V3R1M2 Build Date 24. Dec 2026
+V3R1M3
+Version V3R1M3 Build Date 26. Dec 2026
 END
 ```
 
@@ -199,8 +199,8 @@ statement #cmd("RXRUN"), which here names a member of the sample library:
 The step ends with condition code 0, and #cmd("STDOUT") holds
 
 ```
-V3R1M2
-Version V3R1M2 Build Date 24. Dec 2026
+V3R1M3
+Version V3R1M3 Build Date 26. Dec 2026
 ```
 
 The build date is that of your build. From release 3.2.0 the procedure is

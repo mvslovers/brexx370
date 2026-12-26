@@ -5,14 +5,14 @@
   subtitle: "Library and Samples",
   short-title: "BREXX/370 Library and Samples",
   product: "BREXX/370",
-  number: "ML03-0003-4",
+  number: "ML03-0003-5",
   date: "December 2026",
   authors: ("Peter Jacob", "Mike Großmann"),
   edition: [
-    #text(font: head-font, weight: "bold", size: 11pt)[Fourth Edition (December 2026)]
+    #text(font: head-font, weight: "bold", size: 11pt)[Fifth Edition (December 2026)]
 
     This edition applies to Version 3 Release 1 of BREXX/370
-    (BREXX/370 3.1.2), as built with CC/370 1.6.5 and LIBC/370 2.28, and to
+    (BREXX/370 3.1.3), as built with CC/370 1.6.5 and LIBC/370 2.28, and to
     all subsequent releases and modifications until otherwise indicated in
     new editions.
 

@@ -20,7 +20,7 @@ and Read the Docs pin) and the submodule:
 
 ```
 git submodule update --init docs/books/bookmaster
-make -C docs/books          # the three PDFs, ml03-0001-4.pdf, ml03-0002-4.pdf and ml03-0003-4.pdf
+make -C docs/books          # the three PDFs, ml03-0001-5.pdf, ml03-0002-5.pdf and ml03-0003-5.pdf
 make -C docs/books site     # the web form, as Read the Docs builds it
 ```
 
