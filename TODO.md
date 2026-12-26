@@ -1,4 +1,4 @@
-# TODO — BREXX/370: 3.1.1 released, 3.1.2 being released
+# TODO — BREXX/370: 3.1.2 released, 3.1.3 being released
 
 **BREXX/370 3.0.0 is released** (tag `v3.0.0`, merge commit e29b733 on
 `master`, 2026-11-02; the milestone V3R0 and the release issue #446 are
@@ -11,15 +11,20 @@ deletes `TBRX301` and `TBRX300`). V3R0M1 was skipped.
 V3R1M1, release issue #716): the fixes that were on `master` since `v3.1.0`,
 no new feature. It is the SMP function `TBRX311`, which deletes `TBRX310`,
 both explicit in `mbt.toml`.
-**3.1.2 is a patch release of 3.1.1** (board, 2026-12-23; milestone V3R1M2,
-release issue #728): a rebuild of 3.1.1 with cc370 1.6.5 (integer products
-below -2^31, #724) and the install job of mbt 3.2 (#722), no new feature.
+**3.1.2 is released** (patch release of 3.1.1, board 2026-12-23; milestone
+V3R1M2, release issue #728): a rebuild of 3.1.1 with cc370 1.6.5 (integer
+products below -2^31, #724) and the install job of mbt 3.2 (#722), no new
+feature.
 It is the SMP function `TBRX312`, which deletes `TBRX311` and `TBRX310`
 (board, 2026-12-23, #731: TK5 Update 6 comes with 3.1.0 and goes to 3.1.2 in
-one step), both explicit in `mbt.toml`; the next minor (3.2.0) must name
-`TBRX312` in `delete` explicitly.
+one step), both explicit in `mbt.toml`.
+**3.1.3 is a patch release of 3.1.2** (milestone V3R1M3, release issue #770):
+the `EXECIO` fixes (#739, #740), no new feature. It is the SMP function
+`TBRX313`, which deletes `TBRX312`, `TBRX311` and `TBRX310`, explicit in
+`mbt.toml`; the next minor (3.2.0) must name `TBRX313` in `delete`
+explicitly.
 
-## Milestones (GitHub is the source; state 2026-12-23)
+## Milestones (GitHub is the source; state 2026-12-26)
 
 **V3R0** (version 3.0.0) — released, milestone closed. The release page is
 `internals/release-page-3.0.0.md`; it also carries the documented limits of
@@ -53,12 +58,17 @@ comment of the SAMPLIB execs (#712) and the `$DATE` sample (#711), and the
 documentation of the reworked ZP60038 (#655) and of `NJERLY` (#683). The
 books are #717.
 
-**V3R1M2** (version 3.1.2) — patch release of 3.1.1, `TBRX312` deleting
+**V3R1M2** (version 3.1.2) — patch release of 3.1.1, released; `TBRX312` deleting
 `TBRX311` and `TBRX310` (#728, #731). The BREXX sources are those of 3.1.1. It
 is built with cc370 1.6.5, which stores integer products below -2^31
 correctly (#724, cc370#1031; the test `test/mult64.rexx`), and its install job
 comes from mbt 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV6` (#722,
 #726). The books are #729.
+
+**V3R1M3** (version 3.1.3) — patch release of 3.1.2, `TBRX313` deleting
+`TBRX312`, `TBRX311` and `TBRX310` (#770). It carries the `EXECIO` fixes: no
+stray bytes, numbers and `'00'X` in records written or passed on (#739), and
+the file closed and no storage kept (#740).
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150
