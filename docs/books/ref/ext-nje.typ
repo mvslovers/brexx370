@@ -21,7 +21,7 @@ instead; it is described in _BREXX/370 Library and Samples_.
   when it is (@ext-tso-mvsvar).
 + The module #cmd("NJERLY") is in the program search order of the job step,
   like the #cmd("BREXX") module. It is in a library of NJE38, not in
-  #cmd("BREXX.LINKLIB"); _Reaching NJERLY_ below says how a step gets to
+  #cmd("BREXX.LINKLIB")\; _Reaching NJERLY_ below says how a step gets to
   it.
 + The user may use SVC 244, which is READ access to the RAKF profile
   #cmd("SVC244") in the class #cmd("FACILITY"). BREXX/370 is not
@@ -114,14 +114,14 @@ function called before #cmd("__NJEINIT") ends in error 65 or 67.
     [Error], [Text], [Raised by],
     [40], [_Incorrect call to routine_ (a wrong number of arguments, or a
        user ID of more than 8 characters)],
-      [all but #cmd("__NJEINIT"); the user ID only for
+      [all but #cmd("__NJEINIT")\; the user ID only for
        #cmd("__NJEREGISTER") and #cmd("__NJEDEREGISTER"), checked before
        the state of NJE38 (errors 65 and 67)],
     [65], [_NJE38 STC not active_],
       [all five: #cmd("__NJEINIT") finds NJE38 not running, or another
        function was called before it],
     [66], [_NJE38 interface modul NJERLY not found_],
-      [#cmd("__NJEINIT"); see _Reaching NJERLY_ above],
+      [#cmd("__NJEINIT")\; see _Reaching NJERLY_ above],
     [67], [_NJE38 subsystem not initialized_],
       [all but #cmd("__NJEINIT"), when called before it and NJE38 is
        running],
@@ -169,7 +169,7 @@ user returns #cmd("24"), and #cmd("__NJERECEIVE") returns the event
     [#cmd("#ERROR")], [4, the event of an error.],
     [#cmd("#COMPLETE")], [5. No function returns it.],
     [#cmd("_DATA")], [The text of a message, set by
-      #cmd("__NJERECEIVE"); an empty string after every event other than
+      #cmd("__NJERECEIVE")\; an empty string after every event other than
       #cmd("#MSG").],
     [#cmd("_RC")], [The return code of #cmd("NJERLY"), set by
       #cmd("__NJERECEIVE") when it returns #cmd("#STOP") or
@@ -213,7 +213,7 @@ ends in error 71 and registers nothing: an exec cannot receive the NJE38
 messages of another user, also under #cmd("PRIVILEGE('ON')"). Returns #cmd("0")
 if the user was registered, #cmd("24") if it already was, and #cmd("-5") if
 the user has no access to SVC 244 (@ext-nje-use). The call attaches the
-subtask (@ext-nje-use), which registers the user with #cmd("NJERLY"); it
+subtask (@ext-nje-use), which registers the user with #cmd("NJERLY")\; it
 waits up to a second for that. A message sent from then on is kept by NJE38
 until #cmd("__NJERECEIVE") fetches it. If the registration fails, the call
 still returns #cmd("0") and the first #cmd("__NJERECEIVE") returns
@@ -249,7 +249,7 @@ number of the event:
 
 #deflist(width: 1.2in,
   [#cmd("#MSG")], [A message arrived. Its text, of up to 120 characters,
-    is in #cmd("_DATA"); @ext-nje-data shows the forms it takes. One call
+    is in #cmd("_DATA")\; @ext-nje-data shows the forms it takes. One call
     returns one message. An entry of NJE38 that is all blanks is no message
     and is not returned.],
   [#cmd("#STOP")], [The subtask has stopped: after
@@ -472,7 +472,7 @@ unchanged.
   returns #cmd("-3") in a step without the terminal monitor program
   (@ext-nje-njesend).
 - *#cmd("NOSTAE").* Without the abend handler of BREXX/370, nothing gives
-  the authorization back after an abend inside #cmd("__NJESEND"); the job
+  the authorization back after an abend inside #cmd("__NJESEND")\; the job
   step stays authorized, as it does after an abend with
   #cmd("PRIVILEGE('ON')"). This is read from the source, not measured.
 - *A subtask that abends while it takes the authorization.* The take runs

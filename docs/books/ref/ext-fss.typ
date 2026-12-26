@@ -110,7 +110,7 @@ GET HEIGHT varname
 GET METRICS varname what
 ```
 Store into the variable #var("varname"): the contents of the field
-#var("name"); the attention key the user pressed, to compare with
+#var("name")\; the attention key the user pressed, to compare with
 #cmd("#ENTER"), #cmd("#PFK01") and the others; the cursor position; the
 width or the height of the screen. Any other keyword gives return code -1.
 

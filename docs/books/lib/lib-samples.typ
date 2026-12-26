@@ -27,7 +27,7 @@ RX $DATE
 
 *In a batch job*, run it with one of the procedures of the BREXX/370
 PROCLIB, naming the sample in #cmd("EXEC=") and the library in
-#cmd("SLIB="); #cmd("LIB=") names RXLIB. The procedures are a convenience:
+#cmd("SLIB=")\; #cmd("LIB=") names RXLIB. The procedures are a convenience:
 the steps they run can be written out, as the _BREXX/370 User's Guide_
 shows ("Running REXX Programs"), and from release 3.2.0 the package no
 longer installs the procedures, nor the JCL library below.

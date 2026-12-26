@@ -97,7 +97,7 @@ RENAME(oldname, newname)
 Renames a data set, or a member within one partitioned data set. Either
 both names carry a member or neither does; a data set and its member
 cannot be renamed in one call. A data set is renamed with the IDCAMS
-command #cmd("ALTER ... NEWNAME"); a member by a directory update, which
+command #cmd("ALTER ... NEWNAME")\; a member by a directory update, which
 keeps its data and statistics. The return value is:
 
 #deflist(width: 1.2in,
@@ -121,7 +121,7 @@ SAY rename("'HERC01.TEST.PDS(OLD)'","'HERC01.TEST.PDS(NEW)'")  /* 0 */
 EXISTS(dsname)
 ```
 Returns #cmd("1") if the data set, or the member of a partitioned data
-set, exists and can be opened for reading, otherwise #cmd("0"); for a
+set, exists and can be opened for reading, otherwise #cmd("0")\; for a
 name that is not valid, #cmd("-1"). Outside the TSO foreground no one
 can be asked for a password, so a password-protected data set counts as
 not there, and #cmd("EXISTS") returns #cmd("0") for it.
@@ -149,14 +149,14 @@ these variables are set:
   [#cmd("SYSVOLUME")], [Volume serial.],
   [#cmd("SYSDSORG")], [#cmd("PS"), #cmd("PO") or #cmd("???").],
   [#cmd("SYSRECFM")], [#cmd("F"), #cmd("FB"), #cmd("FBM"), #cmd("V"),
-    #cmd("VB"), #cmd("VBA"), #cmd("VBM") or #cmd("U"); any other
+    #cmd("VB"), #cmd("VBA"), #cmd("VBM") or #cmd("U")\; any other
     format, #cmd("FBA") among them, shows as #cmd("??????").],
   [#cmd("SYSLRECL")], [Record length.],
   [#cmd("SYSBLKSIZE")], [Block size.],
 )
 
 With #var("option") #cmd("R") (in uppercase) the records are also counted, into
-#cmd("SYSRECORDS"); this reads the whole data set. Returns #cmd("0"),
+#cmd("SYSRECORDS")\; this reads the whole data set. Returns #cmd("0"),
 #cmd("16") if the data set cannot be opened, and #cmd("3") if the name
 is longer than 44 characters.
 
@@ -205,7 +205,7 @@ is freed first. #var("dsname") can be:
     with #cmd("RECFM=F") and #cmd("LRECL=80"): records written to it
     are submitted as a job.],
   [#cmd("&&")#var("var")], [A new temporary data set on unit
-    #cmd("VIO"), #cmd("RECFM=FB"), #cmd("LRECL=80"); its
+    #cmd("VIO"), #cmd("RECFM=FB"), #cmd("LRECL=80")\; its
     system-generated name is stored in the variable #var("var").],
   [#cmd("##")#var("var")], [The same with #cmd("LRECL=255").],
 )
@@ -363,7 +363,7 @@ The options follow a left parenthesis; a closing one is not needed:
   [#cmd("SKIP") #var("n")], [Skip the first #var("n") records;
     #var("n") must be positive.],
   [#cmd("START") #var("n")], [#cmd("DISKR") into a stem: store the first
-    record at #var("stem")#var("n") instead of #var("stem")#cmd("1");
+    record at #var("stem")#var("n") instead of #var("stem")#cmd("1")\;
     #var("stem")#cmd("0") is then the highest index set.],
   [#cmd("KEEP") #var("string")], [Process only records that contain
     #var("string").],

@@ -85,10 +85,10 @@ or the DD name is longer than 8 characters. A second word other than
   [#cmd("SYSDDNAME")], [DD name it was opened through.],
   [#cmd("SYSMEMBER")], [Member name, if one was given.],
   [#cmd("SYSVOLUME")], [Volume serial.],
-  [#cmd("SYSDSORG")], [#cmd("PS") or #cmd("PO"); #cmd("???") for
+  [#cmd("SYSDSORG")], [#cmd("PS") or #cmd("PO")\; #cmd("???") for
     anything else.],
   [#cmd("SYSRECFM")], [#cmd("F"), #cmd("FB"), #cmd("FBM"), #cmd("V"),
-    #cmd("VB"), #cmd("VBA"), #cmd("VBM") or #cmd("U"); #cmd("??????")
+    #cmd("VB"), #cmd("VBA"), #cmd("VBM") or #cmd("U")\; #cmd("??????")
     for any other format.],
   [#cmd("SYSLRECL")], [Record length.],
   [#cmd("SYSBLKSIZE")], [Block size.],
@@ -169,12 +169,12 @@ SYSALC('DDN', ddname)
 ```
 Reports allocations of the program's address space, read from its TIOT,
 in the stem #cmd("_RESULT."), #cmd("_RESULT.0") holding the number of
-entries. Call it with #cmd("CALL"); it returns no value.
+entries. Call it with #cmd("CALL")\; it returns no value.
 
 #deflist(width: 1.2in,
   [#cmd("DSN")], [The DD names to which #var("dsname") is allocated.
     #var("dsname") is the full name, without apostrophes.],
-  [#cmd("DDN")], [The data set names allocated to #var("ddname"); more
+  [#cmd("DDN")], [The data set names allocated to #var("ddname")\; more
     than one means a concatenation.],
 )
 
@@ -309,7 +309,7 @@ PRIVILEGE('OFF')
 #cmd("ON") had to authorise it, removes the authorisation again.
 
 #cmd("PRIVILEGE") exists only for users with #cmd("READ") access to the
-RAKF profile #cmd("SVC244") in class #cmd("FACILITY"); for anyone else
+RAKF profile #cmd("SVC244") in class #cmd("FACILITY")\; for anyone else
 a call ends in error 43. #cmd("ON") returns 0 when it succeeded.
 
 Functions that need the privilege for a single service, such as
@@ -367,7 +367,7 @@ Returns information about the user and the environment. An unknown
 
 #cmd("SYSCP"), #cmd("SYSCPLVL") and #cmd("SYSNODE") need #cmd("READ")
 access to the RAKF profile #cmd("SVC244") in class #cmd("FACILITY"),
-else they return #cmd("not authorized"); #cmd("SYSCP") and
+else they return #cmd("not authorized")\; #cmd("SYSCP") and
 #cmd("SYSCPLVL") also need TSO, else they return
 #cmd("failed, TSO required").
 
@@ -484,7 +484,7 @@ file cannot be allocated.
 )
 
 The old documentation called two of them #cmd("VOLTRACKS") and
-#cmd("VOLTRKSCYL"); in 3.0 they are #cmd("VOLTRKS") and
+#cmd("VOLTRKSCYL")\; in 3.0 they are #cmd("VOLTRKS") and
 #cmd("VOLTRKCYL").
 
 Written in REXX and carried in the load module.

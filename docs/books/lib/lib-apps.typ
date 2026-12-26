@@ -240,7 +240,7 @@ Data sets that a client delivers are written under the user id of the
 server.
 
 The server ends after one request when the calling exec sets the
-variable #cmd("stargate_keepAlive") to a value other than #cmd("1");
+variable #cmd("stargate_keepAlive") to a value other than #cmd("1")\;
 #cmd("STARGATE") sees the variables of its caller.
 
 === The Client <lib-apps-sgclient>

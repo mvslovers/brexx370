@@ -146,6 +146,6 @@ CALL OUTTRAP 'OFF'
 Only commands that begin with #cmd("CP") are accepted. BREXX/370 takes the
 authorization the command needs itself, as #cmd("PRIVILEGE('ON')") does,
 which requires READ access to the RAKF profile #cmd("SVC244") in the class
-#cmd("FACILITY"); without it the command
+#cmd("FACILITY")\; without it the command
 ends with return code -5 and is not sent. @ug-install-cp describes what
 Hercules needs.

@@ -109,7 +109,7 @@ first #cmd("X'00'") byte, and is followed by #cmd("X'00'") in storage.
   [#cmd("EVSIZE")], [Fullword: the size of the whole block in
     doublewords, 514 (16 bytes of header and 4096 of data).],
   [#cmd("EVLEN")], [Fullword: the length of the result. BREXX/370 sets
-    it to #cmd("X'80000000'"); the program stores the length of its
+    it to #cmd("X'80000000'")\; the program stores the length of its
     result here.],
   [#cmd("EVPAD2")], [Fullword, reserved, 0.],
   [#cmd("EVDATA")], [The result, up to 4096 bytes.],

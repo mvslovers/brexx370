@@ -66,7 +66,7 @@ ADDRESS COMMAND 'CP DEVLIST'
 Under Hercules the command is a Hercules command, and Hercules must accept
 commands from the guest (#cmd("DIAG8CMD ENABLE")). The environment exists
 only for a user with READ access to the RAKF profile #cmd("DIAG8CMD") in
-the class #cmd("FACILITY"); for any other user it is an unknown
+the class #cmd("FACILITY")\; for any other user it is an unknown
 environment, and every command ends with return code -3. BREXX/370 takes
 the authorization the command needs itself, as #cmd("PRIVILEGE('ON')")
 does, and gives it back afterwards: that needs READ access to the profile
@@ -89,7 +89,7 @@ Profiles”, lists the profiles.
 
 #idx("ADDRESS CONSOLE")#idx("operator command")
 Issues the command as an operator command (SVC 34). The environment exists
-only for a user with READ access to the profile #cmd("SVC244"); for any
+only for a user with READ access to the profile #cmd("SVC244")\; for any
 other user every command ends with return code -3. The command ends with
 return code -5 if BREXX/370 cannot obtain the authorization it needs (it
 has to take it itself, as #cmd("COMMAND") does), and with -4 if it is too

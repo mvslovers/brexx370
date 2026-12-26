@@ -135,7 +135,7 @@ REXX number and #cmd("CHAR") otherwise. With #var("type"), returns
 
 #deflist(width: 1.2in,
   [#cmd("A")], [Alphanumeric: only letters and digits.],
-  [#cmd("B")], [Binary: only #cmd("0") and #cmd("1"); blanks only
+  [#cmd("B")], [Binary: only #cmd("0") and #cmd("1")\; blanks only
     between groups of four digits.],
   [#cmd("L")], [Lowercase: only #cmd("a") to #cmd("z").],
   [#cmd("M")], [Mixed case: only letters.],
@@ -148,7 +148,7 @@ REXX number and #cmd("CHAR") otherwise. With #var("type"), returns
     #cmd("1") (123.000000) and #cmd("DATATYPE('123.0000005','W')") is
     #cmd("0") (123.000001).],
   [#cmd("X")], [Hexadecimal: only #cmd("0")-#cmd("9"),
-    #cmd("A")-#cmd("F") and #cmd("a")-#cmd("f"); blanks only between
+    #cmd("A")-#cmd("F") and #cmd("a")-#cmd("f")\; blanks only between
     pairs of digits.],
   [#cmd("T")], [Type, a BREXX extension: returns how the value is held,
     #cmd("INTEGER"), #cmd("REAL") or #cmd("STRING").],
@@ -858,7 +858,7 @@ VERIFY(string, reference [, [option] [, start]])
 Returns the position of the first character of #var("string"), from
 position #var("start") (default 1) on, that is not in #var("reference"),
 or #cmd("0") if there is none. With option #cmd("M") (Match), the
-position of the first character that is in #var("reference");
+position of the first character that is in #var("reference")\;
 #cmd("N") (Nomatch) is the default.
 
 ```
@@ -1378,7 +1378,7 @@ SAY b2x('1 0000')        /* 10 */
 BITAND(string1 [, [string2] [, pad]])
 ```
 Returns the two strings combined bit by bit with AND. The shorter string
-is extended with #var("pad"); without #var("pad"), the rest of the
+is extended with #var("pad")\; without #var("pad"), the rest of the
 longer string is taken unchanged.
 
 ```
