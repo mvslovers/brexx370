@@ -53,7 +53,10 @@ first. The toolchain is that of release 3.1.2.
   `RX $VERSION` of release 3.1.3 (#736, #770). The Installation chapter of the
   Guide describes the installation of `TBRX313` and the upgrade from releases
   3.1.0, 3.1.1 and 3.1.2, and the three manuals are in their Fifth Edition
-  (ML03-0001-5, ML03-0002-5, ML03-0003-5) for release 3.1.3 (#770).
+  (ML03-0001-5, ML03-0002-5, ML03-0003-5) for release 3.1.3 (#770). The
+  Guide says that `RESTORE` takes the function out only after a first
+  installation: after an upgrade SMP refuses it, and the system has to be
+  saved before the installation job (#774).
 
 ## 3.1.2 (2026-12-24)
 
