@@ -62,6 +62,13 @@ from mvsmf import Client, MvsMFError, Target, to_vrm
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Step TIME= (minutes of CPU time) for the steps that need more than JES2's
+# default for batch jobs, 1:30 (SYS1.PARMLIB(JES2PM00), default step TIME).
+# SETGLEAK (test/setgleak.rexx) needs one to three minutes of CPU time,
+# depending on the load of the host, so it gets 10 minutes: a finite limit
+# with room, and a runaway loop still ends. Keep the loop counts of the test.
+STEP_TIME = {"SETGLEAK": 10}
+
 SMOKE = """/* REXX - BREXX cc370 smoke test */
 say 'BREXX SMOKE TEST'
 parse version v
@@ -197,10 +204,13 @@ def _job(jobname, steps, linklib, testlib, rxlib, jobclass, msgclass,
                 out += _vsam_delete(member, cluster)
             continue
         parm = f"{testlib}({member})" if member in by_dsn else "RXRUN"
+        # a step that needs more CPU time than JES2's default for batch
+        # (1:30, SYS1.PARMLIB(JES2PM00)) gets its own TIME=, see STEP_TIME
+        timed = f"TIME={STEP_TIME[member]}," if member in STEP_TIME else ""
         out += [
             # COND=EVEN: an abend in one test must not flush the others;
             # PARM on a line of its own, a DSN does not fit in column 71
-            f"//{member:<8} EXEC PGM=BREXX,REGION=8192K,COND=EVEN,",
+            f"//{member:<8} EXEC PGM=BREXX,REGION=8192K,{timed}COND=EVEN,",
             f"//         PARM='{parm}'",
             f"//STEPLIB  DD DISP=SHR,DSN={linklib}",
         ]

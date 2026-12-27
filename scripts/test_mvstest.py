@@ -118,5 +118,23 @@ class Verdict(unittest.TestCase):
         self.assertFalse(mt._verdict("RC 0", 0, [], set(), True)[0])
 
 
+class StepTime(unittest.TestCase):
+    def exec_lines(self, steps):
+        jcl = mt._job("TESTJOB", steps, "L.LINK", "T.TEST", "R.RXLIB",
+                      "A", "H")
+        return {line[2:10].strip(): line for line in jcl.splitlines()
+                if " EXEC PGM=BREXX," in line}
+
+    def test_setgleak_has_an_explicit_finite_time(self):
+        lines = self.exec_lines(["SMOKE", "SETGLEAK"])
+        self.assertIn("TIME=10,", lines["SETGLEAK"])
+        self.assertIn("REGION=8192K,TIME=10,COND=EVEN,", lines["SETGLEAK"])
+
+    def test_other_steps_keep_the_system_default(self):
+        lines = self.exec_lines(["SMOKE", "SETGLEAK"])
+        self.assertNotIn("TIME=", lines["SMOKE"])
+        self.assertIn("REGION=8192K,COND=EVEN,", lines["SMOKE"])
+
+
 if __name__ == "__main__":
     unittest.main()
