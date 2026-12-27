@@ -2,6 +2,12 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
+## Unreleased
+
+The modules are built with CC/370 1.6.6 (cc370), whose linker no longer leaves
+a control section out of a load module (mvslovers/cc370#1052); the published
+modules of release 3.1.3 were checked and are complete (#779).
+
 ## 3.1.3 (2026-12-26)
 
 Release 3.1.3 is a patch release of 3.1.2: it has no new language function.
