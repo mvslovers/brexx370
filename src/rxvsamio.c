@@ -299,65 +299,25 @@ RxVSAMIO(char **tokens)
             }
         }
 
-    // WRITE
-    } else if (strcasecmp(tokens[1], "WRITE") == 0) {
+    // WRITE, INSERT
+    } else if (strcasecmp(tokens[1], "WRITE") == 0 ||
+               strcasecmp(tokens[1], "INSERT") == 0) {
 
         unsigned char vname[VSAM_VNAME_MAX + 1];
         int pos;
 
         bool useVar = FALSE;
+        bool insert = strcasecmp(tokens[1], "INSERT") == 0;
 
         pos = findToken("KEY", tokens);
         if (pos != -1) {
             // set function code
-            strcpy(params->VSAMFUNC, "WRITEK");
+            strcpy(params->VSAMFUNC, insert ? "INSERT" : "WRITEK");
             vsamCopy(params->VSAMKEY, tokens[pos + 1]); pos++;
             params->VSAMKEYL = strlen(params->VSAMKEY);
-        } else if (findToken("NEXT", tokens) != -1) {
+        } else if (!insert && findToken("NEXT", tokens) != -1) {
             // set function code
             strcpy(params->VSAMFUNC, "WRITEN");
-        } else {
-            FREE(params);
-            Lerror(ERR_INCORRECT_CALL,0);
-        }
-
-        // use var or queue
-        pos = findToken("VAR", tokens);
-        if (pos != -1) {
-            useVar = TRUE;
-            vsamCopy(vname, tokens[pos + 1]); pos++;
-        }
-
-        // set vsam type to KSDS
-        params->VSAMTYPE = 'K';
-
-        // set DDN
-        if (strlen(tokens[2]) >= 1 && strlen(tokens[2]) <= 8) {
-            strncpy(params->VSAMDDN, tokens[2], strlen(tokens[2]));
-        } else {
-            rc = -1;
-        }
-
-        // take the record and call rxvsam; a wrong DD name takes nothing
-        if (rc == 0) {
-            rc = vsamPut(params, useVar ? (char *) vname : NULL);
-        }
-
-    // INSERT
-    } else if (strcasecmp(tokens[1], "INSERT") == 0) {
-
-        unsigned char vname[VSAM_VNAME_MAX + 1];
-        int pos;
-
-        bool useVar = FALSE;
-
-        // set function code
-        strcpy(params->VSAMFUNC, "INSERT");
-
-        pos = findToken("KEY", tokens);
-        if (pos != -1) {
-            vsamCopy(params->VSAMKEY, tokens[pos + 1]); pos++;
-            params->VSAMKEYL = strlen(params->VSAMKEY);
         } else {
             FREE(params);
             Lerror(ERR_INCORRECT_CALL,0);
