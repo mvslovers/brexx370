@@ -8,6 +8,12 @@ The modules are built with CC/370 1.6.6 (cc370), whose linker no longer leaves
 a control section out of a load module (mvslovers/cc370#1052); the published
 modules of release 3.1.3 were checked and are complete (#779).
 
+### Fixed
+
+- A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
+  wrote one byte too many when the left part had 31, 63, 95 or 127
+  characters. The exec could then end later with abend S30A (#743).
+
 ## 3.1.3 (2026-12-26)
 
 Release 3.1.3 is a patch release of 3.1.2: it has no new language function.
