@@ -120,10 +120,33 @@ RxProcResize( void )
 {
 	size_t oldsize=_proc_size;
 
+	/* the size last: out of memory ends the run inside REALLOC (#749) */
+	_proc = (RxProc*) REALLOC( _proc, (oldsize+PROC_INC) * sizeof(RxProc) );
 	_proc_size += PROC_INC;
-	_proc = (RxProc*) REALLOC( _proc, _proc_size * sizeof(RxProc) );
 	MEMSET(_proc+oldsize,0,PROC_INC*sizeof(RxProc));
 } /* RxProcResize */
+
+/* ---------------- RxProcFree ---------------- */
+/* free what the current level owns. A level shares its variables and */
+/* env/prevenv with its caller until it gets its own, so only what    */
+/* differs from the caller is freed; the first level of a run has no  */
+/* caller and owns all of them. RxScopeFree() needs _rx_proc to be    */
+/* the level of the scope, for what PROCEDURE EXPOSE took over.       */
+void __CDECL
+RxProcFree( int first )
+{
+	RxProc	*pr = _proc+_rx_proc;
+	RxProc	*up = (_rx_proc > first) ? pr-1 : NULL;
+
+	if (pr->scope && (!up || pr->scope != up->scope)) {
+		RxScopeFree(pr->scope);
+		FREE(pr->scope);
+	}
+	if (pr->env && (!up || pr->env != up->env))
+		LPFREE(pr->env);
+	if (pr->prevenv && (!up || pr->prevenv != up->prevenv))
+		LPFREE(pr->prevenv);
+} /* RxProcFree */
 
 /* ------------- I_trigger_space -------------- */
 static void
@@ -519,9 +542,8 @@ I_MakeArgs( const int calltype, const int na, const CTYPE existarg )
 	RxProc	*pr;
 	Args	*arg;
 
+	if (_rx_proc+1==_proc_size) RxProcResize();
 	_rx_proc++;		/* increase program items       */
-
-	if (_rx_proc==_proc_size) RxProcResize();
 	pr = _proc+_rx_proc;
 
 	/* initialise pr structure */
@@ -842,15 +864,7 @@ I_ReturnProc( void )
 		if (_proc[_rx_proc].trapcall)
 			_proc[_rx_proc-1].delayed &= ~_proc[_rx_proc].trapcall;
 			/* free everything that it is new */
-		if (VarScope!=_proc[_rx_proc-1].scope) {
-			RxScopeFree(VarScope);
-			FREE(VarScope);
-		}
-
-		if (_proc[_rx_proc].env != _proc[_rx_proc-1].env)
-			LPFREE(_proc[_rx_proc].env);
-		if (_proc[_rx_proc].prevenv != _proc[_rx_proc-1].prevenv)
-			LPFREE(_proc[_rx_proc].prevenv);
+		RxProcFree(0);
 	}
 
 		/* load previous data and exit */
@@ -905,8 +919,8 @@ RxInitInterStr()
 {
 	RxProc *pr;
 
+	if (_rx_proc+1==_proc_size) RxProcResize();
 	_rx_proc++; 				/* increase program items       */
-	if (_rx_proc==_proc_size) RxProcResize();
 	pr = _proc+_rx_proc;
 
 	/* program id is the same */
