@@ -685,8 +685,13 @@ void R_renamedsn(__unused int func)
 // * ---------------------------------------------------------------------------------------
 // * Split DSN and Member
 // * ---------------------------------------------------------------------------------------
-    splitDSN(&oldDSN, &oldMember, ARG1);
-    splitDSN(&newDSN, &newMember, ARG2);
+    /* both calls in any case: they set up what is freed at the end */
+    iErr = splitDSN(&oldDSN, &oldMember, ARG1);
+    if (splitDSN(&newDSN, &newMember, ARG2) != 0) iErr = -1;
+    if (iErr != 0) {
+        renrc = -2;
+        goto leave;
+    }
 // * ---------------------------------------------------------------------------------------
 // * Auto complete DSNs
 // * ---------------------------------------------------------------------------------------
@@ -696,6 +701,11 @@ void R_renamedsn(__unused int func)
         if (iErr != 0) renrc=-2;
     } else renrc=-2;
     if (iErr != 0) goto leave;
+    /* the prefix counts; the member is appended below */
+    if (strlen(sFileNameOld) > DSN_LEN_MAX || strlen(sFileNameNew) > DSN_LEN_MAX) {
+        renrc=-2;
+        goto leave;
+    }
 //* Add Member Names if there are any
     if (LLEN(oldMember)>0) {
         strcat(sFileNameOld, "(");
@@ -871,8 +881,10 @@ void R_allocate(__unused int func) {
 
         setVariable(varName, dyn_parms.__retdsn);
     } else {
-        splitDSN(&DSN, &Member, ARG2);
-        iErr = getDatasetName(environment, (const char *) LSTR(DSN), sFileName);
+        iErr = splitDSN(&DSN, &Member, ARG2);
+        if (iErr == 0)
+            iErr = getDatasetName(environment, (const char *) LSTR(DSN), sFileName);
+        if (iErr == 0 && strlen(sFileName) > DSN_LEN_MAX) iErr = -1;
         if (iErr == 0) {
             dyn_parms.__dsname = (char *) sFileName;
             if (LLEN(Member)>0) dyn_parms.__member = (char *) LSTR(Member);

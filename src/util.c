@@ -98,36 +98,44 @@ int getDatasetName(RX_ENVIRONMENT_CTX_PTR pEnvironmentCtx,  const char *datasetN
 // Split DSN in DSN and Member (if coded)
 // -------------------------------------------------------------------------------------
 // Return string at a certain position til it's end and continued substring before starting position
-void splitDSN(PLstr dsn, PLstr member, PLstr fromDSN) {
+// -1: one of the two parts is too long. The name may carry its quotes;
+// whether it has more than DSN_LEN_MAX characters is for the caller to
+// check, on what getDatasetName() makes of it.
+int splitDSN(PLstr dsn, PLstr member, PLstr fromDSN) {
     int slen,dsni,dsnl=0, memi=0,dsnm=0;
 
     LINITSTR(*dsn);
     LINITSTR(*member);
-    Lfx(dsn,44+1);
-    Lfx(member,8+1);
+    Lfx(dsn,DSN_LEN_MAX+2+1);      // name, two quotes, '\0'
+    Lfx(member,MEMBER_LEN_MAX+1);
 
     slen=LLEN(*fromDSN);
     if (slen<1) {                  // is string empty? then return null string
         LZEROSTR(*dsn);
         LZEROSTR(*member);
-        return;
+        return 0;
     }
 
     for (dsni=0;dsni<slen;dsni++) {
         if (LSTR(*fromDSN)[dsni] == '(') dsnm = 1;
         else if (LSTR(*fromDSN)[dsni] == ')') dsnm = 0;
         else if (dsnm == 0) {
+            if (dsnl >= DSN_LEN_MAX+2) return -1;
             LSTR(*dsn)[dsnl]    = LSTR(*fromDSN)[dsni];
             dsnl++;
         } else {
+            if (memi >= MEMBER_LEN_MAX) return -1;
             LSTR(*member)[memi] = LSTR(*fromDSN)[dsni];
             memi++;
         }
     }
+    LSTR(*dsn)[dsnl]    = '\0';
+    LSTR(*member)[memi] = '\0';
     LLEN(*dsn) = (size_t) dsnl;
     LTYPE(*dsn) = LSTRING_TY;
     LLEN(*member) = (size_t) memi;
     LTYPE(*member) = LSTRING_TY;
+    return 0;
 }
 
 

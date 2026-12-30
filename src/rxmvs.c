@@ -847,8 +847,7 @@ void R_vlist(__unused int func)
         Lstrcpy(&argone, ARG1);
         Lupper(&argone);
         if (LSTR(argone)[LLEN(argone) - 1] == '.') {
-            strcat(LSTR(argone), "*");
-            LLEN(argone)= LLEN(argone) + 1;
+            Lcat(&argone, "*");     /* grows the copy (#746) */
         }
         found=BinVarDump(ARGR, tree.parent, &argone, mode, ARG3);
         LFREESTR(argone);
