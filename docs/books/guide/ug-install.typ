@@ -8,7 +8,8 @@ set up to use it. Release 3.1.4 is installed with SMP, the System Modification
 Program of MVS 3.8j, which keeps a record of what was installed and can
 replace it with a later release in one step. The installation by hand that
 earlier releases used is described as well, because the installations of
-TK5 (before Update 6) and MVS/CE were made that way and an upgrade has to deal with them.
+TK5 (before Update 6) and MVS/CE before 3.1.0 were made that way and an upgrade
+has to deal with them.
 
 == Before You Start <ug-install-pre>
 
@@ -16,6 +17,14 @@ TK5 (before Update 6) and MVS/CE were made that way and an upgrade has to deal w
 BREXX/370 is developed and tested on the MVS 3.8j distributions TK4-, TK5
 and MVS/CE, and runs on others that keep to the same system level. TK5 and
 MVS/CE come with an earlier BREXX/370 release installed.
+
+#idx("MVS/CE", "releases")
+*The MVS/CE releases differ.* MVS/CE 3.1.0 and later come with BREXX/370 3.1.0
+installed with SMP, with the usermod #cmd("MS00100"), with
+#cmd("BREXX.LINKLIB") in the link list and with the TSO integration ZMG0001.
+Before 3.1.0, MVS/CE installed BREXX/370 by hand\; MVS/CE 3.0.0 comes with
+V2R5M3 and without the other three. Where this chapter says something about
+MVS/CE that holds for one of the two only, it names the release.
 
 Check these points first:
 
@@ -72,8 +81,8 @@ only the condition codes:
   ended as steps 3 and 10 describe.
 - *A clean MVS/CE system* (allocation job with the default volumes):
   installation job and accept job ended with condition code 0, and the
-  installation ran through without the usermod #cmd("MS00100"), which a stock
-  MVS/CE does not have, and without a message about a missing requisite
+  installation ran through without the usermod #cmd("MS00100"), which MVS/CE
+  did not have before 3.1.0, and without a message about a missing requisite
   (#cmd("HMA3022"), #cmd("HMA3590")). With the #cmd("VOLUME") lines
   of the installation job in effect (step 3) every #cmd("RECEIVE") found its
   data set.
@@ -99,9 +108,9 @@ system started for the run and discarded after it:
   the release 3.1.0 of TK5 Update 6;
 - on TK5 Update 6, directly over release 3.1.0 *accepted*, as TK5 Update 6
   comes;
-- on an MVS/CE system that came with release 3.1.0 *accepted*, over that
+- on MVS/CE 4.1.2, which comes with release 3.1.0 *accepted*, over that
   release;
-- on an MVS/CE system without any release of version 3, a first installation
+- on MVS/CE 3.0.0, which has no release of version 3, a first installation
   (allocation job with the default volumes): allocation job, installation job
   and accept job ended with condition code 0.
 
@@ -111,6 +120,14 @@ every step and the messages of the apply and the accept were read, the
 members of the libraries, the version line (step 9) in a batch job with a
 #cmd("STEPLIB"), and #cmd("RX $VERSION") under the terminal monitor program and
 in a batch step without TSO (@ug-run).
+
+*The link list after an upgrade.* With the modules of this package, a batch
+step without a #cmd("STEPLIB") ran release 3.1.4 without an IPL after the
+upgrade directly over release 3.1.0, on TK5 Update 6 and on MVS/CE 4.1.2. On
+MVS/CE 4.1.2 the path 3.1.0, 3.1.3, 3.1.4 was run too: the step ended with
+abend S106, and with #cmd("BREXX.LINKLIB") compressed before the installation
+job it ran (@ug-install-upgrade). The other MVS/CE runs named in this chapter,
+those of releases 3.0 to 3.1.3, were made on MVS/CE 3.0.0.
 
 #cmd("RESTORE") of the function (step 10) was run twice. After the first
 installation on MVS/CE it ended with condition code 0, and the installation job
@@ -324,15 +341,18 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   calls #cmd("RXTSO") or #cmd("RXBATCH") ends with a JCL error for a
   procedure that is not found. Release 3.0 has no counterpart to the V2R5M3
   procedure #cmd("RX2ASM"). A copy that V2R5M3 left in #cmd("SYS2.PROCLIB")
-  stays as it is, and nothing in release 3.0 uses it. From release 3.2.0 the
+  stays as it is, and nothing in release 3.0 uses it. MVS/CE 3.1.0 and later
+  have the two procedures in #cmd("SYS2.PROCLIB") already, the same as those
+  of release 3.1.4. From release 3.2.0 the
   procedures are no longer delivered (see the note under the package list);
   the steps of @ug-run-tsobatch and @ug-run-batch need none.
 + Give the users who need the privileged functions their FACILITY profiles
   (@ug-install-facility).
 + Set up TSO (@ug-install-tso) and, if you want #cmd("EXEC") to run REXX,
-  apply the usermod ZMG0001 (@ug-install-zmg). On MVS/CE, PTF UY16532 is
-  applied but not accepted: ZMG0001 applies anyway, but accept the PTF
-  first if you want to be able to remove the usermod again.
+  apply the usermod ZMG0001 (@ug-install-zmg). MVS/CE 3.1.0 and later come
+  with it. MVS/CE 3.0.0 has PTF UY16532 applied but not accepted: ZMG0001
+  applies anyway, but accept the PTF first if you want to be able to remove
+  the usermod again.
 + Try the installation: run an exec with #cmd("PGM=BREXX"), #cmd("PGM=REXX")
   and #cmd("PGM=RX") without a #cmd("STEPLIB"), and a few execs of your own.
   Give the step #cmd("REGION=8192K") (@ug-install-pre), as the procedures
@@ -444,7 +464,7 @@ Release 3.1.4 replaces release 3.1.3, 3.1.2 or 3.1.1 in one step:
 The load modules have the same names (#cmd("BREXX") with its aliases
 #cmd("REXX") and #cmd("RX"), #cmd("BRXVTOC"), #cmd("BRXVSMIO") and
 #cmd("BRXVSMTR")), and the libraries have the same members. Over release
-3.1.3, what changes is the corrections of release 3.1.4, which its release
+3.1.3, what changes are the corrections of release 3.1.4, which its release
 page lists. One of them can need a change in an exec of your own:
 #cmd("SET COLOR") of the full-screen environment no longer takes an
 attribute away (_BREXX/370 Reference_, "The FSS Host Command Environment").
@@ -469,6 +489,7 @@ copy back has not been run.]
 The upgrade differs from the installation above in these places:
 
 + *Save the system first*, as the note above says.
++ *Compress* #cmd("BREXX.LINKLIB"), as described below this list.
 + *Do not run the allocation job.* The libraries exist.
 + *The installation job ends with condition code 4* over an accepted release.
   #cmd("RECV") and #cmd("APPLYCHK") end with condition code 0, and
@@ -490,6 +511,50 @@ The upgrade differs from the installation above in these places:
   release 3.1.3, over release 3.1.2.
 + *The accept ends with condition code 0.* It accepts #cmd("TBRX314") and
   deletes the staging libraries, as step 10 describes.
+
+#idx("compress", "BREXX.LINKLIB")#idx("S106", "after an upgrade")#idx("link list", "after an upgrade")#idx("IEA703I")
+*Compress the load library first.* An upgrade writes the load modules behind
+the members that are already in #cmd("BREXX.LINKLIB")\; a partitioned data set
+does not reuse the old space. When the library is full, it takes a new extent.
+This matters where the library is in the link list, as on TK5 Update 6, on
+MVS/CE 3.1.0 and later, and on every system that was set up so in step 5: the
+system reads the extents of the link list at IPL and does not see a new one.
+From then on, a step that loads BREXX/370 through the link list ends with
+abend S106, although the installation job ended as described:
+```
+IEA703I 106- F BRXVER   BREXX    MODULE ACCESSED BREXX
+```
+The reason code is F\; a region that is too small gives #cmd("S106-0C")
+(@ug-run). Compress the library before you submit the installation job, while
+no job or session runs BREXX/370:
+```
+//COMPRESS JOB (BREXX),'LINKLIB',CLASS=A,
+//         MSGCLASS=H,MSGLEVEL=(1,1)
+//COPY     EXEC PGM=IEBCOPY,REGION=4096K
+//SYSPRINT DD SYSOUT=*
+//SYSUT3   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT4   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+//LIB      DD DSN=BREXX.LINKLIB,DISP=OLD
+//SYSIN    DD *
+  COPY INDD=LIB,OUTDD=LIB
+/*
+//
+```
+What was run with the modules of release 3.1.4, each time without a
+#cmd("STEPLIB") and without an IPL afterwards:
+
+#tab(caption: [BREXX.LINKLIB in the upgrade to release 3.1.4])[
+  #table(columns: (1.3in, 1.6in, 1.5in, 1fr),
+    [System], [Way to release 3.1.4], [Library after the apply], [A step ran],
+    [TK5 Update 6], [directly over 3.1.0], [65 % of one extent], [yes],
+    [MVS/CE 4.1.2], [directly over 3.1.0], [99 % of one extent], [yes],
+    [MVS/CE 4.1.2], [3.1.0, 3.1.3, 3.1.4], [three extents], [no, S106],
+    [MVS/CE 4.1.2], [3.1.0, 3.1.3, compress, 3.1.4], [99 % of one extent], [yes],
+  )
+]
+
+The same job put the MVS/CE system with three extents right: after the
+compress, the step ran release 3.1.4 again, without an IPL.
 
 The apply lists the deletion of the elements of the old function and the copy
 of the new ones. The messages
@@ -519,6 +584,7 @@ members, and 235 over release 3.1.0, whose sample library has 119). The
 The steps, in order:
 
 + Make the copy of the system that the note above describes.
++ Compress #cmd("BREXX.LINKLIB"), as described above.
 + Upload the six #cmd("xmit") files and adapt the installation job (steps 2
   and 3 above). The job deletes and receives #cmd("BREXX.CMDLIB"),
   #cmd("BREXX.JCL") and #cmd("BREXX.PROCLIB") again: copy what you changed in
@@ -547,7 +613,8 @@ The steps, in order:
 + Try BREXX/370 as in step 9. The link list entry of step 5, the procedures
   of step 6 and the TSO setup stay as they are: the library has the name
   and the volume it had. #cmd("PARSE VERSION") begins with
-  #cmd("BREXX/370 V3R1M4").
+  #cmd("BREXX/370 V3R1M4"). Where the library is in the link list, try a step
+  without a #cmd("STEPLIB") as well.
 + Submit the accept job. It ends with condition code 0.
 + Check again, in both zones. #cmd("LIST CDS SYSMOD(TBRX314)") and
   #cmd("LIST ACDS SYSMOD(TBRX314)") show #cmd("REC APP ACC") (in the ACDS
@@ -654,7 +721,7 @@ Way 1 is the recommended way. It leaves the catalogs as they are and needs
 one IPL.
 
 #note[*What has been run.* Way 1 was run on MVS/CE and on TK5. Ways 2 and 3
-were run on MVS/CE only, in a clean system with the modules of release 3.0 in
+were run on MVS/CE 3.0.0 only, in a clean system with the modules of release 3.0 in
 #cmd("BREXX.LINKLIB") on the volume #cmd("WORK00") and BREXX/370 V2R5M3 in
 #cmd("SYS2.LINKLIB"). Ways 2 and 3 end with a list of what was not run.]
 
@@ -712,7 +779,10 @@ the IPL answers #cmd("IEA327I").
 - *TK5* has #cmd("MS00100"): #cmd("LIST CDS SYSMOD(MS00100)") shows a usermod
   with the status #cmd("REC APP"). Nothing is to be done. TK5 also holds the
   usermod as the member #cmd("SYS1.SMPPTS(MS00100)").
-- *MVS/CE* does not have it. Install it through SMP before the IPL. It does
+- *MVS/CE 3.1.0 and later* have it too, and their #cmd("LNKLST00") names
+  #cmd("BREXX.LINKLIB") already: step 5 is done there, nothing is to be
+  installed or added.
+- *MVS/CE 3.0.0* does not have it. Install it through SMP before the IPL. It does
   not matter whether this is before or after you install #cmd("TBRX314"). It
   must be a usermod with the status #cmd("REC APP") in the CDS. A zap of the
   module with IMASPZAP is not enough: SMP looks at the CDS only. The usermod
@@ -856,7 +926,7 @@ no longer leads to the user catalog. On MVS/CE a job with
 #cmd("IEF212I") and #cmd("DATA SET NOT FOUND"), a JCL error, and
 #cmd("LISTCAT LEVEL(BREXX)") showed #cmd("BREXX.LINKLIB") only. The other
 entries are still there: #cmd("LISTCAT LEVEL(BREXX) CATALOG(UCPUB001)")
-listed them. On MVS/CE these are the eight data sets #cmd("BREXX.V2R5M3.*")
+listed them. On MVS/CE 3.0.0 these are the eight data sets #cmd("BREXX.V2R5M3.*")
 and the alias #cmd("BREXX.CURRENT.RXLIB"). So way 2 has no side effect only
 where no other data set under #cmd("BREXX") must be found by its name.
 
@@ -902,7 +972,7 @@ upgrade after the library is cataloged in the master catalog.
 
 #idx("STEPLIB")
 A job that names the library finds release 3.0 without any change to the
-system. On MVS/CE, with #cmd("LNKLST00") and the catalogs as delivered, the
+system. On MVS/CE 3.0.0, with #cmd("LNKLST00") and the catalogs as delivered, the
 control job with this statement after the #cmd("EXEC") statement ran release
 3.0 in all three steps (#cmd("PGM=BREXX"), #cmd("PGM=REXX"), #cmd("PGM=RX")):
 
@@ -922,7 +992,8 @@ way 3 on TK5.
 
 #idx("installation", "by hand")
 Release 3.1.4 is installed with SMP. V2R5M3 and the releases before it were
-installed by hand, and so were the BREXX/370 of TK5 (before Update 6) and MVS/CE; the steps
+installed by hand, and so were the BREXX/370 of TK5 (before Update 6) and of
+MVS/CE before 3.1.0; the steps
 are described here so that you can recognise what such an installation
 consists of (_Upgrading an Installation_ in the Appendix). V2R5M3 uploads one
 TSO TRANSMIT file and unpacks it with a series of jobs:
@@ -985,9 +1056,15 @@ comment #cmd("Add Brexx allocations"): it allocates #cmd("RXLIB") to
 #cmd("SYSUEXEC") to the #cmd("EXEC") library of the user, and calls
 #cmd("%STDLOGON") at the end. Do not add the block below to it: it would
 come after these lines and allocate #cmd("RXLIB") a second time. The data set
-name #cmd("BREXX.CURRENT.RXLIB") is an alias in the catalog for
-#cmd("BREXX.V2R5M3.RXLIB"), so a session finds the functions of V2R5M3. After
-you have installed release 3.1.4, change this one line: in the #cmd("ALLOC")
+name #cmd("BREXX.CURRENT.RXLIB") is an alias in the catalog, and what it
+stands for depends on the MVS/CE release.
+
+- *MVS/CE 3.1.0 and later:* the alias stands for #cmd("BREXX.RXLIB"), the
+  function library of the SMP installation. Nothing is to be changed.
+- *MVS/CE 3.0.0:* the alias stands for #cmd("BREXX.V2R5M3.RXLIB"), so a
+  session finds the functions of V2R5M3.
+
+On MVS/CE 3.0.0, after you have installed release 3.1.4, change this one line: in the #cmd("ALLOC")
 statement for #cmd("RXLIB"), replace #cmd("BREXX.CURRENT.RXLIB") by
 #cmd("BREXX.RXLIB"). The line and the #cmd("FREE") statement before it then
 read:
@@ -1106,9 +1183,9 @@ You need ZMG0001 only to start an exec like a TSO command. Without it,
 under TSO in a batch job, and a batch job runs it without TSO (@ug-run);
 #cmd("EXEC") and the implicit call of a name stay CLIST-only.
 
-TK5 Update 6 installs ZMG0001 together with BREXX/370 3.1, so there is
-nothing to do there. On every other system -- MVS/CE, TK5 before Update 6,
-other distributions -- you install it yourself from the release.
+TK5 Update 6 and MVS/CE 3.1.0 and later come with ZMG0001, so there is
+nothing to do there. On every other system -- MVS/CE 3.0.0, TK5 before Update
+6, other distributions -- you install it yourself from the release.
 
 The usermod comes as source, in one library, #cmd("USERMOD.ZMG0001"). The release page of BREXX/370 3.0 and of every
 later release carries the library twice: as #cmd("ZMG0001.xmit"), a TSO
@@ -1167,8 +1244,8 @@ the TSO/E default. Without it, #cmd("EXEC") on MVS 3.8j searches
 #cmd("SYSPROC") only, so installing the usermod changes what such a name
 runs. Before you apply it, look for member names that are in a
 #cmd("SYSEXEC") library and in a #cmd("SYSPROC") library of your logon
-procedures, and rename one of the two. On MVS/CE, #cmd("SHUTDOWN") is such
-a name.
+procedures, and rename one of the two. On MVS/CE 3.0.0, #cmd("SHUTDOWN") is
+such a name.
 
 *Restrictions.*
 - An explicit #cmd("EXEC") of a sequential data set always runs as a CLIST;
@@ -1194,8 +1271,8 @@ a name.
   them back (*ISPF dialog variables* in @ug-install-pre).
 - The macro libraries #cmd("SYS1.MACLIB") and #cmd("SYS1.AMODGEN") and the
   assembler #cmd("IFOX00"), which #cmd("$INSTALL") and #cmd("ZMG01AP") use.
-- *On MVS/CE, update TSO first.* MVS/CE has UY16532 applied but not
-  accepted: #cmd("LIST CDS SYSMOD(UY16532) .") shows status
+- *On MVS/CE 3.0.0, update TSO first.* MVS/CE 3.0.0 has UY16532 applied but
+  not accepted (MVS/CE 3.1.0 and later come with it accepted): #cmd("LIST CDS SYSMOD(UY16532) .") shows status
   #cmd("REC APP"). Installing ZMG0001 works that way, but removing it does
   not, because RESTORE needs the PTF accepted (see *Removal*). Accept it
   before you install ZMG0001, as described next.
@@ -1239,7 +1316,7 @@ a name.
   step of #cmd("ZMG01RS") copies it back when you remove the usermod.
 + *Check how full* #cmd("SYS1.CMDLIB") is. The apply rewrites #cmd("EXEC"),
   about 26 KB, behind the last member\; a partitioned data set does not
-  reuse the old space. On MVS/CE, #cmd("SYS1.CMDLIB") is one extent and
+  reuse the old space. On MVS/CE 3.0.0, #cmd("SYS1.CMDLIB") is one extent and
   93 % full: one apply took it to 95 %, and a removal with a second apply to
   100 %. Compress it before you install, with IEBCOPY copying the library
   onto itself, while no one is logged on to TSO. That brought it back to
@@ -1331,15 +1408,17 @@ time) and #cmd("SMP") receives it again. After the apply, the step
 
 === Removal
 
-Removal needs PTF UY16532 _accepted_. On MVS/CE, accept it as described under
-*Prerequisites* if you did not do so before the installation. If it is only
+Removal needs PTF UY16532 _accepted_. MVS/CE 3.1.0 and later come with it
+accepted. On MVS/CE 3.0.0, accept it as described under *Prerequisites* if you
+did not do so before the installation. If it is only
 applied, RESTORE ends with #cmd("HMA3022 ... MISSING/NOGO REQUISITES:
 UY16532 PRE").
 
 RESTORE, and the copy of the saved members if you run it, each write
 #cmd("EXEC") behind the last member of #cmd("SYS1.CMDLIB"), as the apply
 does. Make room first, as the installation step that checks how full the
-library is describes.
+library is describes. On MVS/CE 4.1.2, which comes with ZMG0001 installed,
+#cmd("SYS1.CMDLIB") is one extent and 93 % full.
 
 + Check that #cmd("LIST CDS SYSMOD(UY16532) .") shows UY16532 as accepted
   (job #cmd("ZMG01CK")).

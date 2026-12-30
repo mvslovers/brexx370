@@ -178,7 +178,8 @@ could abend an exec or give wrong results.
 == Upgrading an Installation <ug-migrate-install>
 
 #idx("upgrade", "from V2R5M3")
-TK5 (before Update 6) and MVS/CE come with V2R5M3 installed. Release 3.0 does not replace it
+TK5 (before Update 6) and MVS/CE 3.0.0 come with V2R5M3 installed (MVS/CE 3.1.0
+and later come with release 3.1.0 instead). Release 3.0 does not replace V2R5M3
 by copying over it; it is installed beside it, and the old copy stays until
 you remove it. What V2R5M3 leaves on a system, and what to do about each
 piece, is this.
@@ -231,8 +232,8 @@ old modules removed. To go over to release 3.0 on your own:
 + Make release 3.0 the one the system finds without a #cmd("STEPLIB"), in
   one of the three ways of @ug-install-linklist. With a link list entry, put
   #cmd("BREXX.LINKLIB") *before* #cmd("SYS2.LINKLIB"). The recommended way
-  needs the usermod #cmd("MS00100"), which TK5 already has and MVS/CE does
-  not; the installation itself does not need it. On MVS/CE the way through the
+  needs the usermod #cmd("MS00100"), which TK5 already has and MVS/CE 3.0.0 does
+  not; the installation itself does not need it. On MVS/CE 3.0.0 the way through the
   master catalog gives up the alias #cmd("BREXX"), under which the data sets
   of V2R5M3 are found. The link list is read at
   IPL, so an IPL follows. Then take the V2R5M3 modules out of

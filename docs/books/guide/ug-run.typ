@@ -84,10 +84,12 @@ The procedure #cmd("RXTSO") does this for one exec:
 #idx("PROCLIB", "installing the procedures")
 The procedures are members of #cmd("BREXX.PROCLIB"), which JES2 does not
 search. Copy #cmd("RXTSO") and #cmd("RXBATCH") into a procedure library of
-JES2, such as #cmd("SYS2.PROCLIB"), with IEBCOPY. MVS/CE already has
-procedures of these names there, from release 2; replace them (member
-option #cmd("R")), as they name the libraries of that release. A job needs a
-programmer name on its #cmd("JOB") statement on MVS/CE.
+JES2, such as #cmd("SYS2.PROCLIB"), with IEBCOPY. MVS/CE 3.0.0 has procedures
+of these names there, from release 2; replace them (member option #cmd("R")),
+as they name the libraries of that release. MVS/CE 3.1.0 and later have the
+procedures of release 3.1 there, the same as those of release 3.1.4: nothing
+is to be copied. A job needs a programmer name on its #cmd("JOB") statement on
+MVS/CE.
 
 The procedure allocates the exec to the DD statement #cmd("EXEC") and runs
 #cmd("BREXX EXEC") under #cmd("IKJEFT01"). Its #cmd("SYSTSIN") is a
