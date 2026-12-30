@@ -10,6 +10,23 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- `VSAMIO WRITE` and `INSERT` that took the record from an empty data stack
+  wrote unrelated storage into the data set, and `WRITE` could return 0. The
+  same happened with an empty record, from the stack or from a variable named
+  after `VAR`. Nothing is written now: the return code is 8 and `RCX` is
+  `008-00000`. A data set that an earlier release wrote this way can hold such
+  records (#745).
+- `WRITE` and `INSERT` cut a record at its first `'00'X`, from the stack and
+  from a variable, without a message. `READ` into the data stack did the same.
+  The record is now passed on whole (#745).
+- The result of a calculation could not be written: after `x = 90000000 + 1`,
+  `INSERT` with `VAR x`, or with the value queued, was refused or wrote other
+  bytes than the digits (#745).
+- A record longer than 32767 bytes is refused with return code 8 and `RCX`
+  `008-00000`. Beyond 65535 bytes its length was counted modulo 65536, and a
+  shorter record was written with return code 0 (#745).
+- `WRITE` and `INSERT` kept the storage of every record that they took from
+  the data stack (#745).
 - A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
   wrote one byte too many when the left part had 31, 63, 95 or 127
   characters. The exec could then end later with abend S30A (#743).
