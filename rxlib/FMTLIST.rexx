@@ -699,7 +699,7 @@ insertLine:
      if symbol('_LIST.xbufcolindx1.'ksi)='VAR' then ,
         _LIST.xbufcolindx1._fr=_LIST.xbufcolindx1.ksi
      _LIST.xbufcolindx1.ksi=0
-     if symbol('_LIST.xbufcolindx2.'_fr)='VAR' then ,
+     if symbol('_LIST.xbufcolindx2.'ksi)='VAR' then ,
         _LIST.xbufcolindx2._fr=_LIST.xbufcolindx2.ksi
      _LIST.xbufcolindx2.ksi=0
   end
@@ -994,8 +994,12 @@ ScrEENINIT:
    if msglong=1 then Call FSSMessage #msgpos
    if botline<>'' then Call FSSFooter botline,colorfoot
   'SET CURSOR CMD'
-   if old_zerrsm<>'OLD_ZERRSM' & old_zerrsm='' then call zerrsm old_zerrsm
-   if old_zerrlm<>'OLD_ZERRlM' & old_zerrlm='' then call zerrlm old_zerrlm
+   if old_zerrsm<>'OLD_ZERRSM' & old_zerrsm<>'' then call zerrsm old_zerrsm
+   if old_zerrlm<>'OLD_ZERRLM' & old_zerrlm<>'' then call zerrlm old_zerrlm
+  /* once: this routine also redraws the list (SCRRECOVER), where the
+     messages the list was opened with must not replace newer ones */
+   old_zerrsm=''
+   old_zerrlm=''
   if fssslow=1 then return
   ADDRESS FSS
      'GET METRICS __currentScreen FIELDS'

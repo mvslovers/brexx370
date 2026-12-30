@@ -201,7 +201,7 @@ FSSFSET:
 /* FSS SET Field seems to have problems with plain integers  */
   _TMPI=_content' '      /* Add Blank to enforce it as String */
 /* handle ZERRSM over FSSZERRSM */
-  if _field='ZERRSM' then call FSSZERRSM   /* also exit */
+  if _field='ZERRSM' then call FSSZERRSM _content  /* also exit */
      else 'SET FIELD '_field' _TMPI'
 return 0
 /* ---------------------------------------------------------------------
