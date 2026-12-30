@@ -61,6 +61,11 @@ history, the `mvstest.py` directives and the measured facts about the stands.
   step name that holds the message, or that could not be read, fails the
   job, and a step DD that could not be read fails its step (an abend in it
   would go unseen).
+  A job whose log holds libc370's `Out of memory, bytes needed=` message
+  FAILs as well: BREXX's allocator must not write it (#804). The `oom*.rexx`
+  tests provoke the shortage in every run, so this is the check that turns
+  red when an allocation goes back to `malloc()`; the S80A itself depends on
+  a few KB.
   `scripts/test_mvstest.py` tests the judgement (CI, `build.yml`).
   `MVSTEST SUBJOB x y` is for a test that submits jobs of its own
   (`submitq.rexx`, #764): each letter names a job, the userid (cut to 7)

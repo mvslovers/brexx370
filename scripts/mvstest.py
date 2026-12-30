@@ -51,6 +51,8 @@ RC of a TSO step is that of its last command. A test that abends on purpose
 says which abend, "MVSTEST ABEND=S0C4" (several: "ABEND=S0C4,S0C1"); it
 fails when the abends caught are not exactly those. The output is read per
 step from the spool listing, by the step name that mvsMF gives each DD.
+A job also fails when its log holds libc370's "Out of memory, bytes needed="
+message: the allocator of BREXX must report a shortage without it (#804).
 
 Exit status: 0 when every step ended with RC 0 (or the RC a test names
 with "MVSTEST RC=n" in its source) and caught no abend it did not declare,
@@ -355,16 +357,30 @@ def _verdict(rc, want_rc, codes, declared, unreadable):
     return ok, rc + note
 
 
-def _job_failures(loose, unreadable):
+def _job_failures(loose, unreadable, oom=0):
     """What fails the job as a whole: mvsMF gave no step name, so an abend
-    cannot be given to a step and an unreadable DD may hide one"""
+    cannot be given to a step and an unreadable DD may hide one; the job
+    log names no step for an out of memory message either"""
     lines = []
     if loose:
         lines.append(f"ABEND CAUGHT {','.join(sorted(set(loose)))} "
                      "in a DD without step name")
     if "" in unreadable:
         lines.append("SPOOL DD WITHOUT STEP NAME UNREADABLE")
+    if oom:
+        lines.append(f"{oom} OUT OF MEMORY MESSAGE(S) OF THE C LIBRARY "
+                     "IN THE JOB LOG")
     return lines
+
+
+def _oom_messages(files):
+    """How often libc370's malloc() reported a shortage in the job log. The
+    allocator of BREXX must not let it: the WTO needs storage of the
+    system's own, and where none is left the step ends S80A or S40D instead
+    of with error 60 or 61 (#804). Whether it abends depends on a few KB,
+    the message does not."""
+    return sum(text.count("Out of memory, bytes needed=")
+               for step, ddname, text in files if ddname == "JESMSGLG")
 
 
 def _full_dd(text):
@@ -631,7 +647,7 @@ def _submit(args, target, client, jobname, steps, spool_name, expected, abends,
                              abends.get(step, set()), step in unreadable)
         failed += not ok
         print(f"  {step:<8} {shown:<14} {'PASS' if ok else 'FAIL'}")
-    for line in _job_failures(loose, unreadable):
+    for line in _job_failures(loose, unreadable, _oom_messages(result.files)):
         total += 1
         failed += 1
         print(f"  {'(job)':<8} {line} FAIL")
