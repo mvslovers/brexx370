@@ -917,7 +917,9 @@ RxScanVarTree( PLstr result, PBinLeaf leaf, PLstr head, int depth, int option )
 
     if (leaf==NULL) return;
     RxScanVarTree(result,leaf->left,head,depth+1,option);
-    RxScanVarTree(result,leaf->right,head,depth+1,option);
+    /* a threaded right points back up to the successor, not to a child */
+    if (leaf->isThreaded == FALSE)
+        RxScanVarTree(result,leaf->right,head,depth+1,option);
 
     if (option==RVT_DEPTH) {
         LINITSTR(aux);	Lfx(&aux,1);
