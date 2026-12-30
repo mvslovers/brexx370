@@ -214,9 +214,9 @@ is freed first. #var("dsname") can be:
 
 Returns #cmd("0") if the allocation succeeded, #cmd("-1") for a name
 that is not valid, such as a data set name of more than 44 characters,
-the prefix included, or a member of more than 8, and otherwise the return code of dynamic allocation
-(SVC 99), which also writes a message with its error and information
-codes.
+the prefix included, or a member of more than 8, and otherwise the return
+code of dynamic allocation (SVC 99), which also writes a message with its
+error and information codes.
 
 ```
 CALL allocate 'INDD',"'HERC01.TEST.PDS(MEMBER)'"
