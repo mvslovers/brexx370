@@ -292,7 +292,8 @@ The menu also accepts #cmd("16"), which connects the server to a third
 system, and #cmd("XX"), which shuts the server down. PF3 or PF4 returns.
 
 #idx("Stargate", "stopping the server")
-The server stops only for a client that is logged on. To stop it from an
+The server accepts #cmd("$$$SHUTDOWN") only from a client that is logged
+on. To stop it from an
 exec, log on and send #cmd("$$$SHUTDOWN") in one call. The word after
 #cmd("$$$LOGON") names you in the server's messages, the next one is the
 key:
@@ -333,4 +334,5 @@ dispatches in the member #cmd("STARGATE"): #cmd("$$$LOGON"),
 #cmd("$$$HEARTBEAT"), #cmd("$$$LINK"), #cmd("$$$ADD"), #cmd("$$$STOP"),
 #cmd("$$$GOODBYE") and #cmd("$$$SHUTDOWN"). Their operands are not
 documented anywhere else; build commands by the pattern of #cmd("STARGFSS").
-This book has not run them (it takes two connected systems).
+This book has run #cmd("$$$LOGON") and #cmd("$$$SHUTDOWN"), and none
+of the others.

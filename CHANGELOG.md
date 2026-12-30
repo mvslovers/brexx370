@@ -80,8 +80,7 @@ modules of release 3.1.3 were checked and are complete (#779).
 - `EXIT` or an error inside a procedure freed only the storage of the level it
   happened in. The variables of every caller stayed allocated until the TSO
   session or the job step ended, for example more than 10 KB at a depth of
-  20 with a
-  500-byte variable on each level. All levels are freed now (#749).
+  20 with a 500-byte variable on each level. All levels are freed now (#749).
 - `SUBMIT('*')` could append unrelated bytes to a JCL line from the data
   stack that was shorter than 80 characters, which can turn a good job into a
   JCL error. A number that was the result of a calculation was not submitted

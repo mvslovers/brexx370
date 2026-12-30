@@ -1300,7 +1300,8 @@ with #cmd("N"), nothing is written.
 
 #note[*A defect* (brexx370\#767): every call writes a series of
 #cmd("Out of memory, bytes needed=") messages, each with a trace, to the
-job log, although nothing is wrong.]
+job log. The call also holds every free block while it looks for them,
+and the step can then end with abend S80A.]
 
 ```
 SAY memory('N')          /* e.g. 2398208 */

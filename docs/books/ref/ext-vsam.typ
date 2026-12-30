@@ -53,7 +53,8 @@ variable name after #cmd("VAR") may be up to 250 characters long, the key
 after #cmd("KEY") up to 254; a missing or longer one is error 40.
 
 #note[Releases 3.0.0 to 3.1.3 cut a record at its first #cmd("X'00'") in
-these operations. An empty data stack or an empty record put unrelated
+#cmd("WRITE"), #cmd("INSERT") and #cmd("READ") without #cmd("VAR"). An
+empty data stack or an empty record put unrelated
 storage into the data set, and #cmd("WRITE") could return 0; a data set
 written that way can still hold such records (brexx370\#745).]
 
