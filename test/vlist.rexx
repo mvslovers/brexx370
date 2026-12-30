@@ -16,8 +16,78 @@ l = vlist('ADDRESS.*.CITY')
 call check '*.CITY count',      vlist.0, 2
 l = vlist('ADDRESS')
 call check 'ADDRESS count',     vlist.0, 5
+call pattern
+call longname
+call longtail
+call stemlong
+call novars
+call target
 say 'Done vlist.rexx'
 exit err
+
+/* A pattern also matched the rest of a longer name met before (#744) */
+pattern: procedure expose err
+aaaaxyz = 1
+b = 2
+l = vlist('XYZ')
+call check 'XYZ count', vlist.0, 1
+call check 'XYZ list',  strip(translate(l, ' ', '0a15'x)), 'AAAAXYZ="1"'
+return
+
+/* a name longer than the buffer it is filtered in */
+longname: procedure expose err
+call value copies('q', 200), 1
+l = vlist('QQQ')
+call check 'long name', vlist.0, 1
+return
+
+longtail: procedure expose err
+t = copies('T', 900)
+s.t.city = 1
+l = vlist('S.*.CITY')
+call check 'long tail', vlist.0, 1
+return
+
+/* STEMHI with a long stem name */
+stemlong: procedure expose err
+name = copies('s', 45)
+interpret name || '.1 = 1'
+interpret name || '.7 = 7'
+call check 'STEMHI long name', stemhi(name || '.'), 7
+t = copies('T', 300)
+m.t.3 = 1
+m.t.9 = 1
+arg = 'm.' || t || '.'
+call check 'STEMHI long tail', stemhi(arg), 9
+call check 'STEMHI argument',  arg, 'm.' || t || '.'
+return
+
+/* VLIST() without any variable kept its work areas on every call */
+novars: procedure expose err
+do 200
+   call nothing
+end
+before = memory('N')
+do 2000
+   call nothing
+end
+lost = before - memory('N')
+call check 'no variables',   nothing(), ''
+call check 'storage, 2000 x', lost < 200000, 1
+return
+
+/* no variable exists here, so that VLIST() has nothing to list */
+nothing: procedure
+return vlist('')
+
+/* the variable that takes the result is one of those listed */
+target: procedure expose err
+one = 'a'
+l = 'old'
+l = vlist('')
+call check 'target, ONE', pos('ONE="a"', l) > 0, 1
+call check 'target, itself', pos('L="old"', l) > 0, 1
+return
 
 check:
 parse arg what, got, want
