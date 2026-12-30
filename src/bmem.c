@@ -78,7 +78,9 @@ isAuxiliaryMemory(void *ptr)
 
 #ifndef __DEBUG__
 /* Small blocks come from a pool of 8 KB chunks, the rest from libc370's
- * malloc(). libc370 takes every allocation from its own GETMAIN, adds an
+ * __getm(), under PRIVILEGE('ON') from privAlloc(). No block comes from
+ * malloc(), which writes to the console when it fails (quietAlloc(),
+ * #804). libc370 takes every allocation from its own GETMAIN, adds an
  * 8 byte header and rounds up to 64 bytes, so a stem entry of four small
  * blocks (variable, name, value, tree leaf) used 256 bytes of the region.
  * In the pool the same entry takes about 150 (#504).
@@ -87,8 +89,9 @@ isAuxiliaryMemory(void *ptr)
  * in front of it, 8 bytes like libc370's own, which free_or_die()
  * recognises by the magic (a libc370 block starts with its subpool).
  * The pool belongs to the task that called BmemInit(); another task
- * (the NJE subtask) and PRIVILEGE('ON') (its key 0 puts GETMAIN into
- * subpool 252, where later stores of key 8 would abend) use malloc(). */
+ * (the NJE subtask) takes its blocks with quietAlloc(). PRIVILEGE('ON')
+ * does not use the pool either (its key 0 puts GETMAIN into subpool 252,
+ * where later stores of key 8 would abend), but privAlloc(). */
 #define RESERVE_SIZE 16384
 
 static void *reserve;               /* given back before the error is reported */

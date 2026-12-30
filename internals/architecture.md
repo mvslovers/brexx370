@@ -316,15 +316,22 @@ allocation ends the exec with the REXX error `ERR_MALLOC_FAILED` (60) or
 leak reports (`mem_first()`, `mem_last()`, `mem_count()`). Temporary strings
 come from `_tmpstr[]` rather than the heap. BREXX is linked NORENT.
 
-libc370's `malloc()` is one GETMAIN per block, with an 8 byte header,
+libc370 takes every block from its own GETMAIN, with an 8 byte header,
 rounded up to 64 bytes. A stem entry is four small blocks (variable, name,
 value, tree leaf), so it took 256 bytes of the region and PRIMES 30000
 ran out of an 8192K region (#504). `BmemInit()` (called from `main()`)
 therefore sets up a pool for blocks up to 128 bytes: 8 KB chunks from
-`malloc()`, size classes of 8 bytes, 8 byte header (`POOL_MAGIC`, class),
+`__getm()`, size classes of 8 bytes, 8 byte header (`POOL_MAGIC`, class),
 free lists per class; an entry takes about 150 bytes. The pool belongs to the
-task that called `BmemInit()`; the NJE subtask and `PRIVILEGE('ON')` (key 0
-maps subpool 0 to 252, #191) use `malloc()`. `BmemTerm()` returns the chunks.
+task that called `BmemInit()`; larger blocks and those of the NJE subtask come
+from `__getm()` as well (`quietAlloc()`). `PRIVILEGE('ON')` (key 0 maps
+subpool 0 to 252, #191) uses `privAlloc()`. `BmemTerm()` returns the chunks.
+
+Outside a `__DEBUG__` build, `MALLOC` and `REALLOC` take no block from
+`malloc()`: when a request fails, `malloc()` writes a WTO and a save area trace
+before it returns NULL. The WTO needs storage of the system's own, and where
+too little of it is left the step ends S80A or S40D instead of with error 60 or
+61. So the allocator must not write to the console when a request fails (#804).
 
 `BmemInit()` also holds a 16 KB reserve. When an allocation fails,
 `memoryExhausted()` leaves `PRIVILEGE('ON')` (`RxNoPriv()`), gives the reserve back and `RxMemoryError()` reports the error once and leaves

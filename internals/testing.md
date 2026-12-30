@@ -90,7 +90,7 @@ history, the `mvstest.py` directives and the measured facts about the stands.
   to the limit, and the system's part of the private area grows with every
   step of a job (about 5 to 8 KB per step on MVS/CE).
   A job takes at most 255 `EXEC` statements (`IEF602I`, then the whole job
-  is not run); the first job had 237 of them when this was written.
+  is not run); the first job had 239 of them when this was written.
 
 ## REXXCPS speed comparison (`rexxcps.py`, #611)
 
