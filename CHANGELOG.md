@@ -33,7 +33,7 @@ modules of release 3.1.3 were checked and are complete (#779).
 - `RENAME`, `ALLOCATE` and `VLIST` did not check the length of names and
   abended. A data set name of more than 44 characters (the prefix included) or
   a member of more than 8 is refused now: `RENAME` returns -2, `ALLOCATE` -1.
-  `VLIST` takes a stem name of 31 characters (#746).
+  `VLIST` takes a stem name of 31 characters and more (#746).
 - `ADDRESS COMMAND 'CP ...'` did not check the length of the command: a
   command of more than 132 characters reached the control program altered or
   abended. It is not sent now, and the return code is -4, as for
@@ -54,7 +54,8 @@ modules of release 3.1.3 were checked and are complete (#779).
   `008-00000`. Beyond 65535 bytes its length was counted modulo 65536, and a
   shorter record was written with return code 0 (#745).
 - `WRITE` and `INSERT` kept the storage of every record that they took from
-  the data stack (#745).
+  the data stack. With a DD name of more than 8 characters they return -1 as
+  before, and the line now stays on the stack (#745).
 - `SET COLOR` replaced the whole attribute of a field with the new value: with
   a color alone a protected field could be overtyped, a non-display field
   became visible, and intensity and highlighting were lost. `FMTLIST` colors
@@ -78,7 +79,8 @@ modules of release 3.1.3 were checked and are complete (#779).
   characters. The exec could then end later with abend S30A (#743).
 - `EXIT` or an error inside a procedure freed only the storage of the level it
   happened in. The variables of every caller stayed allocated until the TSO
-  session or the job step ended, for example 16 KB at a depth of 20 with a
+  session or the job step ended, for example more than 10 KB at a depth of
+  20 with a
   500-byte variable on each level. All levels are freed now (#749).
 - `SUBMIT('*')` could append unrelated bytes to a JCL line from the data
   stack that was shorter than 80 characters, which can turn a good job into a

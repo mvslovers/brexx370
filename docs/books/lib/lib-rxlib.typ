@@ -512,6 +512,10 @@ selects the entry types: #cmd("NONVSAM") (the default), #cmd("DSN")
 and #var("level") is then passed to LISTCAT unchanged. #cmd("LISTCAT.0")
 holds the number of entries. LISTCATX returns #cmd("0") and needs TSO.
 
+#note[*A defect* (brexx370\#800): in the first 16 minutes and 40 seconds
+after midnight, LISTCATX cannot create its temporary data set. It returns
+8 and lists nothing.]
+
 ```
 CALL listcatx 'SYS2'
 DO i=1 TO listcat.0

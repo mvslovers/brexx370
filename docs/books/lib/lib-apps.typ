@@ -214,11 +214,12 @@ functions of BREXX/370 (_BREXX/370 Reference_, "TCP/IP").
 
 #idx("Stargate", "logon key")
 *The logon key.* A client must log on to the server with a key that the
-operator of the server chooses. Set it with #cmd("SETG") before the server
-starts; without one, nobody can log on:
+operator of the server chooses. The key must be a number\; the server
+refuses any other with #cmd("Nice try jester"). Set it with #cmd("SETG")
+before the server starts; without one, nobody can log on:
 
 ```
-CALL SETG 'SG_LOGONPW', 'your-key'
+CALL SETG 'SG_LOGONPW', 4711       /* choose your own number */
 ```
 
 The client sends the key from the same global variable,
@@ -238,6 +239,13 @@ The server listens on #var("port") (the sample #cmd("SGSTART") uses 3205)
 until it is told to stop. The second argument is not used by the server.
 Data sets that a client delivers are written under the user id of the
 server.
+
+#note[*A defect* (brexx370\#818): a client that is not logged on can end
+the server with a malformed request. No command is carried out.]
+
+#note[*A defect* (brexx370\#819): the server records its events in an
+array that is never emptied, refused clients included. When the array is
+full, the server ends with error 40.]
 
 The server ends after one request when the calling exec sets the
 variable #cmd("stargate_keepAlive") to a value other than #cmd("1")\;
@@ -283,9 +291,27 @@ connection; select one, and after the logon the selection menu offers:
 The menu also accepts #cmd("16"), which connects the server to a third
 system, and #cmd("XX"), which shuts the server down. PF3 or PF4 returns.
 
+#idx("Stargate", "stopping the server")
+The server stops only for a client that is logged on. To stop it from an
+exec, log on and send #cmd("$$$SHUTDOWN") in one call. The word after
+#cmd("$$$LOGON") names you in the server's messages, the next one is the
+key:
+
+```
+rc = STARGATE('SEND', host, 3205,,
+     '$$$LOGON MYSYS.HERC01 4711\$$$SHUTDOWN')
+```
+
+The server then ends, and the call returns #cmd("-64") because the server
+closed the session.
+
 #idx("SHUTD")
-A server can also be stopped from TSO with the command #cmd("SHUTD")
-#var("host") \[#var("port")\], where #var("port") defaults to 3205.
+The command #cmd("SHUTD") #var("host") \[#var("port")\], with #var("port")
+3205 by default, is meant to do this from TSO.
+
+#note[*A defect* (brexx370\#826): #cmd("SHUTD") does not log on, so the
+server refuses it with #cmd("ABORT You are not logged-on") and keeps
+running.]
 
 === Calling STARGATE from an Exec <lib-apps-sgcall>
 

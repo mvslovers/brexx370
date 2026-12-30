@@ -95,8 +95,24 @@ SET COLOR name attr
 #cmd("SET FIELD") puts the value of #var("varname") into the field
 #var("name"). #cmd("SET CURSOR") puts the cursor at the start of the field,
 #cmd("SET CURPOS") at a position of the screen, counted from 0.
-#cmd("SET COLOR") changes the attributes of a field or text; #var("attr")
-is written as for #cmd("TEXT"). Any other keyword gives return code -1.
+Any other keyword gives return code -1.
+
+#idx("FSS", "SET COLOR")
+#cmd("SET COLOR") merges #var("attr"), written as for #cmd("TEXT"), into
+the attributes of a field or text. A colour or a highlighting that is
+given replaces the old one. #cmd("#PROT"), #cmd("#NUM"), #cmd("#NON") and
+#cmd("#HI") are added to what the field has. Nothing is taken away: a
+protected field stays protected, and a colour alone leaves
+#cmd("#BLINK"), #cmd("#REVERSE") and #cmd("#USCORE") on. To switch a
+highlighting off, add #cmd("X'F00000'") (15728640) to the colour:
+
+```
+'SET COLOR name' #RED+15728640
+```
+
+#note[Releases 3.0.0 to 3.1.3 replaced all attributes with #var("attr").
+A colour alone then made a protected field one the user could type in,
+and a non-display field visible (brexx370\#748).]
 
 === GET <ext-fss-get>
 

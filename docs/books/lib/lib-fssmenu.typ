@@ -313,9 +313,12 @@ with #cmd("FSSFIELD").
 CALL FSSCOLOUR field, attr
 CALL FSSCOLOR field, attr
 ```
-Changes the attributes of #var("field") to #var("attr"): a number, such as
-#cmd("#RED"), or attribute names run together, such as
-#cmd("'#PROT#HI#RED'") (FSS command #cmd("SET COLOR")).
+Merges #var("attr") into the attributes of #var("field"): a number, such
+as #cmd("#RED"), or attribute names run together, such as
+#cmd("'#PROT#HI#RED'"). A colour or a highlighting replaces the old one,
+the other attributes are only added, and none is taken away: the FSS
+command #cmd("SET COLOR"), described in the _BREXX/370 Reference_,
+"The FSS Host Command Environment".
 
 === FSSDISPLAY <lib-fssmenu-fssdisplay>
 
@@ -790,6 +793,13 @@ Without one, it calls the exec #var("command") with the operands. The
 return codes #cmd("6") and #cmd("7") work as for line commands, and the
 variable #cmd("_commandLine") holds the whole command line.
 #cmd("_screen.primary=0") turns primary commands off.
+
+#note[*A defect* (brexx370\#809): a primary command that returns
+#cmd("7") opens the new list, but after PF3 the list below reports it as
+an invalid command.]
+
+#note[*A defect* (brexx370\#808): the colours that line commands set do
+not follow their lines when lines are inserted or deleted above them.]
 
 ```
 CALL FMTLIST , , , , 'MYLIST'

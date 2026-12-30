@@ -91,7 +91,10 @@ with an empty right part no longer writes past the string; **#745**, VSAMIO
 protection, non-display and highlighting; **#779**, the cc370 pin raised to
 1.6.6, because `ld370` up to 1.6.5 could leave a control section out of a load
 module (cc370#1052). The books still name cc370 1.6.5; they change with the
-manuals of the release.
+manuals of the release. The books and the CHANGELOG
+describe the fixes above, and the Reference warns about `*` in `REMOVE` and
+`RENAME` (**#781**). Writing them showed that `SHUTD` cannot stop a
+`STARGATE` server (#826).
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150
