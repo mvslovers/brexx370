@@ -136,7 +136,7 @@ void __CDECL
 RxProcFree( int first )
 {
 	RxProc	*pr = _proc+_rx_proc;
-	RxProc	*up = (_rx_proc > first) ? pr-1 : NULL;
+	const RxProc	*up = (_rx_proc > first) ? pr-1 : NULL;
 
 	if (pr->scope && (!up || pr->scope != up->scope)) {
 		RxScopeFree(pr->scope);
