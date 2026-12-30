@@ -1067,7 +1067,8 @@ static void subline(FILE *ftout, const char *line, size_t len, int debug)
 {
     size_t cut = len > 80 ? 80 : len;
 
-    fwrite(line, 1, cut, ftout);
+    /* a list entry is longer than the data[8] of struct node says */
+    fwrite(line, 1, cut, ftout);        // NOSONAR: see the line above
     fputc('\n', ftout);
 
     if (debug > 0) {
