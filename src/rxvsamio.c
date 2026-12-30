@@ -21,6 +21,58 @@ bool vsamsubtSet = FALSE;
         }                                                          \
         strcpy((char *) (dst), (src)); }
 
+/* VSMIOSUB loads the record length with LH: above this it is negative */
+#define VSAM_RECL_MAX 32767
+
+/* The record of WRITE and INSERT is the variable named after VAR, or the
+ * next line of the data stack. It is passed on by its length: it may hold
+ * X'00', a queued line has none behind it, and a number is still binary
+ * (#745). An empty data stack, an empty record and one that is too long
+ * are not given to VSAM: a length of 0 stands there for the length of the
+ * record area, and foreign storage was written. */
+static int
+vsamPut(RX_VSAM_PARAMS_PTR params, char *vname)
+{
+    PLstr record;
+    int rc = 8;
+
+    if (vname != NULL) {
+        LPMALLOC(record)
+        getVariable(vname, record);
+    } else {
+        record = PullFromStack();
+    }
+
+    if (record != NULL) {
+        L2STR(record);
+    }
+
+    if (record == NULL || LLEN(*record) == 0 || LLEN(*record) > VSAM_RECL_MAX) {
+        setVariable("RCX", "008-00000");
+    } else {
+        params->VSAMREC = (unsigned *) LSTR(*record);
+        params->VSAMRECL = LLEN(*record);
+
+        if (vsamsubtSet) {
+            params->VSAMSUBTA = environment->VSAMSUBT;
+        }
+
+        rc = call_rxvsam(params);
+        setVariable("RCX", params->VSAMEXTRC);
+
+        if (!vsamsubtSet) {
+            environment->VSAMSUBT = params->VSAMSUBTA;
+            vsamsubtSet = TRUE;
+        }
+    }
+
+    if (record != NULL) {
+        LPFREE(record)
+    }
+
+    return rc;
+}
+
 int
 RxVSAMIO(char **tokens)
 {
@@ -156,7 +208,7 @@ RxVSAMIO(char **tokens)
                 // put record on queue
                 PLstr pstr;
                 LPMALLOC(pstr)
-                Lscpy(pstr, record);
+                Lscpy2(pstr, record, params->VSAMRECL);
                 Queue2Stack(pstr);
             }
 
@@ -247,24 +299,23 @@ RxVSAMIO(char **tokens)
             }
         }
 
-    // WRITE
-    } else if (strcasecmp(tokens[1], "WRITE") == 0) {
+    // WRITE, INSERT
+    } else if (strcasecmp(tokens[1], "WRITE") == 0 ||
+               strcasecmp(tokens[1], "INSERT") == 0) {
 
         unsigned char vname[VSAM_VNAME_MAX + 1];
         int pos;
 
-        PLstr plsValue;
         bool useVar = FALSE;
-
-        LPMALLOC(plsValue)
+        bool insert = strcasecmp(tokens[1], "INSERT") == 0;
 
         pos = findToken("KEY", tokens);
         if (pos != -1) {
             // set function code
-            strcpy(params->VSAMFUNC, "WRITEK");
+            strcpy(params->VSAMFUNC, insert ? "INSERT" : "WRITEK");
             vsamCopy(params->VSAMKEY, tokens[pos + 1]); pos++;
             params->VSAMKEYL = strlen(params->VSAMKEY);
-        } else if (findToken("NEXT", tokens) != -1) {
+        } else if (!insert && findToken("NEXT", tokens) != -1) {
             // set function code
             strcpy(params->VSAMFUNC, "WRITEN");
         } else {
@@ -289,104 +340,10 @@ RxVSAMIO(char **tokens)
             rc = -1;
         }
 
-        // set record
-        if (useVar) {
-            getVariable((char *) vname,plsValue);
-            params->VSAMREC = (unsigned *) plsValue->pstr;
-        } else {
-            // pull record from queue
-            PLstr pstr = PullFromStack();
-            params->VSAMREC = (unsigned int *) LSTR(*pstr);
-        }
-
-        params->VSAMRECL = strlen((char *)params->VSAMREC);
-
-        // call rxvsam
+        // take the record and call rxvsam; a wrong DD name takes nothing
         if (rc == 0) {
-            if (vsamsubtSet) {
-                params->VSAMSUBTA = environment->VSAMSUBT;
-            }
-
-            rc = call_rxvsam(params);
-            setVariable("RCX", params->VSAMEXTRC);
-
-            if (!vsamsubtSet) {
-                environment->VSAMSUBT = params->VSAMSUBTA;
-                vsamsubtSet = TRUE;
-            }
+            rc = vsamPut(params, useVar ? (char *) vname : NULL);
         }
-
-        LPFREE(plsValue)
-
-    // INSERT
-    } else if (strcasecmp(tokens[1], "INSERT") == 0) {
-
-        unsigned char vname[VSAM_VNAME_MAX + 1];
-        int pos;
-
-        PLstr plsValue;
-        bool useVar = FALSE;
-
-        LPMALLOC(plsValue)
-
-        // set function code
-        strcpy(params->VSAMFUNC, "INSERT");
-
-        pos = findToken("KEY", tokens);
-        if (pos != -1) {
-            vsamCopy(params->VSAMKEY, tokens[pos + 1]); pos++;
-            params->VSAMKEYL = strlen(params->VSAMKEY);
-        } else {
-            FREE(params);
-            Lerror(ERR_INCORRECT_CALL,0);
-        }
-
-        // use var or queue
-        pos = findToken("VAR", tokens);
-        if (pos != -1) {
-            useVar = TRUE;
-            vsamCopy(vname, tokens[pos + 1]); pos++;
-        }
-
-        // set vsam type to KSDS
-        params->VSAMTYPE = 'K';
-
-        // set DDN
-        if (strlen(tokens[2]) >= 1 && strlen(tokens[2]) <= 8) {
-            strncpy(params->VSAMDDN, tokens[2], strlen(tokens[2]));
-        } else {
-            rc = -1;
-        }
-
-        // set record
-        if (useVar) {
-            getVariable((char *) vname,plsValue);
-            params->VSAMREC = (unsigned *) plsValue->pstr;
-        } else {
-            // pull record from stack
-            PLstr pstr;
-            pstr = PullFromStack();
-            params->VSAMREC = (unsigned int *) LSTR(*pstr);
-        }
-
-        params->VSAMRECL = strlen((char *)params->VSAMREC);
-
-        // call rxvsam
-        if (rc == 0) {
-            if (vsamsubtSet) {
-                params->VSAMSUBTA = environment->VSAMSUBT;
-            }
-
-            rc = call_rxvsam(params);
-            setVariable("RCX", params->VSAMEXTRC);
-
-            if (!vsamsubtSet) {
-                environment->VSAMSUBT = params->VSAMSUBTA;
-                vsamsubtSet = TRUE;
-            }
-        }
-
-        LPFREE(plsValue)
 
     // DELETE
     } else if (strcasecmp(tokens[1], "DELETE") == 0) {
