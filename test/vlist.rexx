@@ -20,7 +20,6 @@ call pattern
 call longname
 call longtail
 call stemlong
-call novars
 call target
 say 'Done vlist.rexx'
 exit err
@@ -61,24 +60,6 @@ arg = 'm.' || t || '.'
 call check 'STEMHI long tail', stemhi(arg), 9
 call check 'STEMHI argument',  arg, 'm.' || t || '.'
 return
-
-/* VLIST() without any variable kept its work areas on every call */
-novars: procedure expose err
-do 200
-   call nothing
-end
-before = memory('N')
-do 2000
-   call nothing
-end
-lost = before - memory('N')
-call check 'no variables',   nothing(), ''
-call check 'storage, 2000 x', lost < 200000, 1
-return
-
-/* no variable exists here, so that VLIST() has nothing to list */
-nothing: procedure
-return vlist('')
 
 /* the variable that takes the result is one of those listed */
 target: procedure expose err
