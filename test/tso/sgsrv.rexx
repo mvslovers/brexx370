@@ -11,7 +11,7 @@ call remove "'"jcl"'"
 
 s = screate(20)
 call sset s,, '//'user"S JOB (1),'SGCLI',CLASS=A,MSGCLASS=H"
-call sset s,, "//CLIENT  EXEC PGM=BREXX,REGION=8192K,PARM='RXRUN'"
+call sset s,, "//CLIENT  EXEC PGM=BREXX,REGION=4096K,PARM='RXRUN'"
 call sset s,, '//STEPLIB  DD DISP=SHR,DSN=BREXX370.DEV.LINKLIB'
 call sset s,, '//RXRUN    DD DISP=SHR,DSN='fix'.TSOTEST(SGCLI)'
 call sset s,, '//RXLIB    DD DISP=SHR,DSN='fix'.RXLIB'
