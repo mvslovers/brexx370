@@ -269,6 +269,14 @@ startup = false
 rent = false
 reus = false
 
+# A TSO command that ends with the free storage of the region in KB, for
+# test/exitlvl.rexx (#749). Keeps its data in the CSECT: NORENT.
+[test.TSTFREE]
+entry = "TSTFREE"
+startup = false
+rent = false
+reus = false
+
 # ── Interactive tests (mbt test --tso, test/tso/*.lua) ─────────
 # FSSMENU needs a 3270; the execs and the RXLIB members it calls are loaded
 # into HLQ.BREXX370.FIX.FSSMENU.<KEY> before the session (#422).
