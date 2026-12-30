@@ -27,6 +27,9 @@ modules of release 3.1.3 were checked and are complete (#779).
   shorter record was written with return code 0 (#745).
 - `WRITE` and `INSERT` kept the storage of every record that they took from
   the data stack (#745).
+- A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
+  wrote one byte too many when the left part had 31, 63, 95 or 127
+  characters. The exec could then end later with abend S30A (#743).
 
 ## 3.1.3 (2026-12-26)
 
