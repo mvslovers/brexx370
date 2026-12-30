@@ -37,7 +37,11 @@ modules of release 3.1.3 were checked and are complete (#779).
 
   A change you may have to act on: `SET COLOR` no longer takes anything away.
   A color alone does not switch `#BLINK`, `#REVERSE` or `#USCORE` off any more,
-  and a field stays protected, numeric, hidden or intensified.
+  and a field stays protected, numeric, hidden or intensified. To switch a
+  highlighting off, add X'F00000' (15728640) to the color, as in
+  `'SET COLOR name' #RED+15728640`. `FMTLIST` does this itself for its list
+  lines and for the colors of a line command, so there a color without
+  highlighting still means none.
 - A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
   wrote one byte too many when the left part had 31, 63, 95 or 127
   characters. The exec could then end later with abend S30A (#743).
