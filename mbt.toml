@@ -303,5 +303,11 @@ size = "80x24"
 TSOTEST = ["samples/JESQUEUE.rexx"]
 RXLIB   = ["rxlib/FSSAPI.rexx", "rxlib/FMTLIST.rexx", "rxlib/JESQUEUE.rexx"]
 
+# SET COLOR keeps protection, non-display and highlighting (#748): normal
+# fields, static fields and the list lines of FMTLIST.
+[tso.SETCOLOR.fixtures]
+TSOTEST = ["test/tso/setcolor.rexx"]
+RXLIB   = ["rxlib/FMTLIST.rexx", "rxlib/FSSAPI.rexx"]
+
 [tso.NJERECV.fixtures]
 TSOTEST = ["test/tso/njerecvl.rexx"]

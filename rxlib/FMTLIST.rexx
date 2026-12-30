@@ -166,6 +166,17 @@ if p3=62976 then p4='YELLOW'
 if p3=63232 then p4='WHITE'
 return
 /* ---------------------------------------------------------------------
+ * SET COLOR keeps the highlighting of a field unless the new value has
+ * one. In a list a color without highlighting means none, or a line
+ * keeps the highlighting of the data it showed before: add "none"
+ * ---------------------------------------------------------------------
+ */
+listColor:
+  parse arg _color
+  if datatype(_color)<>'NUM' then return _color
+  if _color%65536=0 then return _color+15728640    /* X'F00000' */
+return _color
+/* ---------------------------------------------------------------------
  * Reset Color of first line and Header Lines
  * ---------------------------------------------------------------------
  */
@@ -494,11 +505,13 @@ checkLineCommands:
      end
     'GET FIELD _LIST.'_LICMDINDX' _LINE'
      if setcolor1>0 then do
+        setcolor1=listColor(setcolor1)
        'SET COLOR LINEA.'_LICMDINDX setcolor1
         _LIST.xbufcolindx1.buflino=setcolor1
         _LIST.xbufcolor._licmdindx=1
      end
      if setcolor2>0 then do
+        setcolor2=listColor(setcolor2)
        'SET COLOR _LIST.'_LICMDINDX setcolor2
         _LIST.xbufcolindx2.buflino=setcolor2
         _LIST.xbufcolor._licmdindx=1
@@ -1089,8 +1102,8 @@ fmtLInit:
   colorbot2 =GetScrIni('Color.bot2',#blue)
   colortop1 =GetScrIni('Color.top1',#red)
   colortop2 =GetScrIni('Color.top2',#blue)
-  colorlist1=GetScrIni('Color.list1',#white)
-  colorlist2=GetScrIni('Color.list2',#green)
+  colorlist1=listColor(GetScrIni('Color.list1',#white))
+  colorlist2=listColor(GetScrIni('Color.list2',#green))
   colorcmd  =GetScrIni('Color.cmd',#red)
   colorstats=GetScrIni('Color.stats',#white)
   colorfoot =GetScrIni('Color.footer',#white)

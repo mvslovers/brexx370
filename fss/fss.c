@@ -1003,13 +1003,17 @@ int fssSetAttr(char *fldName, int attr)
 }
 
 //----------------------------------------
-// Replace Field Color Attribute
-//
-//
+// Set the Field Color Attribute
+// The new value is merged into the field's
+// attribute, byte by byte: a color or a
+// highlighting it gives replaces the old
+// one, basic attributes are only added. So
+// a field never loses its protection.
 //----------------------------------------
 int fssSetColor(char *fldName, int color)
 {
     int ix;
+    int old;
 
     struct sFields *fields;
 
@@ -1030,7 +1034,12 @@ int fssSetColor(char *fldName, int color)
 
     ix--;
 
-    // Update attributes
+    // Merge on orgattr: attr is translated to 3270 already
+    old = fields[ix].orgattr;
+    if ((color & 0xFF0000) == 0) color |= old & 0xFF0000;    // highlighting
+    if ((color & 0x00FF00) == 0) color |= old & 0x00FF00;    // color
+    color |= old & 0x0000FF;                                 // basic
+
     fields[ix].orgattr =  color;
     fields[ix].attr    =  fssAttr(color);
 
