@@ -1065,20 +1065,18 @@ void R_swrite(__unused int func) {
  * INTRDR takes 80; a shorter one is padded with blanks. */
 static void subline(FILE *ftout, const char *line, size_t len, int debug)
 {
-    char card[81];                  /* 80 columns and the newline */
     size_t cut = len > 80 ? 80 : len;
-    size_t j;
 
-    memcpy(card, line, cut);
-    card[cut] = '\n';
-    fwrite(card, 1, cut + 1, ftout);
+    fwrite(line, 1, cut, ftout);
+    fputc('\n', ftout);
 
     if (debug > 0) {
         printf("SUBMIT %.*s\n", (int) len, line);
         printf("HEX    ");
-        for (j = 0; j <= cut && j < 80; j++) {
+        /* the card and, below 80 columns, its newline */
+        for (size_t j = 0; j <= cut && j < 80; j++) {
             if (j > 0 && j % 30 == 0) printf("\n       ");
-            printf("%x ", (unsigned char) card[j]);
+            printf("%x ", (unsigned char) (j < cut ? line[j] : '\n'));
         }
         printf("\n");
     }

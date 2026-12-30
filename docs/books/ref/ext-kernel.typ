@@ -1434,7 +1434,7 @@ data set could not be opened. An empty stack, stem or array returns 0;
 nothing is submitted. A line from a stem, the stack, an array or a list
 is written as one card, padded with blanks; one that is longer than 80
 characters is cut at 80. A line from a stem or the stack may hold
-#cmd("'00'X"); in an array or a list an entry ends at the first one. Any #var("source") that ends in a period is taken
+#cmd("'00'X"), while an entry of an array or a list ends at the first one. Any #var("source") that ends in a period is taken
 for a stem, and any that contains #cmd("SARRAY") or #cmd("LLIST") for an
 array or list. The internal reader does not know the user, so
 #cmd("&SYSUID") in the JCL is not replaced, and no #cmd("SUBMITTED")
