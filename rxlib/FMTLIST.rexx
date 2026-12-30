@@ -387,6 +387,8 @@ runrexx:
   if nexparms='' then parse var exparms '"'nexparms'"'
   if nexparms='' then nexparms=exparms
   _rebuild=0
+  zerrsm=''   /* a new list (RC 7) takes over only what this command sets */
+  zerrlm=''
 /* ...... Now call REXX ............................................ */
   signal on syntax name __FMTNOFUNC
 /*

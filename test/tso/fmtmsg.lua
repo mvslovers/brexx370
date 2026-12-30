@@ -98,6 +98,28 @@ local function list(t)
 
   t:pf(3)
   t:expect("ENTRY 01")
+
+  -- a primary command that opens a new list hands over its own messages
+  -- only, not one an earlier line command left behind
+  linecommand("ENTRY 01", "m")
+  shows(t, "OWN MESSAGE", "message before the primary command")
+  t:enter()
+  lacks(t, "OWN MESSAGE", "the list after Enter")
+  command("quiet")
+  t:enter()
+  t:expect("QUIET 01")
+  lacks(t, "OWN MESSAGE", "new list of a primary command without a message")
+  lacks(t, "reports its own insert",
+    "new list of a primary command without a message")
+  t:pf(3)
+  t:expect("ENTRY 01")
+  command("tell")
+  t:enter()
+  t:expect("TOLD 01")
+  shows(t, "PRIMARY SAYS", "short message of a primary command")
+  shows(t, "the primary command set this", "long message of a primary command")
+  t:pf(3)
+  t:expect("ENTRY 01")
   t:pf(3)
   t:expect("FMTMSG LIST DONE")
 end

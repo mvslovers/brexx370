@@ -44,6 +44,22 @@ zerrlm = 'The routine reports its own insert'
 addlines = 1
 return 4
 
+test_quiet:                           /* primary: new list, silent   */
+do i = 1 to 3
+   buffer.i = 'QUIET' right(i,2,'0')
+end
+buffer.0 = 3
+return 7
+
+test_tell:                            /* primary: new list, message  */
+zerrsm = 'PRIMARY SAYS'
+zerrlm = 'the primary command set this'
+do i = 1 to 3
+   buffer.i = 'TOLD' right(i,2,'0')
+end
+buffer.0 = 3
+return 7
+
 test_j:                               /* insert one line             */
 addlines = 1
 return 4
