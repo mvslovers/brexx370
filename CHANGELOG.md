@@ -27,6 +27,17 @@ modules of release 3.1.3 were checked and are complete (#779).
   shorter record was written with return code 0 (#745).
 - `WRITE` and `INSERT` kept the storage of every record that they took from
   the data stack (#745).
+- `SET COLOR` replaced the whole attribute of a field with the new value: with
+  a color alone a protected field could be overtyped, a non-display field
+  became visible, and intensity and highlighting were lost. `FMTLIST` colors
+  its list lines this way, so they became input fields. The value is now merged
+  into the attribute: a color or a highlighting that is given replaces the old
+  one, and `#PROT`, `#NUM`, `#NON` and `#HI` are added to what the field has
+  (#748).
+
+  A change you may have to act on: `SET COLOR` no longer takes anything away.
+  A color alone does not switch `#BLINK`, `#REVERSE` or `#USCORE` off any more,
+  and a field stays protected, numeric, hidden or intensified.
 
 ## 3.1.3 (2026-12-26)
 
