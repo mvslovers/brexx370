@@ -1060,18 +1060,29 @@ void R_swrite(__unused int func) {
     }
 }
 
-#define subline(string) {snprintf(pbuff, sizeof(pbuff), "%.80s\n", string); \
-                         fputs(pbuff, ftout);              \
-                         if (debug>0){                     \
-                            printf("SUBMIT %s\n",string);  \
-                            printf("HEX    ");             \
-                            for (j=0;j<80;j++)   {         \
-                                if (pbuff[j]==0) break;    \
-                                if (j>0 && j%30==0) printf("\n       "); \
-                                printf("%x ",pbuff[j]);     \
-                            } \
-                            printf("\n");} \
-                         }
+/* One card of the internal reader from len bytes of line, which needs no
+ * X'00' behind it and may hold one (#764). A line over 80 is cut, as
+ * INTRDR takes 80; a shorter one is padded with blanks. */
+static void subline(FILE *ftout, const char *line, size_t len, int debug)
+{
+    char card[81];                  /* 80 columns and the newline */
+    size_t cut = len > 80 ? 80 : len;
+    size_t j;
+
+    memcpy(card, line, cut);
+    card[cut] = '\n';
+    fwrite(card, 1, cut + 1, ftout);
+
+    if (debug > 0) {
+        printf("SUBMIT %.*s\n", (int) len, line);
+        printf("HEX    ");
+        for (j = 0; j <= cut && j < 80; j++) {
+            if (j > 0 && j % 30 == 0) printf("\n       ");
+            printf("%x ", (unsigned char) card[j]);
+        }
+        printf("\n");
+    }
+}
 
 /* -----------------------------------------------------------------------------------
  * SUBMIT(DSN) SUBMIT(")STEM stemname.")
@@ -1082,11 +1093,10 @@ void R_swrite(__unused int func) {
  * -----------------------------------------------------------------------------------
  */
 void R_submit(__unused int func) {
-    int iErr = 0, ii, j,recs,sname,llname,mode=-1,debug=0;
+    int iErr = 0, ii, recs,sname,llname,mode=-1,debug=0;
     char sFileName[55];
-    /* a card and its newline: sprintf() of a longer stem line ran past
-     * the 81 bytes, and fgets() of 80 left one byte for column 80 (#386);
-     * a line over 80 is cut, as INTRDR takes 80 */
+    /* a card of a data set and its newline: fgets() of 80 left one byte
+     * for column 80 (#386) */
     char pbuff[82];
 
     __dyn_t dyn_parms;
@@ -1152,7 +1162,9 @@ void R_submit(__unused int func) {
     else {
         for (ii = 1; ii <= recs; ii++) {
             getStemV(plsValue, LSTR(*ARG1), ii);
-            subline(LSTR(*plsValue))
+            L2STR(plsValue);        /* a number is still binary */
+            subline(ftout, (const char *) LSTR(*plsValue), LLEN(*plsValue),
+                    debug);
         }
     }
     LPFREE(plsValue);
@@ -1175,7 +1187,8 @@ void R_submit(__unused int func) {
     //  printf("QUEUE recs %d \n",recs);
     for (ii = 1; ii <= recs; ii++) {
         plsValue=PullFromStack();
-        subline(LSTR(*plsValue))
+        L2STR(plsValue);            /* a number is still binary */
+        subline(ftout, (const char *) LSTR(*plsValue), LLEN(*plsValue), debug);
         LPFREE(plsValue);
     }
     goto cleanup;
@@ -1196,7 +1209,7 @@ void R_submit(__unused int func) {
     if (recs<=0) iErr=-4;
     else {
         for (ii = 0; ii < recs; ii++) {
-            subline(sstring(ii));
+            subline(ftout, sstring(ii), strlen(sstring(ii)), debug);
         }
     }
     goto cleanup;
@@ -1213,7 +1226,7 @@ void R_submit(__unused int func) {
         }
         current = (struct node *) llist[llname]->next;
         while (current != NULL) {
-            subline(current->data);
+            subline(ftout, current->data, strlen(current->data), debug);
             current = (struct node *) current->next;
         }
         goto cleanup;
