@@ -219,6 +219,9 @@ return rc
 TCPData:
   parse arg _fd,_data,EMSG
   if pos('$$$KILLBILL82061',_data)>0 then do
+     /* only a client that is logged on may stop the server          */
+     if word(sget(getg('SG_LOGON'),_fd),1)<>'ACTIVE' then ,
+        return cancelClient()
      call xsay GETG('XMSG'),' Hard forced shut down of Stargate'
      return 8
   end

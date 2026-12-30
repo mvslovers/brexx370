@@ -10,6 +10,8 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- A `STARGATE` server had a built-in way to stop it that worked without a
+  logon. It needs a logon now (#752).
 - `VSAMIO WRITE` and `INSERT` that took the record from an empty data stack
   wrote unrelated storage into the data set, and `WRITE` could return 0. The
   same happened with an empty record, from the stack or from a variable named
