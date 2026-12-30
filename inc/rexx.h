@@ -234,6 +234,7 @@ extern "C" {
 
 void	__CDECL RxInitialize( char *program_name );
 void	__CDECL RxFinalize( void );
+void	__CDECL RxProcFree( int first );
 RxFile*	__CDECL RxFileAlloc( char *fname );
 void	__CDECL RxFileFree( RxFile *rxf );
 void	__CDECL RxFileType( RxFile *rxf );

@@ -599,6 +599,7 @@ RxRun( PLstr filename, PLstr programstr,
     PLstr arguments, PLstr tracestr)
 {
     RxProc	*pr;
+    int		first = _rx_proc + 1;	/* the first level of this run */
 
     /* --- set exit jmp position --- */
     if ((setjmp(_exit_trap))!=0)
@@ -760,8 +761,6 @@ run_exit:
     RxNjeReset();
     RxNoPriv();
 
-    /* pr pointer might have changed if Proc was resized */
-    pr = _proc+_rx_proc;
 #ifdef __DEBUG__
     if (__debug__)
         printf("Return Code = %d\n",rxReturnCode);
@@ -769,21 +768,15 @@ run_exit:
 
     /* ======== free up memory ======== */
     RxFileFree(rxFileList);
-    if (_rx_proc >= 0) {    /* not yet set up: out of memory loading the file */
-        if (pr->env)
-            LPFREE(pr->env);
-        if (pr->prevenv)
-            LPFREE(pr->prevenv);
-    }
     if (CompileClause) {
         FREE(CompileClause);
         CompileClause = NULL;
     }
-    if (_rx_proc >= 0) {
-        if (pr->scope) {
-            RxScopeFree(pr->scope);
-            FREE(pr->scope);
-        }
+    /* EXIT and errors end the run from inside any number of routines and
+     * INTERPRETs: every level of this run goes, not only the last (#749).
+     * None yet when memory ran out while the file was loaded. */
+    while (_rx_proc >= first) {
+        RxProcFree(first);
         _rx_proc--;
     }
     exitTrapSet = 0;
