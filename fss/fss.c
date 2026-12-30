@@ -1114,7 +1114,9 @@ static int doInput(char * buf, int len)
     p += 2;                                 // skip over Cursor Position
     l -= 2;
 
-    while( l > 3 )                          // Min field length is 3 (0x11 + buffer position)
+    // A field is at least 3 bytes (0x11 + buffer position). A cleared one is
+    // no more than that, also as the last field of the stream (#750).
+    while( l >= 3 )
     {
         if( *p != 0x11 )                     // Expecting Start Field sequence
             return -2;

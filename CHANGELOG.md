@@ -44,9 +44,16 @@ modules of release 3.1.3 were checked and are complete (#779).
   `'SET COLOR name' #RED+15728640`. `FMTLIST` does this itself for its list
   lines and for the colors of a line command, so there a color without
   highlighting still means none.
+- A panel field cleared with Erase EOF came back with its old content when it
+  was the last field the terminal sent. It is empty now, as a cleared field
+  anywhere else on the panel already was (#750).
 - A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
   wrote one byte too many when the left part had 31, 63, 95 or 127
   characters. The exec could then end later with abend S30A (#743).
+- `EXIT` or an error inside a procedure freed only the storage of the level it
+  happened in. The variables of every caller stayed allocated until the TSO
+  session or the job step ended, for example 16 KB at a depth of 20 with a
+  500-byte variable on each level. All levels are freed now (#749).
 
 ## 3.1.3 (2026-12-26)
 
