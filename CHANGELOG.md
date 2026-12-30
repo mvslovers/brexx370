@@ -10,6 +10,16 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- `VARDUMP` abended with S0C4 or S0C1 as soon as a few variables existed, and
+  `STEMPUT`, which uses it, did too (#741).
+- `ADDR('')` abended with S0C4; it returns -1 again, as in 2.5.3. A variable
+  name with several hundred periods, passed to `VALUE()` or built from a long
+  value, abended too (#742).
+- `VLIST` with a pattern of one part could also list variables that do not
+  match it. `VLIST` with a very long stem tail or name, and `STEMHI` with a
+  long stem name, abended. `x = VLIST('')` abended when `x` was one of the
+  variables listed. `VLIST` in a routine without variables lost about 700 bytes
+  of storage on each call (#744).
 - `RENAME`, `ALLOCATE` and `VLIST` did not check the length of names and
   abended. A data set name of more than 44 characters (the prefix included) or
   a member of more than 8 is refused now: `RENAME` returns -2, `ALLOCATE` -1.
