@@ -55,6 +55,9 @@ return rc
 starreceive:
   call setg('SG_TCPMODE','RECEIVE')
   call setg('SG_TCPTYPE','ACTV')
+  /* no logon survives a server start: socket numbers are used again */
+  call sfree getg('SG_LOGON')
+  call setg('SG_LOGON',screate(512))
   if getg('sg_alive')=0 then 
    call xsay GETG('IMSG'),'Server will shutdown after one request'
   rc=starSVR(tcp,port,senddsn)
@@ -611,6 +614,9 @@ return 0
  */
 TCPconnect:
    parse arg socket
+   /* every connection starts without a logon, whatever an earlier one
+      on this socket number left behind */
+   call sset(getg('SG_LOGON'),socket,'')
    senddsn=getg('SG_DSN')
    call wait 200
    dlen=TCPRECEIVEX(socket,2)

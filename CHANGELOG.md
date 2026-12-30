@@ -12,6 +12,9 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 - A `STARGATE` server had a built-in way to stop it that worked without a
   logon. It needs a logon now (#752).
+- A logon to a `STARGATE` server could stay valid after the server was stopped
+  and started again in the same exec: a new client could be taken for a logged
+  on one. Every connection now starts without a logon (#817).
 - An exec that ran out of memory could end with abend S80A, or with S40D and a
   drained initiator, instead of error 60 or 61: an `Out of memory` message and
   a trace were written to the job log first, and the system could have no
