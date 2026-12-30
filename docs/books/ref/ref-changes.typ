@@ -86,9 +86,11 @@ under release 3.0.
   V2R5M3 gave 15. A 33rd is error 40 when the exec is compiled.
 - An exec that runs out of memory ends with error 60 (#cmd("Memory allocation
   failed."), error 61 when a block that grows cannot be moved) and the
-  return code 60 (61). The C library writes its #cmd("Out of memory") line
-  with a trace once, then BREXX/370 writes one error message. V2R5M3 ran the
-  error path again and again until the step ended with an abend. With
+  return code 60 (61). BREXX/370 writes one error message. V2R5M3 ran the
+  error path again and again until the step ended with an abend. Releases
+  3.0.0 to 3.1.3 also wrote the C library's #cmd("Out of memory") line with a
+  trace; where the system had no storage left for it, the step ended with
+  S80A or S40D instead (brexx370\#804). With
   #cmd("SIGNAL ON SYNTAX") in force, error 60 runs the handler, and the step
   ends with the return code of the handler. A stem entry takes about 150
   bytes of the region, not 256, so that more fits in the same region. This
