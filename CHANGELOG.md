@@ -83,6 +83,12 @@ modules of release 3.1.3 were checked and are complete (#779).
   as its digits, from the stack and from a stem, and often arrived as an
   empty line. A line with `'00'X` in it was cut there. Every line now arrives
   as it is, padded with blanks to 80 (#764).
+- `FSSFSET('ZERRSM',...)` cleared the field `ZERRSM` of a screen instead of
+  writing the message into it (#751).
+- `FMTLIST` did not show the messages that a line command set in `ZERRSM` and
+  `ZERRLM` when it returned 7 to open a new list (#751).
+- After `FMTLIST` inserted lines, a line that had moved down could lose the
+  color of its data (#751).
 
 ## 3.1.3 (2026-12-26)
 

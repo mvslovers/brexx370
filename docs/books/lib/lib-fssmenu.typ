@@ -262,12 +262,12 @@ FSSFSET(field, value)
 Puts #var("value") into #var("field"), which is normally one defined with
 #cmd("FSSFIELD"). Give the name in quotes. Returns #cmd("0"). A field
 that does not exist ends the exec with a message that lists the fields
-defined. For a short message use #cmd("FSSZERRSM"), not
-#cmd("FSSFSET('ZERRSM',")#var("message")#cmd(")"): on a screen with a
-field #cmd("ZERRSM") that call clears the message instead\; on one
-without, #var("message") goes into the message line of #cmd("FSSMESSAGE")
-or else the field #cmd("ZMSG") of #cmd("FSSMSG"), and without either the
-exec ends.
+defined. With a field #cmd("ZERRSM"),
+#cmd("FSSFSET('ZERRSM',")#var("message")#cmd(")") writes #var("message")
+into it. Without one, #var("message") goes into the message line of
+#cmd("FSSMESSAGE") or else the field #cmd("ZMSG") of #cmd("FSSMSG"), and
+without either the exec ends\; for a short message that can also go into the
+title line, use #cmd("FSSZERRSM").
 
 === FSSFGET <lib-fssmenu-fssfget>
 
@@ -769,7 +769,9 @@ values\; none counts as #cmd("0"):
   [#cmd("6")], [The routine has put new lines into #cmd("BUFFER."), which
     replace the list.],
   [#cmd("7")], [The routine has put new lines into #cmd("BUFFER."), which
-    are shown as a new list on top of this one; PF3 returns to this one.],
+    are shown as a new list on top of this one; PF3 returns to this one.
+    The new list shows the messages that the routine set in #cmd("ZERRSM")
+    and #cmd("ZERRLM").],
   [#cmd("8")], [Invalid line command; it is reported.],
 )
 
