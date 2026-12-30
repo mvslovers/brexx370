@@ -38,6 +38,9 @@ modules of release 3.1.3 were checked and are complete (#779).
   A change you may have to act on: `SET COLOR` no longer takes anything away.
   A color alone does not switch `#BLINK`, `#REVERSE` or `#USCORE` off any more,
   and a field stays protected, numeric, hidden or intensified.
+- A blank concatenation whose right part is empty, as in `a b` with `b = ''`,
+  wrote one byte too many when the left part had 31, 63, 95 or 127
+  characters. The exec could then end later with abend S30A (#743).
 
 ## 3.1.3 (2026-12-26)
 

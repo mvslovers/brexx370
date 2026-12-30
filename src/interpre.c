@@ -2058,6 +2058,9 @@ outofcmd:
 			}
 			Lstrcpy(a,STACKP(1));
 			L2STR(a);
+			/* room for the blank: Lstrcat() grows nothing when */
+			/* the right part is empty (#743) */
+			Lfx(a, LLEN(*a) + 1);
 			LSTR(*a)[LLEN(*a)] = ' ';
 			LLEN(*a)++;
 			Lstrcat(a,STACKTOP);
