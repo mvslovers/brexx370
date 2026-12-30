@@ -21,6 +21,7 @@ call longname
 call longtail
 call stemlong
 call target
+call novars
 say 'Done vlist.rexx'
 exit err
 
@@ -69,6 +70,20 @@ l = vlist('')
 call check 'target, ONE', pos('ONE="a"', l) > 0, 1
 call check 'target, itself', pos('L="old"', l) > 0, 1
 return
+
+/* VLIST() without any variable kept its work areas, about 700 bytes, */
+/* on every call: 20000 calls then need more storage than the step    */
+/* has, and the exec ends before it reaches the check. Keep it last.  */
+novars: procedure expose err
+do 20000
+   call nothing
+end
+call check '20000 x, no vars', nothing(), ''
+return
+
+/* no variable exists here, so that VLIST() has nothing to list */
+nothing: procedure
+return vlist('')
 
 check:
 parse arg what, got, want
