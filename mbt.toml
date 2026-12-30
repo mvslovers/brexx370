@@ -325,3 +325,9 @@ RXLIB   = ["rxlib/FSSAPI.rexx"]
 
 [tso.NJERECV.fixtures]
 TSOTEST = ["test/tso/njerecvl.rexx"]
+
+# FSSFSET of a short message, the messages a new FMTLIST list takes over and
+# the line colors after an insert (#751).
+[tso.FMTMSG.fixtures]
+TSOTEST = ["test/tso/fmtmsg.rexx"]
+RXLIB   = ["rxlib/FMTLIST.rexx", "rxlib/FSSAPI.rexx"]
