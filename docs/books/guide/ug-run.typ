@@ -119,14 +119,13 @@ DD statement #cmd("RXLIB"):
 /*
 ```
 
-// MEASURE-314: output of RX $VERSION from the 3.1.4 run.
 The step ends with condition code 0, and #cmd("SYSTSPRT") holds the command,
 the output of the exec and a last line #cmd("END"):
 
 ```
   RX $VERSION
-V3R1M3
-Version V3R1M3 Build Date 26. Dec 2026
+V3R1M4
+Version V3R1M4 Build Date 30. Dec 2026
 END
 ```
 
@@ -197,12 +196,11 @@ statement #cmd("RXRUN"), which here names a member of the sample library:
 //STDERR   DD SYSOUT=*
 ```
 
-// MEASURE-314: output of RX $VERSION from the 3.1.4 run.
 The step ends with condition code 0, and #cmd("STDOUT") holds
 
 ```
-V3R1M3
-Version V3R1M3 Build Date 26. Dec 2026
+V3R1M4
+Version V3R1M4 Build Date 30. Dec 2026
 ```
 
 The build date is that of your build. From release 3.2.0 the procedure is
