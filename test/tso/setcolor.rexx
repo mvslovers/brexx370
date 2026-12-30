@@ -20,6 +20,7 @@ call field  8,  'NUMF',  #num+#hi,              '123'
 call field  9,  'PADD',  #green,                'ADDPROT'
 call field 10,  'FREE',  #green,                'FREE'
 call field 11,  'HREP',  #uscore+#green,        'HILITE'
+call field 12,  'HOFF',  #uscore+#green,        'NOHILITE'
 
 /* the value as a number and as the names, as FMTLIST and FSSMENU do */
 'SET COLOR PNUM' #red
@@ -31,13 +32,15 @@ call field 11,  'HREP',  #uscore+#green,        'HILITE'
 'SET COLOR PADD #PROT#HI#RED'
 'SET COLOR FREE #RED'
 'SET COLOR HREP #REVERSE'
+/* X'F00000' is "no highlighting": it switches one off             */
+'SET COLOR HOFF' #red+15728640
 
 'SET CURSOR PNAM'
 'REFRESH'
 /* FSS keeps the highlighting, a test cannot see it on the screen:  */
 /* show the attribute of each field as FSS holds it                */
 'GET METRICS metrics FIELDS'
-names = 'PNUM PNAM NNUM NNAM HINUM NUMF PADD FREE HREP'
+names = 'PNUM PNAM NNUM NNAM HINUM NUMF PADD FREE HREP HOFF'
 do i = 1 to words(names)
    name = word(names, i)
    attr.name = word(metrics, wordpos(name, metrics) - 1)
@@ -85,12 +88,34 @@ do i = 1 to 5
 end
 buffer.0 = 5
 call fmtlist 5,,,,'test'
+peeks = getg('PEEKS')
+do i = 1 to words(peeks)
+   tag = word(peeks, i)
+   say 'PEEK' tag getg('PEEK.'tag)
+end
 say 'SETCOLOR LIST DONE'
 exit 0
 
 test_s:
 setcolor1 = 61952                     /* line area: red              */
 setcolor2 = 62976                     /* list line: yellow           */
+return 0
+
+test_h:                               /* with highlighting           */
+setcolor1 = 15921664                  /* line area: red, reverse     */
+setcolor2 = 16053760                  /* list line: yellow, uscore   */
+return 0
+
+/* PEEK tag n: keep the attributes of list row n under the tag      */
+test_primary: procedure
+parse arg command, operands
+if command <> 'PEEK' then return 8
+parse var operands tag row .
+address fss 'GET METRICS metrics FIELDS'
+area = word(metrics, wordpos('LINEA.'row, metrics) - 1)
+line = word(metrics, wordpos('_LIST.'row, metrics) - 1)
+call setg 'PEEKS', getg('PEEKS') tag
+call setg 'PEEK.'tag, 'AREA='area' LINE='line';'
 return 0
 
 field:

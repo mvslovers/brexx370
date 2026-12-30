@@ -88,6 +88,7 @@ local function normal(t)
   says(t, "ATTR PADD=62008;", "PADD gets #PROT and #HI")
   says(t, "ATTR FREE=61952;", "FREE")
   says(t, "ATTR HREP=15922176;", "HREP: #REVERSE replaces #USCORE, green stays")
+  says(t, "ATTR HOFF=15790592;", "HOFF: X'F00000' takes the highlighting off")
   says(t, "DATA PNUM=[KEEPNUM]", "PNUM unchanged")
   says(t, "DATA PNAM=[KEEPNAME]", "PNAM unchanged")
 end
@@ -135,6 +136,24 @@ local function protectedline(t, row, what)
   check(not inputfrom(tabstops(t), row, 8), what .. " is an input field")
 end
 
+-- the highlighting byte of an attribute, as FSS holds it: a terminal of
+-- a test does not show it
+local PLAIN, REVERSE, USCORE = "none", "reverse", "uscore"
+local hilite = { [0] = PLAIN, [0xF0] = PLAIN, [0xF2] = REVERSE,
+                 [0xF4] = USCORE }
+
+local function peeked(t, tag, area, line)
+  local a, l = t:text():match("PEEK " .. tag .. " AREA=(%d+) LINE=(%d+);")
+  if not a then
+    check(false, tag .. ": no attributes")
+    return
+  end
+  local got = hilite[math.floor(tonumber(a) / 65536)]
+  check(got == area, tag .. ": line area " .. tostring(got) .. ", not " .. area)
+  got = hilite[math.floor(tonumber(l) / 65536)]
+  check(got == line, tag .. ": list line " .. tostring(got) .. ", not " .. line)
+end
+
 local function list(t)
   run(t, "LIST")
   t:expect("ENTRY 05", { timeout = 30 })
@@ -165,8 +184,42 @@ local function list(t)
   color(t, entry, 8, "green", "list line after RESET")
   protectedline(t, entry, "list line after RESET")
 
+  -- in a list a color without highlighting means none (FMTLIST). The
+  -- list rows are counted from the one under the command line
+  local function command(s)
+    tabto(t, cmd)
+    t:type(s):enter()
+  end
+  local function linecommand(row, s)
+    tabto(t, row)
+    t:type(s):enter()
+  end
+  local function peek(tag, row) command("PEEK " .. tag .. " " .. (row - 1)) end
+
+  linecommand(entry, "h")
+  peek("HIGH", entry)
+  linecommand(entry, "s")
+  peek("PLAIN", entry)
+
+  -- the highlighted line moves, another one comes to its row
+  linecommand(entry, "h")
+  tabto(t, cmd)
+  t:type("1"):pf(8)
+  local moved = rowof(t, "ENTRY 03")
+  check(moved < entry, "the list did not scroll")
+  check(not t:screen()[entry]:find("ENTRY 03", 1, true), "ENTRY 03 did not move")
+  peek("OTHER", entry)
+  peek("MOVED", moved)
+  command("RESET")
+  peek("RESET", moved)
+
   t:pf(3)
   t:expect("SETCOLOR LIST DONE")
+  peeked(t, "HIGH", REVERSE, USCORE)
+  peeked(t, "PLAIN", PLAIN, PLAIN)
+  peeked(t, "OTHER", PLAIN, PLAIN)
+  peeked(t, "MOVED", REVERSE, USCORE)
+  peeked(t, "RESET", PLAIN, PLAIN)
 end
 
 return function(t)
