@@ -317,6 +317,12 @@ RXLIB   = ["rxlib/FSSAPI.rexx", "rxlib/FMTLIST.rexx", "rxlib/JESQUEUE.rexx"]
 TSOTEST = ["test/tso/sgsrv.rexx", "test/tso/sgcli.rexx"]
 RXLIB   = ["rxlib/STARGATE.rexx", "rxlib/TCPSF.rexx", "rxlib/FSSAPI.rexx"]
 
+# A STARGATE logon does not survive a restart of the server (#817): two
+# server runs in one exec, their clients in a job.
+[tso.SGAGAIN.fixtures]
+TSOTEST = ["test/tso/sgasrv.rexx", "test/tso/sgacli.rexx"]
+RXLIB   = ["rxlib/STARGATE.rexx", "rxlib/TCPSF.rexx", "rxlib/FSSAPI.rexx"]
+
 # SET COLOR keeps protection, non-display and highlighting (#748): normal
 # fields, static fields and the list lines of FMTLIST.
 [tso.SETCOLOR.fixtures]

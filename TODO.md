@@ -71,8 +71,8 @@ comes from mbt 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV
 stray bytes, numbers and `'00'X` in records written or passed on (#739), and
 the file closed and no storage kept (#740).
 
-**V3R1M4** (version 3.1.4) — open: the defect #817 (a logon can survive a
-restart of the `STARGATE` server in the same exec). Done: **#751**, `FSSFSET`
+**V3R1M4** (version 3.1.4) — done: **#817**, a `STARGATE` logon no longer
+survives a restart of the server in the same exec; **#751**, `FSSFSET`
 and `FMTLIST` keep their messages and an insert keeps the data colour of a
 moved line (the colours still follow the screen row, #808); **#752**, the
 built-in stop of a `STARGATE` server needs a logon (`/CANCEL` of `TCPSF` is
