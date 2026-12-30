@@ -72,7 +72,9 @@ stray bytes, numbers and `'00'X` in records written or passed on (#739), and
 the file closed and no storage kept (#740).
 
 **V3R1M4** (version 3.1.4) — open: the defects #741, #742, #744, #746, #747,
-#749 to #752 and #764. Done: **#743**, a blank concatenation with an empty
+#751, #752 and #764. Done: **#749**, an `EXIT` or error inside a procedure frees
+every level; **#750**, a cleared panel field that ends the input stream comes
+back empty; **#743**, a blank concatenation with an empty
 right part no longer writes past the string; **#745**, VSAMIO `WRITE` and
 `INSERT` from the data stack; **#748**, `SET COLOR` keeps protection,
 non-display and highlighting; **#779**, the cc370 pin raised to 1.6.6, because `ld370` up to 1.6.5
