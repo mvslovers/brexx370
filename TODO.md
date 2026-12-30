@@ -1,4 +1,4 @@
-# TODO — BREXX/370: 3.1.3 released, 3.1.4 open
+# TODO — BREXX/370: 3.1.4 being released
 
 **BREXX/370 3.0.0 is released** (tag `v3.0.0`, merge commit e29b733 on
 `master`, 2026-11-02; the milestone V3R0 and the release issue #446 are
@@ -22,8 +22,13 @@ one step), both explicit in `mbt.toml`.
 milestone V3R1M3, release issue #770):
 the `EXECIO` fixes (#739, #740), no new feature. It is the SMP function
 `TBRX313`, which deletes `TBRX312`, `TBRX311` and `TBRX310`, explicit in
-`mbt.toml`; the next minor (3.2.0) must name `TBRX313` in `delete`
-explicitly, and every older level it is to replace in one step.
+`mbt.toml`.
+**3.1.4 is being released** (patch release of 3.1.3; milestone V3R1M4,
+release issue #828): the fixes that were on `master` since `v3.1.3`, no new
+feature. It is the SMP function `TBRX314`, which deletes `TBRX313`,
+`TBRX312`, `TBRX311` and `TBRX310`, explicit in `mbt.toml`; the next minor
+(3.2.0) must name `TBRX314` in `delete` explicitly, and every older level it
+is to replace in one step.
 
 ## Milestones (GitHub is the source; state 2026-12-27)
 
@@ -90,8 +95,7 @@ with an empty right part no longer writes past the string; **#745**, VSAMIO
 `WRITE` and `INSERT` from the data stack; **#748**, `SET COLOR` keeps
 protection, non-display and highlighting; **#779**, the cc370 pin raised to
 1.6.6, because `ld370` up to 1.6.5 could leave a control section out of a load
-module (cc370#1052). The books still name cc370 1.6.5; they change with the
-manuals of the release. The books and the CHANGELOG
+module (cc370#1052). The books and the CHANGELOG
 describe the fixes above, and the Reference warns about `*` in `REMOVE` and
 `RENAME` (**#781**). Writing them showed that `SHUTD` cannot stop a
 `STARGATE` server (#826).
