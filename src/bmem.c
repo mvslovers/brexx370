@@ -121,6 +121,19 @@ currentTcb(void)
     return *(unsigned *) 0x21C;             /* PSATOLD */
 }
 
+/* libc370's malloc() reports a shortage by WTO and traceback before it
+ * returns NULL. A WTO needs storage of the system's own: where little of it
+ * was left, the step ended S80A, or S40D with the initiator drained, instead
+ * of error 61 (#804). __getm() says nothing; the block is free()'s, and the
+ * limit is malloc()'s. */
+#define HEAP_MAX (6 * 1024 * 1024)
+
+static void *
+quietAlloc(size_t size)
+{
+    return size > HEAP_MAX ? NULL : __getm(size);
+}
+
 static void
 poolPush(unsigned *hdr, unsigned cls)
 {
@@ -144,7 +157,7 @@ poolNewChunk(void)
         poolPush(poolCur, cls);
         poolCur += 2 + cls * (POOL_STEP / 4);
     }
-    chunk = malloc(POOL_CHUNK);
+    chunk = quietAlloc(POOL_CHUNK);
     if (chunk == NULL)
         return 0;
     chunk[0] = (unsigned) poolChunks;
@@ -290,8 +303,10 @@ malloc_or_die(size_t size, __unused char *desc)
     else if (_authorisedGranted)
         ptr = privAlloc(size);
     else
+        ptr = quietAlloc(size);
+#else
+    ptr = malloc(size);
 #endif
-        ptr = malloc(size);
     if (!ptr)
         memoryExhausted(ERR_MALLOC_FAILED);
 
@@ -317,22 +332,22 @@ realloc_or_die(void *ptr, size_t size)
         free_or_die(ptr);
         return new;
     }
-    if (_authorisedGranted) {
+    {
         size_t old = heapSize(ptr);
 
-        new = privAlloc(size);
+        new = _authorisedGranted ? privAlloc(size) : quietAlloc(size);
         if (!new)
             memoryExhausted(ERR_REALLOC_FAILED);
         if (ptr != NULL) {
             memcpy(new, ptr, old < size ? old : size);
             free(ptr);
         }
-        return new;
     }
-#endif
+#else
     new = realloc(ptr, size);
     if (!new)
         memoryExhausted(ERR_REALLOC_FAILED);
+#endif
 
     return new;
 }
