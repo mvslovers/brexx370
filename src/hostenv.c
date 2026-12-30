@@ -435,6 +435,7 @@ int __DYNREXX(RX_HOSTENV_PARAMS_PTR  pParms) {
 
 #define CP_NAM "CP "
 #define CP_LEN 3
+#define CP_CMD_MAX 132 /* CPCMND in asm/rxcpcmd.asm */
 
 int __COMMAND(__unused RX_ENVIRONMENT_BLK_PTR pEnvBlock, RX_HOSTENV_PARAMS_PTR  pParms) {
     int rc = 0;
@@ -460,13 +461,17 @@ int __COMMAND(__unused RX_ENVIRONMENT_BLK_PTR pEnvBlock, RX_HOSTENV_PARAMS_PTR  
             *pParms->cmdString = *pParms->cmdString + CP_LEN;
             *pParms->cmdLength = *pParms->cmdLength - CP_LEN;
 
-            // RXCPCMD starts with MODESET: S047 without the privilege (#368)
-            if (privTake(&taken) == 0) {
-                rc = systemCP(upt, ect, *pParms->cmdString, *pParms->cmdLength, NULL,0);
-                privKeyBack(taken);
-            } else
-                rc = HOSTENV_NOT_AUTH;
-            privDrop(taken);
+            if (*pParms->cmdLength > CP_CMD_MAX) {
+                rc = HOSTENV_CMD_TOO_LONG;
+            } else {
+                // RXCPCMD starts with MODESET: S047 without the privilege (#368)
+                if (privTake(&taken) == 0) {
+                    rc = systemCP(upt, ect, *pParms->cmdString, *pParms->cmdLength, NULL,0);
+                    privKeyBack(taken);
+                } else
+                    rc = HOSTENV_NOT_AUTH;
+                privDrop(taken);
+            }
         } else {
             rc = -3; // ONLY CP COMMANDS ARE SUPPORTED
         }
