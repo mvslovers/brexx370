@@ -1,5 +1,9 @@
 /* REXX - the end of an exec frees the storage of every level (#749)   */
 /* MVSTEST TSO                                                         */
+/* MVSTEST OWNJOB                                                      */
+/* A job of its own: the inner run takes the storage up to the limit,  */
+/* and in a long job the system's part of the private area grows with  */
+/* every step, until none is left for the system itself (S80A, #804).  */
 /* The outer exec starts a second BREXX with the TSO command BREXX.   */
 /* Its storage is taken from the same address space, so what it does   */
 /* not free is gone for the outer exec too, which asks TSTFREE for    */
