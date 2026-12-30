@@ -101,46 +101,55 @@ profiles of step 7, in any release; the #cmd("VOLUME") lines of step 3 on TK5
 accepted and the staging libraries are deleted by hand (step 10).
 
 *Release 3.1.4.* The package of release 3.1.4 (#cmd("TBRX314")) was built
-from its sources with CC/370 1.6.6 and installed in four ways, each time on a
+from its sources with CC/370 1.6.6 and installed in these ways, each time on a
 system started for the run and discarded after it:
 
-- on TK5 Update 6, over release 3.1.3 *accepted*, which itself had replaced
-  the release 3.1.0 of TK5 Update 6;
 - on TK5 Update 6, directly over release 3.1.0 *accepted*, as TK5 Update 6
   comes;
+- on TK5 Update 6, over release 3.1.3, over release 3.1.2 and over release
+  3.1.1, each *accepted*, which itself had replaced the release 3.1.0 of TK5
+  Update 6;
+- on TK5 Update 6, over release 3.1.2 *applied and not accepted*;
 - on MVS/CE 4.1.2, which comes with release 3.1.0 *accepted*, over that
-  release;
+  release and over release 3.1.3 *accepted*;
 - on MVS/CE 3.0.0, which has no release of version 3, a first installation
   (allocation job with the default volumes): allocation job, installation job
   and accept job ended with condition code 0.
 
-In all four the installation job and the accept job ran. The condition code of
-every step and the messages of the apply and the accept were read, the
+In all of them the installation job and the accept job ran. The condition code
+of every step and the messages of the apply and the accept were read, the
 #cmd("LIST") output of both zones after the apply and after the accept, the
 members of the libraries, the version line (step 9) in a batch job with a
-#cmd("STEPLIB"), and #cmd("RX $VERSION") under the terminal monitor program and
-in a batch step without TSO (@ug-run).
+#cmd("STEPLIB"), and #cmd("RX $VERSION") under the terminal monitor program. In
+the runs on TK5 over releases 3.1.0 and 3.1.3, on MVS/CE 4.1.2 directly over
+release 3.1.0 and on MVS/CE 3.0.0, #cmd("RX $VERSION") ran in a batch step
+without TSO as well (@ug-run).
 
 *The link list after an upgrade.* With the modules of this package, a batch
-step without a #cmd("STEPLIB") ran release 3.1.4 without an IPL after the
-upgrade directly over release 3.1.0, on TK5 Update 6 and on MVS/CE 4.1.2. On
-MVS/CE 4.1.2 the path 3.1.0, 3.1.3, 3.1.4 was run too: the step ended with
-abend S106, and with #cmd("BREXX.LINKLIB") compressed before the installation
-job it ran (@ug-install-upgrade). The other MVS/CE runs named in this chapter,
-those of releases 3.0 to 3.1.3, were made on MVS/CE 3.0.0.
+step without a #cmd("STEPLIB") ran release 3.1.4 without an IPL after each of
+the upgrades on TK5 Update 6 named above and after the upgrade directly over
+release 3.1.0 on MVS/CE 4.1.2. On MVS/CE 4.1.2 the path 3.1.0, 3.1.3, 3.1.4
+ended with abend S106, and with #cmd("BREXX.LINKLIB") compressed before the
+installation job it ran (@ug-install-upgrade). The other MVS/CE runs named in
+this chapter, those of releases 3.0 to 3.1.3, were made on MVS/CE 3.0.0.
 
-#cmd("RESTORE") of the function (step 10) was run twice. After the first
-installation on MVS/CE it ended with condition code 0, and the installation job
-and the accept job ran again afterwards. On TK5 Update 6, after the upgrade
-over release 3.1.0, SMP refused it with condition code 12.
+*The usermod ZMG0001* stayed applied in the upgrades on TK5 Update 6 and in the
+one over release 3.1.3 on MVS/CE 4.1.2. Afterwards #cmd("%$VERSION") and
+#cmd("$VERSION"), entered under the terminal monitor program, ran the exec with
+release 3.1.4.
 
-*Not run with release 3.1.4:* an upgrade over release 3.1.2 or 3.1.1; an
-upgrade over a release that is applied and not accepted; a clean installation
-on TK5, and with it the allocation job with the volumes of TK5 (step 1);
-#cmd("RESTORE") after the upgrade over release 3.1.3 and after the upgrade on
-MVS/CE; the link list entries of step 5 with an IPL; the usermod ZMG0001;
-putting back a copy of a system after an upgrade; and a system with release
-3.0.0, which installs release 3.1.0 first.
+#cmd("RESTORE") of the function (step 10) was run after the first installation
+on MVS/CE: it ended with condition code 0, and the installation job and the
+accept job ran again afterwards. On TK5 Update 6 it was run after the upgrades
+over release 3.1.0 accepted, over release 3.1.3 accepted and over release 3.1.2
+applied and not accepted: SMP refused it each time with condition code 12.
+
+*Not run with release 3.1.4:* a clean installation on TK5, and with it the
+allocation job with the volumes of TK5 (step 1); an upgrade over a release
+3.1.3, 3.1.1 or 3.1.0 that is applied and not accepted; #cmd("RESTORE") after
+an upgrade on MVS/CE; the link list entries of step 5 with an IPL; putting back
+a copy of a system after an upgrade; and a system with release 3.0.0, which
+installs release 3.1.0 first.
 
 *Release 3.1.3.* The package of release 3.1.3 (#cmd("TBRX313")) was
 installed on TK5 over release 3.1.2 (accepted, and applied but not accepted),
@@ -272,7 +281,7 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   that has no release of version 3 installed the whole job ends with
   condition code 0. Over an accepted release 3.1.3, 3.1.2, 3.1.1 or 3.1.0 it
   ends with condition code 4, and over one that is applied and not accepted
-  the run of release 3.1.3 over release 3.1.2 ended with condition code 0, as
+  the run over release 3.1.2 ended with condition code 0, as
   described under _Upgrading from Release 3.1.1 to 3.1.3_ and
   _Upgrading from Release 3.1.0_. The job does not accept the function and does
   not delete the staging libraries: the accept is the last step of this
@@ -412,9 +421,12 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   #cmd("LIST CDS SYSMOD(TBRX314)") then no longer found the function. The
   entries of the four functions that #cmd("TBRX314") deletes stay in the CDS,
   with their #cmd("DELBY = TBRX314"). Afterwards you can submit the
-  installation job again (step 3). With release 3.1.0, the accept job,
-  submitted after the #cmd("RESTORE"), ended with condition code 8 in the step
-  #cmd("NOTAPPL"), as above, and left the staging libraries in place. A #cmd("RESTORE") in a step
+  installation job again (step 3). With releases 3.1.0 and 3.1.4, the accept
+  job, submitted after the #cmd("RESTORE"), ended with condition code 8 in the
+  step #cmd("NOTAPPL"), as above, and left the staging libraries in place. A
+  #cmd("RESTORE") after a first installation can run for a long time: in a run
+  with release 3.1.4 on MVS/CE 3.0.0, in a container, it took about ten
+  minutes. Wait for the job to end. A #cmd("RESTORE") in a step
   without the DD statements, run with release 3.1.0, ended with condition
   code 12 and
   #cmd("HMA2832 ** RXLIB DDCARD MISSING FOR ELEMENT") with the element name
@@ -437,9 +449,8 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   The refused #cmd("RESTORE") changes nothing: #cmd("TBRX314") stays
   #cmd("REC APP"), the libraries keep their members, and the accept job,
   submitted afterwards, ended with condition code 0.
-  This was run with release 3.1.4 over release 3.1.0 accepted, and with
-  release 3.1.3 over release 3.1.0 accepted and over release 3.1.2 applied and
-  not accepted.
+  This was run with release 3.1.4 over releases 3.1.0 and 3.1.3 accepted and
+  over release 3.1.2 applied and not accepted.
 
   *If you never accept*, or if you have restored and do not install again,
   the staging libraries stay. Delete them yourself with IDCAMS, with the
@@ -474,10 +485,10 @@ comes with it too: integer products below -2147483648 are right. The upgrade
 is the way from a release that SMP has recorded: #cmd("LIST CDS
 SYSMOD(TBRX313)"), #cmd("LIST CDS SYSMOD(TBRX312)") or #cmd("LIST CDS
 SYSMOD(TBRX311)") shows the function.
-The upgrade to release 3.1.4 was run on TK5 over an *accepted* release
-3.1.3. Over an *accepted* release 3.1.2, over an *accepted* release 3.1.1 and
-over a release 3.1.2 that was *applied and not accepted*, it was run with
-release 3.1.3 (_What has been run_ above).
+The upgrade to release 3.1.4 was run on TK5 over an *accepted* release 3.1.3,
+3.1.2 and 3.1.1 and over a release 3.1.2 that was *applied and not accepted*,
+and on MVS/CE 4.1.2 over an *accepted* release 3.1.3 (_What has been run_
+above).
 
 #idx("backup", "before an upgrade")
 #note[*An upgrade has no way back through SMP*, not even before the accept:
@@ -507,8 +518,8 @@ The upgrade differs from the installation above in these places:
   accept.
 
   *Over a release that is applied and not accepted* the job ended with
-  condition code 0, and the listing had no #cmd("HMA2461"). This was run with
-  release 3.1.3, over release 3.1.2.
+  condition code 0, and the listing had no #cmd("HMA2461"). This was run over
+  release 3.1.2.
 + *The accept ends with condition code 0.* It accepts #cmd("TBRX314") and
   deletes the staging libraries, as step 10 describes.
 
@@ -547,14 +558,17 @@ What was run with the modules of release 3.1.4, each time without a
   #table(columns: (1.3in, 1.6in, 1.5in, 1fr),
     [System], [Way to release 3.1.4], [Library after the apply], [A step ran],
     [TK5 Update 6], [directly over 3.1.0], [65 % of one extent], [yes],
+    [TK5 Update 6], [3.1.0, a later 3.1.x, compress, 3.1.4], [65 % of one extent], [yes],
+    [TK5 Update 6], [3.1.0, 3.1.2, 3.1.4], [97 % of one extent], [yes],
     [MVS/CE 4.1.2], [directly over 3.1.0], [99 % of one extent], [yes],
     [MVS/CE 4.1.2], [3.1.0, 3.1.3, 3.1.4], [three extents], [no, S106],
     [MVS/CE 4.1.2], [3.1.0, 3.1.3, compress, 3.1.4], [99 % of one extent], [yes],
   )
 ]
 
-In these runs the compress was made on MVS/CE 4.1.2 only. There the same job
-also put the system with three extents right: after the compress, the step ran
+The compress job ended with condition code 0 on TK5 Update 6 and on MVS/CE
+4.1.2. On MVS/CE 4.1.2 the same job also put the system with three extents
+right: after the compress, the step ran
 release 3.1.4 again, without an IPL.
 
 No IPL is needed only as long as no module of BREXX/370 is named in the resident
@@ -570,14 +584,14 @@ of the new ones. The messages
 (#cmd("COPY SUCCESSFUL - MAC=")) come in these numbers:
 
 #tab(caption: [Messages of the APPLY step by the release the system had])[
-  #table(columns: (1.6in, 0.5in, 0.7in, 1.15in, 0.65in, 0.65in, 0.65in),
-    [System before the upgrade], [Run with], [APPLY], [#cmd("HMA2461")],
+  #table(columns: (1.95in, 0.7in, 1.45in, 0.7in, 0.7in, 0.7in),
+    [System before the upgrade], [APPLY], [#cmd("HMA2461")],
       [#cmd("HMA2240")], [#cmd("HMA2380")], [#cmd("HMA4090")],
-    [release 3.1.3 accepted], [3.1.4], [4], [one, for #cmd("TBRX313")], [236], [4], [232],
-    [release 3.1.2 accepted], [3.1.3], [4], [one, for #cmd("TBRX312")], [236], [4], [232],
-    [release 3.1.2 applied, not accepted], [3.1.3], [0], [none], [236], [4], [232],
-    [release 3.1.1 accepted], [3.1.3], [4], [one, for #cmd("TBRX311")], [236], [4], [232],
-    [release 3.1.0 accepted], [3.1.4], [4], [one, for #cmd("TBRX310")], [235], [4], [232],
+    [release 3.1.3 accepted], [4], [one, for #cmd("TBRX313")], [236], [4], [232],
+    [release 3.1.2 accepted], [4], [one, for #cmd("TBRX312")], [236], [4], [232],
+    [release 3.1.2 applied, not accepted], [0], [none], [236], [4], [232],
+    [release 3.1.1 accepted], [4], [one, for #cmd("TBRX311")], [236], [4], [232],
+    [release 3.1.0 accepted], [4], [one, for #cmd("TBRX310")], [235], [4], [232],
   )
 ]
 
