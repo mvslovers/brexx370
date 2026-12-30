@@ -457,23 +457,21 @@ int __COMMAND(__unused RX_ENVIRONMENT_BLK_PTR pEnvBlock, RX_HOSTENV_PARAMS_PTR  
         upt  = cppl[1];
         ect  = cppl[3];
 
-        if(strncasecmp(*pParms->cmdString, CP_NAM, CP_LEN) == 0) {
+        if (strncasecmp(*pParms->cmdString, CP_NAM, CP_LEN) != 0) {
+            rc = -3; // ONLY CP COMMANDS ARE SUPPORTED
+        } else if (*pParms->cmdLength - CP_LEN > CP_CMD_MAX) {
+            rc = HOSTENV_CMD_TOO_LONG;
+        } else {
             *pParms->cmdString = *pParms->cmdString + CP_LEN;
             *pParms->cmdLength = *pParms->cmdLength - CP_LEN;
 
-            if (*pParms->cmdLength > CP_CMD_MAX) {
-                rc = HOSTENV_CMD_TOO_LONG;
-            } else {
-                // RXCPCMD starts with MODESET: S047 without the privilege (#368)
-                if (privTake(&taken) == 0) {
-                    rc = systemCP(upt, ect, *pParms->cmdString, *pParms->cmdLength, NULL,0);
-                    privKeyBack(taken);
-                } else
-                    rc = HOSTENV_NOT_AUTH;
-                privDrop(taken);
-            }
-        } else {
-            rc = -3; // ONLY CP COMMANDS ARE SUPPORTED
+            // RXCPCMD starts with MODESET: S047 without the privilege (#368)
+            if (privTake(&taken) == 0) {
+                rc = systemCP(upt, ect, *pParms->cmdString, *pParms->cmdLength, NULL,0);
+                privKeyBack(taken);
+            } else
+                rc = HOSTENV_NOT_AUTH;
+            privDrop(taken);
         }
     }
 
