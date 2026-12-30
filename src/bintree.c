@@ -418,36 +418,28 @@ int __CDECL
 BinStemCount(PLstr misuse,PBinLeaf leaf,PLstr stem)
 {   // misuse is ARGR, which doesn't need to be allocated, we use it to have a temporary field
     PBinLeaf ptr;
-    int i = 0,j=0, count=0, done=0 ,multistem=0;
+    int i = 0, count=0, done=0 ,multistem=0;
+    size_t head;
 
     Variable *vars = NULL;
 
     if (leaf == NULL) return 0;
 
-  // Analyse Stem Name
+  // Analyse Stem Name: it ends at the first period
     for (i = 0; (size_t) i < LLEN(*stem); i++) {
-        LSTR(*misuse)[i]=LSTR(*stem)[i];
         if (LSTR(*stem)[i] == '.') break;
     }
-    LLEN(*misuse)=i+1;
+    head=i+1;
   // a simple stem has format stem.number
-    if (LLEN(*misuse)==LLEN(*stem)) multistem=0;
   // if it consists of several parts it's a multi stem, format stem.sub1.sub2.number
-       else { // strip of the first stem part, as this is not shown in the subsequent sub-elements of the tree name
-           multistem=1;
-           for (i = i+1,j=0; (size_t) i < LLEN(*stem); i++,j++) {
-               LSTR(*stem)[j] = LSTR(*stem)[i];
-           }
-           LSTR(*stem)[j]='\0';
-           LLEN(*stem)=j;
-        }
+    if (head!=LLEN(*stem)) multistem=1;
 
   // Reach leftmost node
     ptr = BinMin(leaf);
   // Step 1: find the stem name in the variable tree
     while (ptr != NULL) {
         vars = (Variable *)ptr->value;
-        if (vars->stem) if (strncasecmp(LSTR(*misuse), LSTR(ptr->key),LLEN(*misuse))==0) {
+        if (vars->stem) if (strncasecmp(LSTR(*stem), LSTR(ptr->key),head)==0) {
            done=1;
            break;
         }
@@ -469,14 +461,18 @@ BinStemCount(PLstr misuse,PBinLeaf leaf,PLstr stem)
     }
   // Step 2b: run through all sub-elements of the multi stem, locate all numeric sub stem names
     if (multistem==1) {  // is it a multi level stem a.b.number
+       Lstr tail;   // the sub-elements are keyed without the first stem part
+       LINITSTR(tail);
+       Lsubstr(&tail, stem, head + 1, -1, ' ');
        while (ptr != NULL) {
-          if (Lpos(stem, &ptr->key, 1) == 0) goto nextStem;
-          Lsubstr(misuse, &ptr->key, LLEN(*stem) + 1, -1, ' ');
+          if (Lpos(&tail, &ptr->key, 1) == 0) goto nextStem;
+          Lsubstr(misuse, &ptr->key, LLEN(tail) + 1, -1, ' ');
           for (i = 0; (size_t) i < LLEN(*misuse); i++) if (LSTR(*misuse)[i] == '.') goto nextStem;
           if (_Lisnum(misuse) == LINTEGER_TY) if (lLastScannedNumber > count) count = lLastScannedNumber;
         nextStem:
           ptr = BinSuccessor(ptr);
        }
+       LFREESTR(tail);
     }
     return count;
   } /* BinStemCount */
@@ -571,6 +567,7 @@ int _RemoveDot(const PLstr to, const PLstr from) {
     int slen,ki;
     L2STR(from);
     slen=LLEN(*from);
+    Lfx(to, slen);
     for (ki = 0 ; ki < slen; ki++) {
         if (LSTR(*from)[ki] !='.') LSTR(*to)[ki] = LSTR(*from)[ki];
            else LSTR(*to)[ki] =' ';
@@ -580,6 +577,7 @@ int _RemoveDot(const PLstr to, const PLstr from) {
         if (LSTR(*to)[ki] !=' ') break;
     }
     LLEN(*to) = ki+1;
+    LASCIIZ(*to);      /* callers read it as a C string */
     return ki+1;
 }
 
@@ -668,6 +666,14 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
     int words=0;
     int stemfilter=0, found=0,vlen=0;
     Lstr stkey, filter1,filter2,filter3, filter4, filter5;
+    Lstr out;       /* result can be the value of one of the listed variables */
+
+    if (leaf == NULL) {
+       Lscpy(result, "");
+       return 0;
+    }
+
+    LINITSTR(out);
     LINITSTR(stkey);
     LINITSTR(filter1);
     LINITSTR(filter2);
@@ -682,9 +688,6 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
     Lfx(&filter4, 64);
     Lfx(&filter5, 64);
 
-    if (leaf == NULL) {
-       return 0;
-    }
     // Reach leftmost node
     ptr = BinMin(leaf);
 
@@ -693,6 +696,7 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
         words=Lwords(filter);
         if (words>=1) {
             if (words >= 1) Lword(&filter1, filter, 1);
+            LASCIIZ(filter1);
             if (words >= 2) {
                 Lword(&filter2, filter, 2);
                 stemfilter = 1;
@@ -709,7 +713,7 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
     }
 
     // One by one print successors
-    Lscpy(result, "");
+    Lscpy(&out, "");
     while (ptr != NULL)
     {
         if (filter != NULL && LLEN(filter1)>0) {
@@ -731,18 +735,18 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
         if (var->stem) {
             /* the elements listed count for VLIST.0 too (#386) */
             PLstr name = (mode == 3) ? asclause : &ptr->key;
-            found += BinVarDumpV(result,name,var->stem->parent,&filter2,&filter3,&filter4,&filter5,mode);
+            found += BinVarDumpV(&out,name,var->stem->parent,&filter2,&filter3,&filter4,&filter5,mode);
         } else if (stemfilter==0) {
-            Lcat(result, LSTR(ptr->key));
+            Lcat(&out, LSTR(ptr->key));
             if (mode==1) {
                 L2STR((PLstr) ptr->value);
-                Lcat(result, "=\"");
+                Lcat(&out, "=\"");
                 vlen=LLEN(*(PLstr) ptr->value);
                 LSTR(*(PLstr)ptr->value)[vlen]='\0';
-                Lcat(result, LSTR(*(PLstr) ptr->value));
-                Lcat(result, "\"\n");
+                Lcat(&out, LSTR(*(PLstr) ptr->value));
+                Lcat(&out, "\"\n");
             } else {
-                Lcat(result, "\n");
+                Lcat(&out, "\n");
             }
             found=found+1;
         }
@@ -754,5 +758,8 @@ BinVarDump(PLstr result, PBinLeaf leaf, PLstr filter, int mode, PLstr asclause)
     LFREESTR(filter4);
     LFREESTR(filter5);
     LFREESTR(stkey);
+    /* hand the listing over, not a copy of it */
+    LFREESTR(*result);
+    LMOVESTR(*result, out);
     return found;
 } /* BinVarDump */

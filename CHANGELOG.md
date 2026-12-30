@@ -12,6 +12,16 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 - A `STARGATE` server had a built-in way to stop it that worked without a
   logon. It needs a logon now (#752).
+- `VARDUMP` abended with S0C4 or S0C1 as soon as a few variables existed, and
+  `STEMPUT`, which uses it, did too (#741).
+- `ADDR('')` abended with S0C4; it returns -1 again, as in 2.5.3. A variable
+  name with several hundred periods, passed to `VALUE()` or built from a long
+  value, abended too (#742).
+- `VLIST` with a pattern of one part could also list variables that do not
+  match it. `VLIST` with a very long stem tail or name, and `STEMHI` with a
+  long stem name, abended. `x = VLIST('')` abended when `x` was one of the
+  variables listed. `VLIST` in a routine without variables lost about 700 bytes
+  of storage on each call (#744).
 - `VSAMIO WRITE` and `INSERT` that took the record from an empty data stack
   wrote unrelated storage into the data set, and `WRITE` could return 0. The
   same happened with an empty record, from the stack or from a variable named
@@ -54,6 +64,12 @@ modules of release 3.1.3 were checked and are complete (#779).
   happened in. The variables of every caller stayed allocated until the TSO
   session or the job step ended, for example 16 KB at a depth of 20 with a
   500-byte variable on each level. All levels are freed now (#749).
+- `SUBMIT('*')` could append unrelated bytes to a JCL line from the data
+  stack that was shorter than 80 characters, which can turn a good job into a
+  JCL error. A number that was the result of a calculation was not submitted
+  as its digits, from the stack and from a stem, and often arrived as an
+  empty line. A line with `'00'X` in it was cut there. Every line now arrives
+  as it is, padded with blanks to 80 (#764).
 
 ## 3.1.3 (2026-12-26)
 
