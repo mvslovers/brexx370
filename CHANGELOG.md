@@ -62,6 +62,12 @@ modules of release 3.1.3 were checked and are complete (#779).
   happened in. The variables of every caller stayed allocated until the TSO
   session or the job step ended, for example 16 KB at a depth of 20 with a
   500-byte variable on each level. All levels are freed now (#749).
+- `SUBMIT('*')` could append unrelated bytes to a JCL line from the data
+  stack that was shorter than 80 characters, which can turn a good job into a
+  JCL error. A number that was the result of a calculation was not submitted
+  as its digits, from the stack and from a stem, and often arrived as an
+  empty line. A line with `'00'X` in it was cut there. Every line now arrives
+  as it is, padded with blanks to 80 (#764).
 
 ## 3.1.3 (2026-12-26)
 

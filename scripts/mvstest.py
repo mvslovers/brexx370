@@ -40,6 +40,11 @@ deletes the cluster again. One that says "MVSTEST OWNJOB" runs in a second
 job (BRXTESTO, spool in build/mvstest-own.spool) after the first: a test
 that takes the whole private area leaves the system none in a long job.
 
+A test that submits jobs of its own says "MVSTEST SUBJOB x y": each letter
+names a job, the userid (cut to 7) plus that letter. After the job of the
+suite, the newest such job of the run must have ended its step CHECK with
+RC 0; it counts like a step.
+
 A step also fails when BREXX's ESTAE caught an abend in it (message
 BRX0003E in the step's output): the step RC of such a step can be 0, as the
 RC of a TSO step is that of its last command. A test that abends on purpose
@@ -55,6 +60,7 @@ import argparse
 import os
 import re
 import sys
+import time
 import tomllib
 from pathlib import Path
 
@@ -394,6 +400,46 @@ def _systsin_before(text):
     return re.findall(r"MVSTEST\s+SYSTSIN-BEFORE (.*?)\s*\*/", text)
 
 
+def _subjobs(text):
+    """The jobs a test submits itself, whose result counts, by the letter
+    behind the userid: /* MVSTEST SUBJOB x y */"""
+    letters = []
+    for found in re.findall(r"MVSTEST\s+SUBJOB\s+(.*?)\s*\*/", text):
+        letters += found.upper().split()
+    return letters
+
+
+def _job_number(jobid):
+    return int(re.sub(r"\D", "", jobid) or 0)
+
+
+def _newest_job(listing, name, after):
+    """The jobid of the newest job "name" that came after job "after", or
+    None. An older one of that name is left from an earlier run."""
+    found = [j["jobid"] for j in listing
+             if j.get("jobname") == name
+             and _job_number(j.get("jobid", "")) > _job_number(after)]
+    return max(found, key=_job_number, default=None)
+
+
+def _subjob_result(client, name, after, timeout):
+    """(passed, text) for a job a test submitted: the RC of its step CHECK"""
+    for attempt in range(10):   # the internal reader is not instantaneous
+        jobid = _newest_job(client.list_jobs(name), name, after)
+        if jobid:
+            break
+        time.sleep(3)
+    else:
+        return False, "NOT SUBMITTED"
+    result = client.wait_job(name, jobid, timeout=timeout)
+    if result.status == "TIMEOUT":
+        return False, f"NOT ENDED ({jobid})"
+    rc = _step_rc(result.spool, name, "CHECK")
+    if rc == "NO RC":
+        rc = result.status
+    return rc == "RC 0", f"{rc} ({jobid})"
+
+
 def _own_job(text):
     """A test that must not share a job with the others says so:
     /* MVSTEST OWNJOB */. A long job leaves less private area for the
@@ -506,6 +552,7 @@ def _run(args, project, target, client, linklib, testlib, rxlib, testseq,
     own_job = []
     tso = {}
     vsam = set()
+    subjobs = {}
     for f in tests:
         member = f.stem.upper()
         text = f.read_text()
@@ -526,6 +573,8 @@ def _run(args, project, target, client, linklib, testlib, rxlib, testseq,
             tso[member] = (_systsin(text), _systsin_before(text))
         if _vsam(text):
             vsam.add(member)
+        subjobs[member] = [(target.user[:7] + letter).upper()
+                           for letter in _subjobs(text)]
     _log(f"uploaded {len(steps)} exec(s)")
 
     if vsam and not target.volume:
@@ -539,7 +588,7 @@ def _run(args, project, target, client, linklib, testlib, rxlib, testseq,
             continue
         f, t = _submit(args, target, client, name, job_steps, spool_name,
                        expected, abends, vsam, cluster, linklib, testlib,
-                       rxlib, testmods, by_dsn, full_dd, tso)
+                       rxlib, testmods, by_dsn, full_dd, tso, subjobs)
         failed += f
         total += t
     _log(f"{total - failed}/{total} step(s) passed")
@@ -548,7 +597,7 @@ def _run(args, project, target, client, linklib, testlib, rxlib, testseq,
 
 def _submit(args, target, client, jobname, steps, spool_name, expected, abends,
             vsam, cluster, linklib, testlib, rxlib, testmods, by_dsn, full_dd,
-            tso):
+            tso, subjobs):
     """Submit one job, print its steps; returns (failed, total)"""
     jcl = _job(jobname, steps, linklib, testlib, rxlib,
                target.jobclass, target.msgclass, dump=args.dump,
@@ -586,6 +635,13 @@ def _submit(args, target, client, jobname, steps, spool_name, expected, abends,
         total += 1
         failed += 1
         print(f"  {'(job)':<8} {line} FAIL")
+    for step in steps:
+        for name in subjobs.get(step, []):
+            ok, shown = _subjob_result(client, name, result.jobid,
+                                       args.timeout)
+            total += 1
+            failed += not ok
+            print(f"  {name:<8} {shown:<14} {'PASS' if ok else 'FAIL'}")
     # the IDCAMS steps around a VSAM test: a cluster that could not be
     # defined or deleted fails the run, not only the test
     for member in sorted(vsam & set(steps)):

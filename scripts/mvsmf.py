@@ -135,7 +135,7 @@ class Client:
     def _request(self, method, path, body=None,
                  content_type="application/json", accept="application/json",
                  extra_headers=None, timeout=30):
-        url = self._base + urllib.parse.quote(path, safe="/?=&()")
+        url = self._base + urllib.parse.quote(path, safe="/?=&()*")
         req = urllib.request.Request(url, method=method)
         req.add_header("Cookie", f"LtpaToken2={self._token}")
         req.add_header("Accept", accept)
@@ -186,6 +186,16 @@ class Client:
         resp = json.loads(raw)
         jobname = resp.get("jobname", "UNKNOWN")
         jobid = resp.get("jobid", "UNKNOWN")
+        return self.wait_job(jobname, jobid, timeout, jes_only)
+
+    def list_jobs(self, jobname):
+        """The jobs of that name, of any owner: a job from the internal
+        reader has none."""
+        data = self._json("GET", f"/restjobs/jobs?owner=*&prefix={jobname}")
+        return data if isinstance(data, list) else data.get("items", [])
+
+    def wait_job(self, jobname, jobid, timeout=120, jes_only=False):
+        """Wait for a job's output; status "TIMEOUT" when it does not end."""
         backoff, i, elapsed = [1, 2, 3, 5], 0, 0
         while elapsed < timeout:
             delay = backoff[min(i, len(backoff) - 1)]

@@ -62,6 +62,12 @@ history, the `mvstest.py` directives and the measured facts about the stands.
   job, and a step DD that could not be read fails its step (an abend in it
   would go unseen).
   `scripts/test_mvstest.py` tests the judgement (CI, `build.yml`).
+  `MVSTEST SUBJOB x y` is for a test that submits jobs of its own
+  (`submitq.rexx`, #764): each letter names a job, the userid (cut to 7)
+  plus that letter, and after the suite's job the newest such job of the
+  run must have ended its step `CHECK` with RC 0. A job from the internal
+  reader runs as RAKF's default user (`PROD`): it can read the suite's
+  data sets but cannot create one, so it reports by its return code.
   `MVSTEST RXLIB name ...`
   uploads those `rxlib/` members into `…BREXX370.RXLIBX`, concatenated
   behind the step's RXLIB, which keeps RTEST alone (`rxlibfix.rexx`).

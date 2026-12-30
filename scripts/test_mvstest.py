@@ -5,6 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mvsmf  # noqa: E402
 import mvstest as mt  # noqa: E402
 
 # What BREXX's ESTAE writes (src/brexx.c), as it reads back from the spool
@@ -116,6 +117,54 @@ class Verdict(unittest.TestCase):
 
     def test_unreadable_output_fails(self):
         self.assertFalse(mt._verdict("RC 0", 0, [], set(), True)[0])
+
+
+class Jobs:
+    """A client that knows the jobs of one listing and their spool"""
+
+    def __init__(self, listing, spool="", status="CC"):
+        self.listing, self.spool, self.status = listing, spool, status
+
+    def list_jobs(self, jobname):
+        return self.listing
+
+    def wait_job(self, jobname, jobid, timeout=120):
+        return mvsmf.JobResult(jobid, jobname, 0, self.status, self.spool)
+
+
+def _listed(name, number):
+    return {"jobname": name, "jobid": f"JOB{number:05d}"}
+
+
+class SubJobs(unittest.TestCase):
+    def test_directive(self):
+        self.assertEqual(mt._subjobs("/* MVSTEST SUBJOB q s */"), ["Q", "S"])
+        self.assertEqual(mt._subjobs("/* MVSTEST TSO */"), [])
+
+    def test_only_a_job_after_the_suite_counts(self):
+        listing = [_listed("IBMUSERQ", 3), _listed("IBMUSERQ", 9),
+                   _listed("IBMUSERQ", 7), _listed("IBMUSERS", 12)]
+        self.assertEqual(mt._newest_job(listing, "IBMUSERQ", "JOB00005"),
+                         "JOB00009")
+        self.assertIsNone(mt._newest_job(listing, "IBMUSERQ", "JOB00009"))
+
+    def test_rc_of_step_check(self):
+        spool = ("IEF142I IBMUSERQ CHECK - STEP WAS EXECUTED - "
+                 "COND CODE 0000\n")
+        client = Jobs([_listed("IBMUSERQ", 6)], spool)
+        self.assertEqual(
+            mt._subjob_result(client, "IBMUSERQ", "JOB00005", 1),
+            (True, "RC 0 (JOB00006)"))
+        client.spool = spool.replace("0000", "0008")
+        self.assertEqual(
+            mt._subjob_result(client, "IBMUSERQ", "JOB00005", 1),
+            (False, "RC 8 (JOB00006)"))
+
+    def test_job_without_a_step_fails(self):
+        client = Jobs([_listed("IBMUSERQ", 6)], status="JCL ERROR")
+        self.assertEqual(
+            mt._subjob_result(client, "IBMUSERQ", "JOB00005", 1),
+            (False, "JCL ERROR (JOB00006)"))
 
 
 class StepTime(unittest.TestCase):

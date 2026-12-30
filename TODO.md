@@ -71,8 +71,10 @@ comes from mbt 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV
 stray bytes, numbers and `'00'X` in records written or passed on (#739), and
 the file closed and no storage kept (#740).
 
-**V3R1M4** (version 3.1.4) — open: the defects #746, #747, #751, #752, #764
-and #804 (out of memory under TSO can end with S80A). Done: **#741**, `VARDUMP`
+**V3R1M4** (version 3.1.4) — open: the defects #746, #747, #751, #752 and
+#804 (out of memory under TSO can end with S80A). Done: **#764**, `SUBMIT`
+writes each line from the stack, a stem, an array or a list by its length
+(`test/submitq.rexx`); **#741**, `VARDUMP`
 no longer abends; **#742**, an empty variable name and names with very many
 periods; **#744**, `VLIST` and `STEMHI` without unchecked buffers or a storage
 leak; **#749**, an `EXIT` or error inside a procedure frees
