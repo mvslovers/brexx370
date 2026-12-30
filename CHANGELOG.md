@@ -10,6 +10,8 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- A `STARGATE` server had a built-in way to stop it that worked without a
+  logon. It needs a logon now (#752).
 - An exec that ran out of memory could end with abend S80A, or with S40D and a
   drained initiator, instead of error 60 or 61: an `Out of memory` message and
   a trace were written to the job log first, and the system could have no

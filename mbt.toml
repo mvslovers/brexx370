@@ -311,6 +311,12 @@ size = "80x24"
 TSOTEST = ["samples/JESQUEUE.rexx"]
 RXLIB   = ["rxlib/FSSAPI.rexx", "rxlib/FMTLIST.rexx", "rxlib/JESQUEUE.rexx"]
 
+# The text that stops a STARGATE server needs a logon (#752): the server in
+# the TSO session, its clients in a job.
+[tso.SGSTOP.fixtures]
+TSOTEST = ["test/tso/sgsrv.rexx", "test/tso/sgcli.rexx"]
+RXLIB   = ["rxlib/STARGATE.rexx", "rxlib/TCPSF.rexx", "rxlib/FSSAPI.rexx"]
+
 # SET COLOR keeps protection, non-display and highlighting (#748): normal
 # fields, static fields and the list lines of FMTLIST.
 [tso.SETCOLOR.fixtures]
