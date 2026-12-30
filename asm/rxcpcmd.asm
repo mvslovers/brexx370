@@ -173,6 +173,7 @@ TSOGET   ST    RE,SAVE01                                                00016415
 *                                                                       00017300
          LTR   R6,R6          IS LENGTH ZERO                            00017414
          BNP   DEFAULTC       NO COMMAND SPECIFIED                      00017514
+         BCTR  R6,0           LENGTH - 1, FOR EX AND AS OFFSET          00017550
          EX    R6,MVCCMD      MOVE CP COMMAND TO OUR STORAGE            00017614
 * ... STRIP OFF TRAILING BLANKS, RE-CALCULATE DATA LENGTH               00017733
 NXTBYTE  LA    R2,CPCMND(R6)  STRIP OFF TRAILING BLANKS                 00017814
@@ -181,7 +182,9 @@ NXTBYTE  LA    R2,CPCMND(R6)  STRIP OFF TRAILING BLANKS                 00017814
          CLI   0(R2),X'00'                                              00018121
          BNE   TSORET                                                   00018234
          MVI   0(R2),C' '                                               00018324
-NXTCHAR  BCT   R6,NXTBYTE                                               00018421
+NXTCHAR  BCTR  R6,0           OFFSET 0 IS TO BE LOOKED AT TOO           00018421
+         LTR   R6,R6                                                    00018450
+         BNM   NXTBYTE                                                  00018480
 * ... LENGTH HAS BECOME ZERO, USE DEFAULT                               00018533
 DEFAULTC MVC   CPCMND(5),=C'Q T'   DEFAULT COMMAND                      00018620
          LA    R6,2           LENGTH OF DEFAULT - 1                     00018714
