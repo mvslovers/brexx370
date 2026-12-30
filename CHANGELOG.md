@@ -12,6 +12,11 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 - A `STARGATE` server had a built-in way to stop it that worked without a
   logon. It needs a logon now (#752).
+- An exec that ran out of memory could end with abend S80A, or with S40D and a
+  drained initiator, instead of error 60 or 61: an `Out of memory` message and
+  a trace were written to the job log first, and the system could have no
+  storage left for them. The interpreter's requests no longer write them; the
+  error message of BREXX/370 is unchanged (#804).
 - `VARDUMP` abended with S0C4 or S0C1 as soon as a few variables existed, and
   `STEMPUT`, which uses it, did too (#741).
 - `ADDR('')` abended with S0C4; it returns -1 again, as in 2.5.3. A variable

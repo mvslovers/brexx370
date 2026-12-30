@@ -78,7 +78,9 @@ isAuxiliaryMemory(void *ptr)
 
 #ifndef __DEBUG__
 /* Small blocks come from a pool of 8 KB chunks, the rest from libc370's
- * malloc(). libc370 takes every allocation from its own GETMAIN, adds an
+ * __getm(), under PRIVILEGE('ON') from privAlloc(). No block comes from
+ * malloc(), which writes to the console when it fails (quietAlloc(),
+ * #804). libc370 takes every allocation from its own GETMAIN, adds an
  * 8 byte header and rounds up to 64 bytes, so a stem entry of four small
  * blocks (variable, name, value, tree leaf) used 256 bytes of the region.
  * In the pool the same entry takes about 150 (#504).
@@ -87,8 +89,9 @@ isAuxiliaryMemory(void *ptr)
  * in front of it, 8 bytes like libc370's own, which free_or_die()
  * recognises by the magic (a libc370 block starts with its subpool).
  * The pool belongs to the task that called BmemInit(); another task
- * (the NJE subtask) and PRIVILEGE('ON') (its key 0 puts GETMAIN into
- * subpool 252, where later stores of key 8 would abend) use malloc(). */
+ * (the NJE subtask) takes its blocks with quietAlloc(). PRIVILEGE('ON')
+ * does not use the pool either (its key 0 puts GETMAIN into subpool 252,
+ * where later stores of key 8 would abend), but privAlloc(). */
 #define RESERVE_SIZE 16384
 
 static void *reserve;               /* given back before the error is reported */
@@ -121,6 +124,19 @@ currentTcb(void)
     return *(unsigned *) 0x21C;             /* PSATOLD */
 }
 
+/* libc370's malloc() reports a shortage by WTO and traceback before it
+ * returns NULL. A WTO needs storage of the system's own: where little of it
+ * was left, the step ended S80A, or S40D with the initiator drained, instead
+ * of error 61 (#804). __getm() says nothing; the block is free()'s, and the
+ * limit is malloc()'s. */
+#define HEAP_MAX (6 * 1024 * 1024)
+
+static void *
+quietAlloc(size_t size)
+{
+    return size > HEAP_MAX ? NULL : __getm(size);
+}
+
 static void
 poolPush(unsigned *hdr, unsigned cls)
 {
@@ -144,7 +160,7 @@ poolNewChunk(void)
         poolPush(poolCur, cls);
         poolCur += 2 + cls * (POOL_STEP / 4);
     }
-    chunk = malloc(POOL_CHUNK);
+    chunk = quietAlloc(POOL_CHUNK);
     if (chunk == NULL)
         return 0;
     chunk[0] = (unsigned) poolChunks;
@@ -290,8 +306,10 @@ malloc_or_die(size_t size, __unused char *desc)
     else if (_authorisedGranted)
         ptr = privAlloc(size);
     else
+        ptr = quietAlloc(size);
+#else
+    ptr = malloc(size);
 #endif
-        ptr = malloc(size);
     if (!ptr)
         memoryExhausted(ERR_MALLOC_FAILED);
 
@@ -317,22 +335,22 @@ realloc_or_die(void *ptr, size_t size)
         free_or_die(ptr);
         return new;
     }
-    if (_authorisedGranted) {
+    {
         size_t old = heapSize(ptr);
 
-        new = privAlloc(size);
+        new = _authorisedGranted ? privAlloc(size) : quietAlloc(size);
         if (!new)
             memoryExhausted(ERR_REALLOC_FAILED);
         if (ptr != NULL) {
             memcpy(new, ptr, old < size ? old : size);
             free(ptr);
         }
-        return new;
     }
-#endif
+#else
     new = realloc(ptr, size);
     if (!new)
         memoryExhausted(ERR_REALLOC_FAILED);
+#endif
 
     return new;
 }

@@ -71,25 +71,27 @@ comes from mbt 3.2, whose `APPLYCHK` and `APPLY` also name the unpack step `RECV
 stray bytes, numbers and `'00'X` in records written or passed on (#739), and
 the file closed and no storage kept (#740).
 
-**V3R1M4** (version 3.1.4) — open: the defect #804 (out of memory under TSO
-can end with S80A). Done: **#751**, `FSSFSET` and `FMTLIST` keep their
-messages and an insert keeps the data colour of a moved line (the colours still
-follow the screen row, #808); **#752**, the built-in stop of a `STARGATE`
-server needs a logon (`/CANCEL` of `TCPSF` is #753); **#764**, `SUBMIT` writes
-each line from the stack, a stem, an array or a list by its length
-(`test/submitq.rexx`); **#746**, `RENAME`, `ALLOCATE` and `VLIST` check the
-length of names; **#747**, `ADDRESS COMMAND 'CP ...'` checks the length of the
-command; **#741**, `VARDUMP` no longer abends; **#742**, an empty variable name
-and names with very many periods; **#744**, `VLIST` and `STEMHI` without
-unchecked buffers or a storage leak; **#749**, an `EXIT` or error inside a
-procedure frees every level; **#750**, a cleared panel field that ends the
-input stream comes back empty; **#743**, a blank concatenation with an empty
-right part no longer writes past the string; **#745**, VSAMIO `WRITE` and
-`INSERT` from the data stack; **#748**, `SET COLOR` keeps protection,
-non-display and highlighting; **#779**, the cc370 pin raised to 1.6.6, because
-`ld370` up to 1.6.5 could leave a control section out of a load module
-(cc370#1052). The books still name cc370 1.6.5; they change with the manuals of
-the release.
+**V3R1M4** (version 3.1.4) — open: the defect #817 (a logon can survive a
+restart of the `STARGATE` server in the same exec). Done: **#751**, `FSSFSET`
+and `FMTLIST` keep their messages and an insert keeps the data colour of a
+moved line (the colours still follow the screen row, #808); **#752**, the
+built-in stop of a `STARGATE` server needs a logon (`/CANCEL` of `TCPSF` is
+#753); **#804**, an exec that runs out of memory ends with error 60 or 61, no
+longer with S80A or S40D, because the allocator writes no console message
+first; **#764**, `SUBMIT` writes each line from the stack, a stem, an array or
+a list by its length (`test/submitq.rexx`); **#746**, `RENAME`, `ALLOCATE` and
+`VLIST` check the length of names; **#747**, `ADDRESS COMMAND 'CP ...'` checks
+the length of the command; **#741**, `VARDUMP` no longer abends; **#742**, an
+empty variable name and names with very many periods; **#744**, `VLIST` and
+`STEMHI` without unchecked buffers or a storage leak; **#749**, an `EXIT` or
+error inside a procedure frees every level; **#750**, a cleared panel field
+that ends the input stream comes back empty; **#743**, a blank concatenation
+with an empty right part no longer writes past the string; **#745**, VSAMIO
+`WRITE` and `INSERT` from the data stack; **#748**, `SET COLOR` keeps
+protection, non-display and highlighting; **#779**, the cc370 pin raised to
+1.6.6, because `ld370` up to 1.6.5 could leave a control section out of a load
+module (cc370#1052). The books still name cc370 1.6.5; they change with the
+manuals of the release.
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150

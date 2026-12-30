@@ -86,6 +86,11 @@ history, the `mvstest.py` directives and the measured facts about the stands.
   first: `oomstem.rexx` takes the whole private area, and in the job of
   ~190 steps the system failed its own GETMAIN (S80A, PSW in the nucleus,
   about every second run); alone in a job it ended RC 60 every time.
+  `exitlvl.rexx` runs there too (#804): its inner run fills the storage up
+  to the limit, and the system's part of the private area grows with every
+  step of a job (about 5 to 8 KB per step on MVS/CE).
+  A job takes at most 255 `EXEC` statements (`IEF602I`, then the whole job
+  is not run); the first job had 239 of them when this was written.
 
 ## REXXCPS speed comparison (`rexxcps.py`, #611)
 
