@@ -94,8 +94,10 @@ modules of release 3.1.3 were checked and are complete (#779).
   stack that was shorter than 80 characters, which can turn a good job into a
   JCL error. A number that was the result of a calculation was not submitted
   as its digits, from the stack and from a stem, and often arrived as an
-  empty line. A line with `'00'X` in it was cut there. Every line now arrives
-  as it is, padded with blanks to 80 (#764).
+  empty line. A line with `'00'X` in it was cut there. A line from the stack
+  or from a stem now arrives as it is, padded with blanks to 80 (#764). One
+  case is still open: a line that holds `'15'X` is split into two cards
+  (#810).
 - `FSSFSET('ZERRSM',...)` cleared the field `ZERRSM` of a screen instead of
   writing the message into it (#751).
 - `FMTLIST` did not show the messages that a line command set in `ZERRSM` and
