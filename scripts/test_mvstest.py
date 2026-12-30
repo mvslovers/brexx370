@@ -167,6 +167,22 @@ class SubJobs(unittest.TestCase):
             (False, "JCL ERROR (JOB00006)"))
 
 
+class OutOfMemoryMessages(unittest.TestCase):
+    LINE = " 8.02.58 JOB    6  +Out of memory, bytes needed=8184\n"
+
+    def test_message_in_the_job_log_fails_the_job(self):
+        files = [("JES2", "JESMSGLG", "--- JESMSGLG ---\n" + self.LINE * 2),
+                 ("JES2", "JESYSMSG", "Out of memory, bytes needed=8184\n")]
+        self.assertEqual(mt._oom_messages(files), 2)
+        self.assertEqual(len(mt._job_failures([], set(), 2)), 1)
+
+    def test_output_of_a_step_does_not_count(self):
+        files = [("JES2", "JESMSGLG", "--- JESMSGLG ---\n"),
+                 ("ABS", "STDOUT", self.LINE)]
+        self.assertEqual(mt._oom_messages(files), 0)
+        self.assertEqual(mt._job_failures([], set(), 0), [])
+
+
 class StepTime(unittest.TestCase):
     def exec_lines(self, steps):
         jcl = mt._job("TESTJOB", steps, "L.LINK", "T.TEST", "R.RXLIB",
