@@ -10,6 +10,10 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- `RENAME`, `ALLOCATE` and `VLIST` did not check the length of names and
+  abended. A data set name of more than 44 characters (the prefix included) or
+  a member of more than 8 is refused now: `RENAME` returns -2, `ALLOCATE` -1.
+  `VLIST` takes a stem name of 31 characters (#746).
 - `VSAMIO WRITE` and `INSERT` that took the record from an empty data stack
   wrote unrelated storage into the data set, and `WRITE` could return 0. The
   same happened with an empty record, from the stack or from a variable named

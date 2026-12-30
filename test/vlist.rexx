@@ -16,6 +16,14 @@ l = vlist('ADDRESS.*.CITY')
 call check '*.CITY count',      vlist.0, 2
 l = vlist('ADDRESS')
 call check 'ADDRESS count',     vlist.0, 5
+/* A stem name of 31 characters: VLIST appended the "*" behind the   */
+/* end of its copy of the argument and abended S30A (#746).         */
+do len = 29 to 34
+  name = left('LONGSTEM', len - 1, 'X')'.'
+  call value name'1', 'one'
+  l = vlist(name)
+  call check len 'character stem', vlist.0, 1
+end
 say 'Done vlist.rexx'
 exit err
 

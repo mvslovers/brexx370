@@ -102,7 +102,9 @@ keeps its data and statistics. The return value is:
 
 #deflist(width: 1.2in,
   [#cmd("0")], [Renamed.],
-  [#cmd("-2")], [One of the names is not valid.],
+  [#cmd("-2")], [One of the names is not valid: for example, a data set
+    name of more than 44 characters, the prefix included, or a member of
+    more than 8.],
   [#cmd("-3")], [Only one of the names has a member.],
   [#cmd("-4")], [The two names are the same.],
   [#cmd("-5")], [Both names have a member but name different data
@@ -211,7 +213,8 @@ is freed first. #var("dsname") can be:
 )
 
 Returns #cmd("0") if the allocation succeeded, #cmd("-1") for a name
-that is not valid, and otherwise the return code of dynamic allocation
+that is not valid, such as a data set name of more than 44 characters,
+the prefix included, or a member of more than 8, and otherwise the return code of dynamic allocation
 (SVC 99), which also writes a message with its error and information
 codes.
 
