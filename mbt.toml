@@ -309,5 +309,11 @@ RXLIB   = ["rxlib/FSSAPI.rexx", "rxlib/FMTLIST.rexx", "rxlib/JESQUEUE.rexx"]
 TSOTEST = ["test/tso/setcolor.rexx"]
 RXLIB   = ["rxlib/FMTLIST.rexx", "rxlib/FSSAPI.rexx"]
 
+# A field cleared on the panel comes back empty (#750), the last one of
+# the input stream too.
+[tso.ERASEEOF.fixtures]
+TSOTEST = ["test/tso/eraseeof.rexx"]
+RXLIB   = ["rxlib/FSSAPI.rexx"]
+
 [tso.NJERECV.fixtures]
 TSOTEST = ["test/tso/njerecvl.rexx"]
