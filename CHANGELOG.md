@@ -10,6 +10,8 @@ modules of release 3.1.3 were checked and are complete (#779).
 
 ### Fixed
 
+- `VARDUMP` abended with S0C4 or S0C1 as soon as a few variables existed, and
+  `STEMPUT`, which uses it, did too (#741).
 - `VSAMIO WRITE` and `INSERT` that took the record from an empty data stack
   wrote unrelated storage into the data set, and `WRITE` could return 0. The
   same happened with an empty record, from the stack or from a variable named
