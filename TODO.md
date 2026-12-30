@@ -72,14 +72,18 @@ stray bytes, numbers and `'00'X` in records written or passed on (#739), and
 the file closed and no storage kept (#740).
 
 **V3R1M4** (version 3.1.4) — open: the defects #741, #742, #744, #746, #747,
-#751, #752 and #764. Done: **#749**, an `EXIT` or error inside a procedure frees
-every level; **#750**, a cleared panel field that ends the input stream comes
-back empty; **#743**, a blank concatenation with an empty
+#764. Done: **#751**, `FSSFSET` and `FMTLIST` keep their messages and an
+insert keeps the data colour of a moved line (the colours still follow the
+screen row, #808); **#752**, the built-in stop of a `STARGATE` server needs
+a logon (`/CANCEL` of `TCPSF` is #753); **#749**, an `EXIT` or error inside
+a procedure frees every level; **#750**, a cleared panel field that ends the
+input stream comes back empty; **#743**, a blank concatenation with an empty
 right part no longer writes past the string; **#745**, VSAMIO `WRITE` and
 `INSERT` from the data stack; **#748**, `SET COLOR` keeps protection,
-non-display and highlighting; **#779**, the cc370 pin raised to 1.6.6, because `ld370` up to 1.6.5
-could leave a control section out of a load module (cc370#1052). The books
-still name cc370 1.6.5; they change with the manuals of the release.
+non-display and highlighting; **#779**, the cc370 pin raised to 1.6.6,
+because `ld370` up to 1.6.5 could leave a control section out of a load
+module (cc370#1052). The books still name cc370 1.6.5; they change with the
+manuals of the release.
 
 **V3R1** (version 3.1.0) — cleanup and what 3.0.0 deferred, all open: #134
 cleanup pass, #133 dead code, #316 which assembler modules have a caller, #150
