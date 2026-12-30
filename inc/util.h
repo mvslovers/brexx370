@@ -9,9 +9,12 @@ typedef enum quotation { UNQUOTED, PARTIALLY_QUOTED, FULL_QUOTED } QuotationType
 #define DSN_NAME_MAX 54
 #endif
 
+#define DSN_LEN_MAX    44 /* a data set name */
+#define MEMBER_LEN_MAX  8
+
 QuotationType CheckQuotation(const char *sDSName);
 int getDatasetName(RX_ENVIRONMENT_CTX_PTR pEnvironmentCtx,  const char *datasetNameIn, char datasetNameOut[DSN_NAME_MAX + 1]);
-void splitDSN(PLstr dsn, PLstr member, PLstr fromDSN);
+int splitDSN(PLstr dsn, PLstr member, PLstr fromDSN);
 long getFileSize(FILE *pFile);
 int IsReturnCode(char * input);
 void DumpHex(const unsigned char* data, size_t size);
