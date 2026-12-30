@@ -896,8 +896,8 @@ pattern is a name of up to five parts separated by periods; #cmd("*")
 stands for any value in that place. A pattern of one part selects every
 variable whose name contains it; a pattern of more parts selects stem
 elements, the first part being the stem name. A pattern ending in a
-period lists the whole stem. Without #var("pattern"), every variable is
-listed. #cmd("VLIST.0") is set to the number of variables listed, stem
+period lists the whole stem. A null #var("pattern"), as in
+#cmd("VLIST('')"), lists every variable. #cmd("VLIST.0") is set to the number of variables listed, stem
 elements included.
 
 #deflist(width: 1.2in,
@@ -907,6 +907,9 @@ elements included.
   [#cmd("A")], [As: list the elements of the stem in #var("pattern")
     under the stem name #var("stem")\; both must end in a period.],
 )
+
+#note[*A defect* (brexx370\#803): #cmd("VLIST()") without an argument
+ends with error 40. Write #cmd("VLIST('')").]
 
 ```
 ADDRESS.PEJ.CITY = 'Munich'
@@ -1295,6 +1298,11 @@ of the free blocks it finds. Without an argument it also writes the
 blocks, largest first, to the terminal. With an argument that starts
 with #cmd("N"), nothing is written.
 
+#note[*A defect* (brexx370\#767): every call writes a series of
+#cmd("Out of memory, bytes needed=") messages, each with a trace, to the
+job log. The call also holds every free block while it looks for them,
+and the step can then end with abend S80A.]
+
 ```
 SAY memory('N')          /* e.g. 2398208 */
 CALL memory
@@ -1430,8 +1438,9 @@ comes from:
 
 Returns 0 if the JCL was written, #cmd("-1") if the internal reader could
 not be allocated, #cmd("-2") if it could not be opened, #cmd("-3") if the
-data set could not be opened. An empty stack, stem or array returns 0;
-nothing is submitted. A line from a stem, the stack, an array or a list
+data set could not be opened. An empty stack or linked list returns 0; an
+empty stem or string array, and an array or list number that does not
+exist, return #cmd("-4"). Nothing is submitted then. A line from a stem, the stack, an array or a list
 is written as one card, padded with blanks; one that is longer than 80
 characters is cut at 80. A line from a stem or the stack may hold
 #cmd("'00'X"), while an entry of an array or a list ends at the first one. Any #var("source") that ends in a period is taken
@@ -1439,6 +1448,10 @@ for a stem, and any that contains #cmd("SARRAY") or #cmd("LLIST") for an
 array or list. The internal reader does not know the user, so
 #cmd("&SYSUID") in the JCL is not replaced, and no #cmd("SUBMITTED")
 message is written.
+
+#note[*A defect* (brexx370\#810): a line that holds #cmd("X'15'") is split
+into two cards. A record of a data set that holds #cmd("X'00'") is cut
+there, and the next record is appended to the same card.]
 
 ```
 CALL submit "'IBMUSER.JCL(COMPILE)'"

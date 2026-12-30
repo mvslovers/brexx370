@@ -172,6 +172,10 @@ under release 3.0.
   #cmd("<STDOUT>"), #cmd("<STDERR>") and #cmd("<STDIN>").
 - Outside a TSO session a password-protected data set is refused; V2R5M3
   asked the operator for the password.
+- #cmd("VSAMIO WRITE") and #cmd("INSERT") pass a record on by its length,
+  so it may hold #cmd("X'00'"), and #cmd("READ") queues it whole. An empty
+  data stack or an empty record is #cmd("RC") 8 and nothing is written
+  (@ext-vsam).
 
 == Host Commands and Authorization <ref-changes-host>
 
@@ -193,6 +197,10 @@ under release 3.0.
   with the calling convention of #cmd("IRXEXCOM") (@ext-external). Release
   3.0 publishes no environment block. A program that an exec calls receives
   register 0 as zero in both.
+- #cmd("SET COLOR") of #cmd("ADDRESS FSS"), and with it
+  #cmd("FSSCOLOUR"), merges the new value into the attributes of a field.
+  V2R5M3 replaced all of them, as releases 3.0.0 to 3.1.3 did: a colour
+  alone removed protection and highlighting (@ext-fss-set).
 - A member found
   in #cmd("SYSUPROC") or #cmd("SYSPROC") counts as REXX only when its first
   line is a comment containing #cmd("REXX").

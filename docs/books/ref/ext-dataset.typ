@@ -88,6 +88,15 @@ SAY remove("'HERC01.TEST.PDS(OLDMEM)'")    /* 0 */
 SAY remove("'HERC01.TEST.SEQ'")            /* 0 */
 ```
 
+#idx("REMOVE", "generic name")#idx("generic data set name")
+#note[*#cmd("REMOVE") can delete many data sets.* The name is not checked
+for #cmd("*"), and IDCAMS takes an asterisk that stands for a whole
+qualifier as generic. #cmd("REMOVE(\"'HERC01.TEST.*'\")") deletes every
+data set whose name is #cmd("HERC01.TEST") and one more qualifier, and
+returns 0. An asterisk in the middle of a name works the same way. A
+program that builds a name from input and means one data set must not
+pass a #cmd("*").]
+
 === RENAME <ext-dataset-rename>
 
 #idx("RENAME")
@@ -115,6 +124,12 @@ keeps its data and statistics. The return value is:
 ```
 SAY rename("'HERC01.TEST.PDS(OLD)'","'HERC01.TEST.PDS(NEW)'")  /* 0 */
 ```
+
+#idx("RENAME", "generic name")
+#note[*#cmd("RENAME") can rename many data sets.* A name with #cmd("*")
+goes to IDCAMS as it is:
+#cmd("RENAME(\"'HERC01.OLD.*'\", \"'HERC01.NEW.*'\")") renames every data
+set that matches the first name, and returns 0.]
 
 === EXISTS <ext-dataset-exists>
 

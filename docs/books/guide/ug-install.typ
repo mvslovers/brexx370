@@ -380,9 +380,10 @@ list find #cmd("BREXX.LINKLIB") (step 5, @ug-install-linklist).
   #cmd("RESTORE"), ended with condition code 8 in the step #cmd("NOTAPPL"),
   as above, and left the staging libraries in place. Afterwards you can
   submit the installation job again (step 3). A #cmd("RESTORE") in a step
-  without the DD statements ended with condition code 12 and
+  without the DD statements, run with release 3.1.0, ended with condition
+  code 12 and
   #cmd("HMA2832 ** RXLIB DDCARD MISSING FOR ELEMENT") with the element name
-  and #cmd("IN SYSMOD TBRX313"), and the function kept the status
+  and #cmd("IN SYSMOD TBRX310"), and the function kept the status
   #cmd("REC APP RES ERR").
 
   #note[*A defect* (brexx370\#650): the #cmd("RESTORE") takes the load

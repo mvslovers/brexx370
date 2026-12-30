@@ -41,13 +41,22 @@ that way.
 
 *Records.* #cmd("READ") stores a record in the variable named by
 #cmd("VAR") with its full length. Without #cmd("VAR"), the record is
-queued on the data stack instead, up to its first #cmd("X'00'").
+queued on the data stack instead, also with its full length.
 #cmd("WRITE") and #cmd("INSERT") take the record from the variable named
-by #cmd("VAR"), or without #cmd("VAR") pull it from the stack; in both
-cases the record ends before its first #cmd("X'00'"), so a record cannot
-contain that byte. The variable name after #cmd("VAR") may be up to 250
-characters long, the key after #cmd("KEY") up to 254; a missing or longer
-one is error 40.
+by #cmd("VAR"), or without #cmd("VAR") pull it from the stack, and pass it
+on by its length: it may contain any byte, #cmd("X'00'") included, and a
+number that is the result of a calculation is written as its digits. An
+empty data stack, an empty record and a record of more than 32767 bytes
+are not written: #cmd("RC") is 8 and #cmd("RCX") #cmd("008-00000"). A
+variable without a value is its own name, as anywhere in REXX. The
+variable name after #cmd("VAR") may be up to 250 characters long, the key
+after #cmd("KEY") up to 254; a missing or longer one is error 40.
+
+#note[Releases 3.0.0 to 3.1.3 cut a record at its first #cmd("X'00'") in
+#cmd("WRITE"), #cmd("INSERT") and #cmd("READ") without #cmd("VAR"). An
+empty data stack or an empty record put unrelated
+storage into the data set, and #cmd("WRITE") could return 0; a data set
+written that way can still hold such records (brexx370\#745).]
 
 *Random and sequential access.* #cmd("READ"), #cmd("WRITE") and
 #cmd("DELETE") with #cmd("KEY") access a record directly. With
@@ -69,14 +78,18 @@ again for the other.
     end of the data set.],
   [#cmd("8")], [An error.],
   [#cmd("16")], [A request that the interface does not know.],
-  [#cmd("-1")], [The DD name is empty or longer than 8 characters.],
+  [#cmd("-1")], [The DD name is empty or longer than 8 characters.
+    #cmd("WRITE") and #cmd("INSERT") then take no line from the data
+    stack.],
 )
 
 #idx("RCX")
 The variable #cmd("RCX") holds the extended return code,
 #var("rrr")#cmd("-")#var("vvvvv"): #var("rrr") is the return code of the
 function and #var("vvvvv") the VSAM return code. Their meaning is listed
-under message IDC3351I in IBM's _OS/VS2 System Messages_. A command
+under message IDC3351I in IBM's _OS/VS2 System Messages_. The value
+#cmd("008-00000") of #cmd("WRITE") and #cmd("INSERT") is not one of them:
+BREXX/370 sets it itself, and VSAM is not called. A command
 that is not valid, or that lacks a required keyword, ends in error 40.
 
 *The VSAM subtask.* The I/O runs in a subtask of the address space,

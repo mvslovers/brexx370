@@ -72,8 +72,8 @@ the authorization the command needs itself, as #cmd("PRIVILEGE('ON')")
 does, and gives it back afterwards: that needs READ access to the profile
 #cmd("SVC244"). Without it the command
 ends with return code -5 and is not sent. The command after #cmd("CP") may
-be 132 characters long; a longer one ends with return code -4 and is not
-sent. The answer can be trapped with
+be 132 characters long, blanks at its end included; a longer one ends
+with return code -4 and is not sent. The answer can be trapped with
 #cmd("OUTTRAP"). The _BREXX/370 User's Guide_, “Authorizing Users: the FACILITY
 Profiles”, lists the profiles.
 

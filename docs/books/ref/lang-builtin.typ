@@ -565,6 +565,10 @@ SAY vardump('a')         /* A="AB" */
 SAY vardump('a','H')     /* A="C1C2"x */
 ```
 
+#note[*A defect* (brexx370\#807): in #cmd("l = VARDUMP()"), a variable
+#cmd("l") that exists already is listed with a part of the listing as its
+value. #cmd("VLIST('')") shows its value.]
+
 == String Functions <lang-builtin-string>
 
 === ABBREV <lang-builtin-abbrev>
