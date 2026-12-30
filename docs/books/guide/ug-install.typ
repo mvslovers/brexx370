@@ -553,8 +553,14 @@ What was run with the modules of release 3.1.4, each time without a
   )
 ]
 
-The same job put the MVS/CE system with three extents right: after the
-compress, the step ran release 3.1.4 again, without an IPL.
+In these runs the compress was made on MVS/CE 4.1.2 only. There the same job
+also put the system with three extents right: after the compress, the step ran
+release 3.1.4 again, without an IPL.
+
+No IPL is needed only as long as no module of BREXX/370 is named in the resident
+BLDL list, #cmd("SYS1.PARMLIB(IEABLDxx)"). A compress moves the members, and the
+system fetches a module of that list from its old place: abend S106 until the
+next IPL.
 
 The apply lists the deletion of the elements of the old function and the copy
 of the new ones. The messages
@@ -641,9 +647,9 @@ release of TK5 Update 6, goes to release 3.1.4 in one step and needs no
 release in between. TK5 Update 6 comes with release 3.1.0 applied and
 accepted. The steps are those of
 _Upgrading from Release 3.1.1 to 3.1.3_ above, with release 3.1.0 where that
-section says release 3.1.3: save the system, do not run the allocation job,
-submit the installation job, check the lists of members, try BREXX/370, submit the accept
-job.
+section says release 3.1.3: save the system, compress #cmd("BREXX.LINKLIB"),
+do not run the allocation job, submit the installation job, check the lists of
+members, try BREXX/370, submit the accept job.
 The upgrade to release 3.1.4 was run over an *accepted* release 3.1.0, on TK5
 and on MVS/CE (_What has been run_ above); over one that is applied and not accepted it was not run with
 release 3.1.4.
@@ -689,6 +695,10 @@ of 3.1.0): #cmd("TBRX310") deletes #cmd("TBRX300"). It then installs release
 3.1.4 as _Upgrading from Release 3.1.0_ describes. Release 3.1.0 renames three
 load modules (@ug-migrate-renamed): a job or a command that runs one of the
 old names needs the new one.
+
+Both installation jobs write load modules into #cmd("BREXX.LINKLIB"). Compress
+the library before each of the two, that of release 3.1.0 too, as
+_Upgrading from Release 3.1.1 to 3.1.3_ above describes.
 
 == Putting BREXX.LINKLIB into the Link List <ug-install-linklist>
 
