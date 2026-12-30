@@ -248,6 +248,7 @@ RxVarFind(const Scope scope, const PBinLeaf litleaf, bool *found)
         for (i=1; i<inf->stem; i++) {
             if (i!=1) {
                 /* append a dot '.' */
+                Lfx(&varidx, LLEN(varidx)+1);
                 LSTR(varidx)[LLEN(varidx)] = '.';
                 LLEN(varidx)++;
             }
@@ -409,8 +410,9 @@ VarFindName(Scope scope, PLstr name, bool *found, int direct)
     int	hasdot,start,stop;
     register unsigned char	*ch;
 
-    /* search for a '.' except in the last character */
-    ch = MEMCHR(LSTR(*name),'.',LLEN(*name)-1);
+    /* search for a '.' except in the last character; an empty name has
+     * none, and LLEN-1 would wrap around */
+    ch = LLEN(*name) ? MEMCHR(LSTR(*name),'.',LLEN(*name)-1) : NULL;
     if (ch)
         hasdot = (size_t)((unsigned char huge *)ch - (unsigned char huge *)LSTR(*name) + 1);
     else
@@ -439,6 +441,7 @@ VarFindName(Scope scope, PLstr name, bool *found, int direct)
             while (*ch=='.') {
                 /* concatanate a dot '.' */
                 L2STR(&varidx);
+                Lfx(&varidx, LLEN(varidx)+1);
                 LSTR(varidx)[LLEN(varidx)] = '.';
                 LLEN(varidx)++;
                 ch++; stop++;
@@ -917,7 +920,9 @@ RxScanVarTree( PLstr result, PBinLeaf leaf, PLstr head, int depth, int option )
 
     if (leaf==NULL) return;
     RxScanVarTree(result,leaf->left,head,depth+1,option);
-    RxScanVarTree(result,leaf->right,head,depth+1,option);
+    /* a threaded right points back up to the successor, not to a child */
+    if (leaf->isThreaded == FALSE)
+        RxScanVarTree(result,leaf->right,head,depth+1,option);
 
     if (option==RVT_DEPTH) {
         LINITSTR(aux);	Lfx(&aux,1);
