@@ -84,10 +84,12 @@ The procedure #cmd("RXTSO") does this for one exec:
 #idx("PROCLIB", "installing the procedures")
 The procedures are members of #cmd("BREXX.PROCLIB"), which JES2 does not
 search. Copy #cmd("RXTSO") and #cmd("RXBATCH") into a procedure library of
-JES2, such as #cmd("SYS2.PROCLIB"), with IEBCOPY. MVS/CE already has
-procedures of these names there, from release 2; replace them (member
-option #cmd("R")), as they name the libraries of that release. A job needs a
-programmer name on its #cmd("JOB") statement on MVS/CE.
+JES2, such as #cmd("SYS2.PROCLIB"), with IEBCOPY. MVS/CE 3.0.0 has procedures
+of these names there, from release 2; replace them (member option #cmd("R")),
+as they name the libraries of that release. MVS/CE 3.1.0 and later have the
+procedures of release 3.1 there, the same as those of release 3.1.4: nothing
+is to be copied. A job needs a programmer name on its #cmd("JOB") statement on
+MVS/CE.
 
 The procedure allocates the exec to the DD statement #cmd("EXEC") and runs
 #cmd("BREXX EXEC") under #cmd("IKJEFT01"). Its #cmd("SYSTSIN") is a
@@ -97,7 +99,7 @@ A step of your own can run several execs and TSO commands from one
 
 #note[From release 3.2.0 the package no longer installs #cmd("BREXX.PROCLIB")
 and with it the procedures #cmd("RXTSO") and #cmd("RXBATCH")
-(brexx370\#665). Releases 3.1.1 to 3.1.3 still do. The steps below need no
+(brexx370\#665). Releases 3.1.1 to 3.1.4 still do. The steps below need no
 procedure, and a site that copied the procedures into its own procedure
 library keeps them.]
 
@@ -124,8 +126,8 @@ the output of the exec and a last line #cmd("END"):
 
 ```
   RX $VERSION
-V3R1M3
-Version V3R1M3 Build Date 26. Dec 2026
+V3R1M4
+Version V3R1M4 Build Date 30. Dec 2026
 END
 ```
 
@@ -199,8 +201,8 @@ statement #cmd("RXRUN"), which here names a member of the sample library:
 The step ends with condition code 0, and #cmd("STDOUT") holds
 
 ```
-V3R1M3
-Version V3R1M3 Build Date 26. Dec 2026
+V3R1M4
+Version V3R1M4 Build Date 30. Dec 2026
 ```
 
 The build date is that of your build. From release 3.2.0 the procedure is

@@ -10,11 +10,12 @@ System/370 (MVS) version of the ingenious [BRexx][1] interpreter originally
 by Vasilis N. Vlachoudis. 
 
 
-This is BREXX/370 [3.1.3][2]. TK5 Update 6 ships with release 3.1.0; this
+This is BREXX/370 [3.1.4][2]. TK5 Update 6 ships with release 3.1.0; this
 patch release is installed over it. It is installed with SMP as the function
-`TBRX313`, which replaces the functions `TBRX312` (release 3.1.2), `TBRX311`
-(release 3.1.1) and `TBRX310` (release 3.1.0) in one step; the data sets carry
-no version. A system without any release 3.x installs `TBRX313` directly.
+`TBRX314`, which replaces the functions `TBRX313` (release 3.1.3), `TBRX312`
+(release 3.1.2), `TBRX311` (release 3.1.1) and `TBRX310` (release 3.1.0) in
+one step; the data sets carry no version. A system without any release 3.x
+installs `TBRX314` directly.
 
 ## What is REXX?
 
@@ -81,7 +82,7 @@ here: https://github.com/mvslovers/brexx370/releases
 
 ## What is in the package
 
-The `brexx370-3.1.3` package holds the three jobs (`alloc.jcl`, `inst.jcl` and
+The `brexx370-3.1.4` package holds the three jobs (`alloc.jcl`, `inst.jcl` and
 `accept.jcl`) and six TSO TRANSMIT files: the load modules (`BREXX`, with its
 aliases `REXX` and `RX`, and `BRXVTOC`, `BRXVSMIO`, `BRXVSMTR`), the function
 library (`RXLIB`), the samples (`SAMPLIB`), and the TSO commands, jobs and
@@ -142,5 +143,5 @@ For questions and suggestions you can find us at: [Moshix Discord Channel][3]
 Please also read the original [README](README).
 
 [1]: https://github.com/vlachoudis/brexx/
-[2]: https://github.com/mvslovers/brexx370/releases/tag/v3.1.3
+[2]: https://github.com/mvslovers/brexx370/releases/tag/v3.1.4
 [3]: https://discordapp.com/invite/eyRjj4t

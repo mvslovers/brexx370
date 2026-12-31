@@ -2,7 +2,16 @@
 
 All notable changes to BREXX/370 are listed here, newest first.
 
-## Unreleased
+## 3.1.4 (2026-12-31)
+
+Release 3.1.4 is a patch release of 3.1.3: it has no new language function.
+It fixes abends, wrong records written by `VSAMIO` and `SUBMIT`, storage that
+an exec left behind, the panel functions of FSS and `FMTLIST`, and the logon
+of the `STARGATE` server. It is the SMP function `TBRX314`, which replaces
+`TBRX313` of release 3.1.3, `TBRX312` of release 3.1.2, `TBRX311` of release
+3.1.1 and `TBRX310` of release 3.1.0 in one step, so a system with TK5 Update
+6 (release 3.1.0) goes to 3.1.4 directly. A system with release 3.0.0 still
+installs release 3.1.0 first.
 
 The modules are built with CC/370 1.6.6 (cc370), whose linker no longer leaves
 a control section out of a load module (mvslovers/cc370#1052); the published
@@ -85,14 +94,45 @@ modules of release 3.1.3 were checked and are complete (#779).
   stack that was shorter than 80 characters, which can turn a good job into a
   JCL error. A number that was the result of a calculation was not submitted
   as its digits, from the stack and from a stem, and often arrived as an
-  empty line. A line with `'00'X` in it was cut there. Every line now arrives
-  as it is, padded with blanks to 80 (#764).
+  empty line. A line with `'00'X` in it was cut there. A line from the stack
+  or from a stem now arrives as it is, padded with blanks to 80 (#764). One
+  case is still open: a line that holds `'15'X` is split into two cards
+  (#810).
 - `FSSFSET('ZERRSM',...)` cleared the field `ZERRSM` of a screen instead of
   writing the message into it (#751).
 - `FMTLIST` did not show the messages that a line command set in `ZERRSM` and
   `ZERRLM` when it returned 7 to open a new list (#751).
 - After `FMTLIST` inserted lines, a line that had moved down could lose the
   color of its data (#751).
+
+### Added
+
+- New tests in the MVS run: `test/vardump.rexx` (#741), `test/varnames.rexx`
+  (#742), `test/bconcat.rexx` (#743), `test/vlist.rexx`, extended (#744, #746),
+  `test/vsamrec.rexx` (#745), `test/namelen.rexx` and `test/namepref.rexx`
+  (#746), `test/cpcmdlen.rexx` (#747), `test/exitlvl.rexx` with the assembler
+  module `test/tstfree.asm`, which measures the free storage (#749), and
+  `test/submitq.rexx`, which compares the cards of the submitted jobs byte for
+  byte (#764). The MVS test run now counts 247 steps (232 before). It fails
+  a run whose job log holds the out-of-memory message of the C library (#804).
+- New 3270 tests under `test/tso`, run with `mbt test --tso`: `SET COLOR` and
+  the line commands of `FMTLIST` (#748), a field cleared with Erase EOF
+  (#750), the messages and line colors of `FSSAPI` and `FMTLIST` (#751), and
+  the logon of a `STARGATE` server (#752, #817).
+
+### Documentation
+
+- The Reference and the Library and Samples book describe the behaviour of
+  this release: `VSAMIO` records, `SET COLOR` and `FSSCOLOUR`, the lengths of
+  names and of a `CP` command, `SUBMIT`, and the `STARGATE` logon.
+- The Reference warns that `REMOVE` and `RENAME` take a data set name with `*`
+  as generic: one call can delete or rename many data sets (#781).
+- Earlier editions did not print some semicolons and set some numbers as list
+  items. Both are corrected.
+- The three manuals are in their Sixth Edition (ML03-0001-6, ML03-0002-6,
+  ML03-0003-6) for release 3.1.4. The Installation chapter of the Guide
+  describes the installation of `TBRX314` and the upgrade from releases 3.1.0
+  to 3.1.3 (#828).
 
 ## 3.1.3 (2026-12-26)
 
